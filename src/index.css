@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #007BFF;
+  --secondary: #F8F9FA;
+  --text: #212529;
+  --border: #DEE2E6;
+  --surface: #FFFFFF;
+}
+
+.dark {
+  --primary: #3B82F6;
+  --secondary: #1E1E1E;
+  --text: #F8F9FA;
+  --border: #333333;
+  --surface: #121212;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
