@@ -1,16 +1,25 @@
 import { useId, useState } from 'react';
-import { Button, Sidebar, SidebarGroup, SidebarItem, TopBar } from '../../components';
-import { BriefcaseIcon, ClockIcon, FileIcon, HomeIcon, ReceiptIcon, StarIcon } from '../../icons';
+import {
+	BriefcaseIcon,
+	Button,
+	ClockIcon,
+	FileIcon,
+	HomeIcon,
+	ReceiptIcon,
+	Sidebar,
+	SidebarGroup,
+	SidebarItem,
+	StarIcon,
+	TopBar,
+} from '../../components';
 
-// The playground has no CSS of its own for this section, so the frame is inline.
+// No playground class gives a fixed-height bordered flex frame, so these few layout rules stay inline.
 const frameStyle = {
 	display: 'flex',
 	height: 520,
 	overflow: 'hidden',
 	border: 'var(--bw) solid var(--edge)',
 	borderRadius: 'var(--r-lg)',
-	background: 'var(--paper)',
-	boxShadow: 'var(--sh)',
 };
 
 const mainStyle = {
@@ -21,24 +30,8 @@ const mainStyle = {
 };
 
 const contentStyle = {
-	flex: 1,
 	padding: 24,
 	overflowY: 'auto',
-	color: 'var(--ink-2)',
-};
-
-const brandStyle = {
-	paddingInline: 8,
-	fontSize: 17,
-	fontWeight: 650,
-	letterSpacing: '-0.02em',
-};
-
-const footerStyle = {
-	paddingInline: 8,
-	color: 'var(--ink-3)',
-	fontSize: 12.5,
-	fontWeight: 600,
 };
 
 const labels = {
@@ -69,8 +62,8 @@ export default function ShellDemo() {
 				id={sidebarId}
 				open={open}
 				onClose={() => setOpen(false)}
-				header={<div style={brandStyle}>trace-ui</div>}
-				footer={<div style={footerStyle}>Runs in your browser</div>}
+				header={<p className="playground__caption">trace-ui</p>}
+				footer={<p className="playground__caption">Runs in your browser</p>}
 			>
 				<SidebarGroup label="Workspace">
 					<SidebarItem
@@ -142,10 +135,10 @@ export default function ShellDemo() {
 					menuControls={sidebarId}
 					actions={<Button size="sm">Share</Button>}
 				/>
-				<div style={contentStyle}>
+				<div className="playground__stack" style={contentStyle}>
 					<p>
 						Pick an item in the sidebar to make it active. Below 768px the sidebar is a drawer:
-						open it with Menu, close it with Escape, the close button or the backdrop.
+						open it with the menu button, close it with Escape, the close button or the backdrop.
 					</p>
 				</div>
 			</div>

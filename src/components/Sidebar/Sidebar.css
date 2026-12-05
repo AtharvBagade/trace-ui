@@ -11,12 +11,9 @@
 	background: var(--paper-2);
 	color: var(--ink);
 	box-shadow: var(--sh-xl);
-}
-
-/* Hidden after the slide ends so off-screen links leave the tab order. */
-.tu-sidebar:not([data-open]) {
 	visibility: hidden;
 	transform: translateX(-100%);
+	/* visibility flips after the slide so off-screen links leave the tab order. */
 	transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow), background-color var(--dur-slow) var(--ease);
 }
 
@@ -39,14 +36,16 @@
 
 .tu-sidebar__close {
 	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
 	height: 32px;
-	padding-inline: 10px;
+	padding: 0;
 	border: var(--bw) solid transparent;
 	border-radius: var(--r);
 	background: transparent;
 	color: var(--ink-2);
-	font-size: 13px;
-	font-weight: 600;
 }
 
 .tu-sidebar__close:hover {
@@ -142,11 +141,6 @@
 	color: var(--on-cat);
 }
 
-.tu-sidebar-item[aria-disabled="true"] {
-	opacity: 0.4;
-	cursor: not-allowed;
-}
-
 .tu-sidebar-item__icon {
 	display: inline-flex;
 	flex: none;
@@ -224,7 +218,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.tu-sidebar:not([data-open]),
+	.tu-sidebar,
 	.tu-sidebar[data-open] {
 		transition: none;
 	}
@@ -238,10 +232,6 @@
 		max-width: none;
 		height: 100%;
 		box-shadow: none;
-	}
-
-	.tu-sidebar:not([data-open]),
-	.tu-sidebar[data-open] {
 		visibility: visible;
 		transform: none;
 		transition: background-color var(--dur-slow) var(--ease);

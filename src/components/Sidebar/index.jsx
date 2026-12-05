@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
+import { XIcon } from '../../icons';
 import './Sidebar.css';
 
 /**
@@ -17,7 +18,7 @@ import './Sidebar.css';
  * @param {string} [props.label='Main'] Accessible name of the inner `<nav>`.
  * @param {boolean} [props.open=false] Drawer open state below 768px.
  * @param {() => void} [props.onClose] Called when the drawer asks to close.
- * @param {string} [props.closeLabel='Close'] Text of the drawer close button.
+ * @param {string} [props.closeLabel='Close navigation'] Accessible name of the drawer close button.
  * @param {string} [props.className='']
  */
 export const Sidebar = forwardRef(function Sidebar(
@@ -28,7 +29,7 @@ export const Sidebar = forwardRef(function Sidebar(
 		label = 'Main',
 		open = false,
 		onClose,
-		closeLabel = 'Close',
+		closeLabel = 'Close navigation',
 		onKeyDown,
 		className = '',
 		...rest
@@ -75,9 +76,10 @@ export const Sidebar = forwardRef(function Sidebar(
 						ref={closeRef}
 						type="button"
 						className="tu-sidebar__close"
+						aria-label={closeLabel}
 						onClick={onClose}
 					>
-						{closeLabel}
+						<XIcon />
 					</button>
 				</div>
 				<nav className="tu-sidebar__nav" aria-label={label}>

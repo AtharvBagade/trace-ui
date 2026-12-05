@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { ArrowLeftIcon } from '../../icons';
+import { ArrowLeftIcon, MenuIcon } from '../../icons';
 import './TopBar.css';
 
 /**
@@ -14,7 +14,7 @@ import './TopBar.css';
  * @param {() => void} [props.onMenuClick] Toggles the Sidebar drawer.
  * @param {boolean} [props.menuOpen=false] Whether the drawer is open (sets `aria-expanded`).
  * @param {string} [props.menuControls] Id of the Sidebar (sets `aria-controls`).
- * @param {string} [props.menuLabel='Menu'] Text of the menu button.
+ * @param {string} [props.menuLabel='Open navigation'] Accessible name of the menu button.
  * @param {string} [props.className='']
  */
 export const TopBar = forwardRef(function TopBar(
@@ -25,7 +25,7 @@ export const TopBar = forwardRef(function TopBar(
 		onMenuClick,
 		menuOpen = false,
 		menuControls,
-		menuLabel = 'Menu',
+		menuLabel = 'Open navigation',
 		className = '',
 		...rest
 	},
@@ -39,9 +39,10 @@ export const TopBar = forwardRef(function TopBar(
 					className="tu-topbar__menu"
 					aria-expanded={menuOpen}
 					aria-controls={menuControls}
+					aria-label={menuLabel}
 					onClick={onMenuClick}
 				>
-					{menuLabel}
+					<MenuIcon />
 				</button>
 			)}
 			{back && (

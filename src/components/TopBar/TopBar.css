@@ -27,6 +27,12 @@
 	text-decoration: none;
 }
 
+.tu-topbar__menu {
+	justify-content: center;
+	width: 32px;
+	padding: 0;
+}
+
 .tu-topbar__back {
 	padding-inline: 8px;
 	border-color: transparent;
