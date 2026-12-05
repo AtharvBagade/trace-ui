@@ -1,5 +1,5 @@
 import './SectionHeader.css';
 
 export function SectionHeader() {
-  return null;
+	return null;
 }

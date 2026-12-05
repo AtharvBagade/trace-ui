@@ -1,120 +1,120 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 * {
-  margin: 0;
+	margin: 0;
 }
 
 img,
 svg,
 video {
-  display: block;
-  max-width: 100%;
+	display: block;
+	max-width: 100%;
 }
 
 button,
 input,
 select,
 textarea {
-  font: inherit;
-  color: inherit;
+	font: inherit;
+	color: inherit;
 }
 
 button {
-  cursor: pointer;
+	cursor: pointer;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
-  font-weight: 400;
-  font-optical-sizing: auto;
-  color: var(--ink);
-  background: var(--paper);
-  transition: background-color var(--dur-slow) var(--ease);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	font-family: var(--font-sans);
+	font-size: 15px;
+	line-height: 1.5;
+	font-weight: 400;
+	font-optical-sizing: auto;
+	color: var(--ink);
+	background: var(--paper);
+	transition: background-color var(--dur-slow) var(--ease);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 .tu-root {
-  color: var(--ink);
-  background: var(--paper);
+	color: var(--ink);
+	background: var(--paper);
 }
 
 .tu-root,
 .tu-root * {
-  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
-  transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-fast), var(--dur-fast), var(--dur);
-  transition-timing-function: var(--ease);
+	transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+	transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-fast), var(--dur-fast), var(--dur);
+	transition-timing-function: var(--ease);
 }
 
 .tu-press:not(:disabled):hover,
 [data-interactive]:not(:disabled):hover {
-  transform: translateY(-1px);
-  box-shadow: var(--sh-lg);
+	transform: translateY(-1px);
+	box-shadow: var(--sh-lg);
 }
 
 .tu-press--lg:not(:disabled):hover {
-  box-shadow: var(--sh-xl);
+	box-shadow: var(--sh-xl);
 }
 
 .tu-press:not(:disabled):active,
 [data-interactive]:not(:disabled):active {
-  transform: none;
-  box-shadow: var(--sh-sm);
+	transform: none;
+	box-shadow: var(--sh-sm);
 }
 
 .tu-press:disabled,
 .tu-press[aria-disabled="true"] {
-  opacity: 0.4;
-  cursor: not-allowed;
+	opacity: 0.4;
+	cursor: not-allowed;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+	outline: 3px solid var(--accent);
+	outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tu-root,
-  .tu-root * {
-    transition: none !important;
-  }
+	.tu-root,
+	.tu-root * {
+		transition: none !important;
+	}
 
-  .tu-press:not(:disabled):hover,
-  [data-interactive]:not(:disabled):hover {
-    transform: none;
-  }
+	.tu-press:not(:disabled):hover,
+	[data-interactive]:not(:disabled):hover {
+		transform: none;
+	}
 }
 
 .tu-stripes {
-  background-image: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(127 100 80 / 0.09) 8px 9px);
+	background-image: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(127 100 80 / 0.09) 8px 9px);
 }
 
 ::selection {
-  background: var(--latte);
-  color: var(--on-cat);
+	background: var(--latte);
+	color: var(--on-cat);
 }
 
 .tu-skip-link {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 100;
-  padding: 8px 12px;
-  border-radius: var(--r);
-  background: var(--espresso);
-  color: var(--on-espresso);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transform: translateY(-200%);
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 100;
+	padding: 8px 12px;
+	border-radius: var(--r);
+	background: var(--espresso);
+	color: var(--on-espresso);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	transform: translateY(-200%);
 }
 
 .tu-skip-link:focus {
-  transform: none;
+	transform: none;
 }

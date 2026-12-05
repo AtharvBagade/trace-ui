@@ -67,6 +67,7 @@ src/
 
 ## 5. Component conventions
 
+- Indent with tabs, shown at width 4, in every code file (`.editorconfig`). Markdown keeps spaces.
 - Named exports only. Function components with `forwardRef` for anything that renders a focusable or measurable root.
 - Spread `...rest` onto the root and merge `className` as `` className={`tu-button ${className}`.trim()} `` with
   `className = ''` as the default.

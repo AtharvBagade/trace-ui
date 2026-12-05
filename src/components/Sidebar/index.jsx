@@ -1,13 +1,13 @@
 import './Sidebar.css';
 
 export function Sidebar() {
-  return null;
+	return null;
 }
 
 export function SidebarGroup() {
-  return null;
+	return null;
 }
 
 export function SidebarItem() {
-  return null;
+	return null;
 }

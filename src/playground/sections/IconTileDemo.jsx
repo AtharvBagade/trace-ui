@@ -1,7 +1,7 @@
 import { IconTile } from '../../components';
 
 export default function IconTileDemo() {
-  return (
-    <IconTile label="Icon tile" />
-  );
+	return (
+		<IconTile label="Icon tile" />
+	);
 }

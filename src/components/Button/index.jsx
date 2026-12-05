@@ -1,5 +1,5 @@
 import './Button.css';
 
 export function Button() {
-  return null;
+	return null;
 }
