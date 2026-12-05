@@ -55,7 +55,7 @@ body {
 .tu-press:not(:disabled):hover,
 [data-interactive]:not(:disabled):hover {
 	transform: translateY(-1px);
-	box-shadow: var(--sh-lg);
+	box-shadow: var(--sh);
 }
 
 .tu-press--lg:not(:disabled):hover {

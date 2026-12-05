@@ -101,7 +101,7 @@ Body 400–500, max weight 700 outside headings. Italic only in running text. Se
   transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-fast), var(--dur-fast), var(--dur);
   transition-timing-function: var(--ease);
 }
-.tu-press:hover  { transform: translateY(-1px); box-shadow: var(--sh-lg); }
+.tu-press:hover  { transform: translateY(-1px); box-shadow: var(--sh); }   /* cards raise this to --sh-lg */
 .tu-press:active { transform: none; box-shadow: var(--sh-sm); }
 .tu-press--lg:hover { box-shadow: var(--sh-xl); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
