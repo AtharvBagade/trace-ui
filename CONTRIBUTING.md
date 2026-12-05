@@ -10,7 +10,7 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 | Styling | **Plain CSS**: one `tokens.css`, one `base.css`, one `.css` file per component. **No Tailwind, PostCSS, CSS-in-JS or CSS Modules.** |
 | Runtime dependencies | `react`, `react-dom`. **Nothing else.** |
 | Dev dependencies | `vite`, `@vitejs/plugin-react`. Nothing else without a discussed reason. |
-| Fonts | DM Sans (OFL), loaded from Google Fonts in the demo (DESIGN.md §2.6). The library ships no font files and adds no font dependency; apps load it themselves. |
+| Fonts | DM Sans (OFL), loaded from Google Fonts in the demo (DESIGN.md › Type). The library ships no font files and adds no font dependency; apps load it themselves. |
 | Class names | Small local `cx()` helper in `src/lib/cx.js`, not `clsx` |
 | Icons | Inline SVG components in `src/icons/`, not an icon package |
 | Theming | CSS custom properties; dark mode = `.dark` class on `<html>` |
@@ -24,7 +24,7 @@ src/
   main.jsx                 # demo entry
   App.jsx                  # demo shell; auto-loads every demo section
   styles/
-    tokens.css             # DESIGN.md §2, :root and .dark
+    tokens.css             # DESIGN.md › Tokens, :root and .dark
     base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
   lib/
     cx.js                  # cx(...args) → class string
@@ -56,7 +56,7 @@ src/
   `.tu-button[data-variant="primary"]`, `.tu-button[data-size="lg"]`. States use real attributes where they exist:
   `[aria-pressed="true"]`, `[aria-expanded="true"]`, `[aria-checked="true"]`, `:disabled`, `[aria-invalid="true"]`.
 - Each component imports its own CSS at the top of its `.jsx` (`import './Button.css'`).
-- Only tokens from `tokens.css` (DESIGN.md §2). No hex values, except `#111` via `--on-cat`.
+- Only tokens from `tokens.css` (DESIGN.md › Tokens). No hex values, except `#111` via `--on-cat`.
 - No `!important` outside the reduced-motion rule. Selectors at most two levels deep.
 - Mobile-first; one breakpoint at 768px unless a component spec says otherwise.
 
@@ -71,7 +71,7 @@ src/
 
 ## 6. Definition of done (every component PR)
 
-- [ ] Matches the component's spec in DESIGN.md §4, in light and dark (toggle in the demo).
+- [ ] Matches the component's spec in DESIGN.md › Components, in light and dark (toggle in the demo).
 - [ ] Hover, active, focus-visible and disabled states (where they apply) all present and smooth.
 - [ ] Works by keyboard alone; correct roles and ARIA attributes.
 - [ ] Reduced motion respected.
