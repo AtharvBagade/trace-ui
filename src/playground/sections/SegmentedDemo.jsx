@@ -8,27 +8,23 @@ const sortOptions = [
 	{ value: 'az', label: 'A–Z' },
 ];
 
-const stackStyle = { display: 'grid', gap: 24, justifyItems: 'start' };
-const rowStyle = { display: 'grid', gap: 8, justifyItems: 'start', maxWidth: '100%' };
-const captionStyle = { fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)' };
-
 export default function SegmentedDemo() {
 	const [sort, setSort] = useState('recommended');
 
 	return (
-		<div style={stackStyle}>
-			<div style={rowStyle}>
-				<span style={captionStyle}>Controlled, sorted by {sortOptions.find((option) => option.value === sort).label}</span>
+		<div className="playground__stack">
+			<div>
+				<p className="playground__caption">Controlled, sorted by {sortOptions.find((option) => option.value === sort).label}</p>
 				<Segmented label="Sort by" options={sortOptions} value={sort} onChange={setSort} />
 			</div>
 
-			<div style={rowStyle}>
-				<span style={captionStyle}>Uncontrolled with string options</span>
+			<div>
+				<p className="playground__caption">Uncontrolled with string options</p>
 				<Segmented label="Range" options={['Day', 'Week', 'Month', 'Year']} defaultValue="Week" />
 			</div>
 
-			<div style={rowStyle}>
-				<span style={captionStyle}>One option disabled</span>
+			<div>
+				<p className="playground__caption">One option disabled</p>
 				<Segmented
 					label="View"
 					options={[
@@ -40,8 +36,8 @@ export default function SegmentedDemo() {
 				/>
 			</div>
 
-			<div style={rowStyle}>
-				<span style={captionStyle}>Whole group disabled</span>
+			<div>
+				<p className="playground__caption">Whole group disabled</p>
 				<Segmented label="Sort by, disabled" options={sortOptions} defaultValue="popular" disabled />
 			</div>
 		</div>
