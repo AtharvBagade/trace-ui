@@ -1,5 +1,4 @@
-import { IconTile } from '../../components';
-import { BriefcaseIcon, ClockIcon, FileIcon, HomeIcon, ReceiptIcon, StarIcon } from '../../icons';
+import { IconTile, BriefcaseIcon, ClockIcon, FileIcon, HomeIcon, ReceiptIcon, StarIcon } from '../../components';
 
 const colors = [
 	{ color: 'apricot', label: 'Apricot', icon: <HomeIcon /> },
@@ -14,28 +13,35 @@ const colors = [
 	{ color: 'latte', label: 'Latte', icon: <ClockIcon /> },
 ];
 
-const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 };
-
 export default function IconTileDemo() {
 	return (
-		<div style={{ display: 'grid', gap: 16 }}>
-			<div style={row}>
-				{colors.map((item) => (
-					<IconTile key={item.color} color={item.color} label={item.label} icon={item.icon} />
-				))}
+		<div className="playground__stack">
+			<div>
+				<p className="playground__caption">Size 32</p>
+				<div className="playground__row">
+					{colors.map((item) => (
+						<IconTile key={item.color} color={item.color} label={item.label} icon={item.icon} />
+					))}
+				</div>
 			</div>
-			<div style={row}>
-				{colors.map((item) => (
-					<IconTile key={item.color} color={item.color} size={20} label={item.label} icon={item.icon} />
-				))}
+			<div>
+				<p className="playground__caption">Size 20</p>
+				<div className="playground__row">
+					{colors.map((item) => (
+						<IconTile key={item.color} color={item.color} size={20} label={item.label} icon={item.icon} />
+					))}
+				</div>
 			</div>
-			<div style={row}>
-				<IconTile icon={<FileIcon />} label="Default category colour" />
-				<span style={{ '--cat': 'var(--coral)' }}>
-					<IconTile icon={<FileIcon />} label="Category colour set by the parent" />
-				</span>
-				<IconTile icon={<ReceiptIcon />} />
-				<IconTile icon={<ReceiptIcon />} size={20} />
+			<div>
+				<p className="playground__caption">Category colour, and decorative tiles without a label</p>
+				<div className="playground__row">
+					<IconTile icon={<FileIcon />} label="Default category colour" />
+					<div className="playground__row" data-cat="coral">
+						<IconTile icon={<FileIcon />} label="Category colour set by the parent" />
+					</div>
+					<IconTile icon={<ReceiptIcon />} />
+					<IconTile icon={<ReceiptIcon />} size={20} />
+				</div>
 			</div>
 		</div>
 	);
