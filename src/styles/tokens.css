@@ -44,8 +44,9 @@
 	--font-sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
 	--font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 
-	/* r = border radius, smallest to largest: kbd keycaps, xs nav items, icon tiles, sm badges,
-	   r buttons and fields, lg cards, full pills. bw = border width. */
+	/* r = border radius. Size suffixes: xs = extra small, sm = small, (none) = default, lg = large.
+	   Smallest to largest: kbd keycaps, xs nav items, icon tiles, sm badges, r buttons and fields,
+	   lg cards, full pills. bw = border width. */
 	--r-kbd: 3px;
 	--r-xs: 4px;
 	--r-icon: 5px;
@@ -55,8 +56,9 @@
 	--r-full: 9999px;
 	--bw: 1px;
 
-	/* sh = box shadow. sm resting controls and pressed state, sh control hover and resting cards,
-	   lg card hover, xl feature-card hover, key keycaps. */
+	/* sh = box shadow. Size suffixes: sm = small, (none) = default, lg = large, xl = extra large.
+	   sm resting controls and pressed state, sh control hover and resting cards, lg card hover,
+	   xl feature-card hover, key keycaps. */
 	--sh-sm: 0 1px 2px #2a27230f;
 	--sh: 0 1px 2px #2a27230d, 0 4px 14px #2a27230f;
 	--sh-lg: 0 2px 4px #2a27230d, 0 12px 28px #2a272314;
