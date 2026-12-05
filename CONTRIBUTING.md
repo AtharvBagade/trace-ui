@@ -22,7 +22,7 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 index.html                 # loads DM Sans from Google Fonts, mounts the playground
 src/
   main.jsx                 # playground entry
-  App.jsx                  # playground shell; auto-loads every section
+  App.jsx                  # playground shell; imports every section
   styles/
     tokens.css             # DESIGN.md › Tokens, :root and .dark
     base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
@@ -44,7 +44,7 @@ src/
 
 - The foundation work creates **every** component folder with a stub (`export function X() { return null }`
   and an empty `.css`), writes `components/index.js` with all exports, creates a stub playground section per component
-  issue, and wires the playground to load sections with `import.meta.glob('./playground/sections/*.jsx', { eager: true })`.
+  issue, and imports every section in `App.jsx`, so component PRs never touch `App.jsx`.
 - Playground sections import only from `components/index.js` (`import { Button } from '../../components'`), never from a
   component folder, so the playground uses the same public API as an app and a missing export fails the build.
 - After that, a component PR edits **only** its own `src/components/<Name>/` folder and its own
