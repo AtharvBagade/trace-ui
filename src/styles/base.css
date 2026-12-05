@@ -52,7 +52,8 @@ body {
   transition-timing-function: var(--ease);
 }
 
-.tu-press:not(:disabled):hover {
+.tu-press:not(:disabled):hover,
+[data-interactive]:not(:disabled):hover {
   transform: translateY(-1px);
   box-shadow: var(--sh-lg);
 }
@@ -61,7 +62,8 @@ body {
   box-shadow: var(--sh-xl);
 }
 
-.tu-press:not(:disabled):active {
+.tu-press:not(:disabled):active,
+[data-interactive]:not(:disabled):active {
   transform: none;
   box-shadow: var(--sh-sm);
 }
@@ -83,7 +85,8 @@ body {
     transition: none !important;
   }
 
-  .tu-press:not(:disabled):hover {
+  .tu-press:not(:disabled):hover,
+  [data-interactive]:not(:disabled):hover {
     transform: none;
   }
 }
