@@ -1,5 +1,52 @@
+import { forwardRef, useId } from 'react';
 import './Hero.css';
 
-export function Hero() {
-	return null;
-}
+/**
+ * Page header panel: a card tinted with the scope's `--cat`, with an eyebrow,
+ * a display title, a lead and a row of badges. Set `--cat` on the hero or a
+ * parent to change the tint.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.index] Short index shown in the mono chip, e.g. "02".
+ * @param {React.ReactNode} [props.eyebrow] Label text next to the index chip.
+ * @param {React.ReactNode} props.title Display heading, rendered as the page `<h1>`.
+ * @param {React.ReactNode} [props.lead] Lead paragraph under the title.
+ * @param {React.ReactNode} [props.icon] Outline icon drawn oversized in the corner; decorative.
+ * @param {React.ReactNode} [props.children] Badges shown under the lead.
+ * @param {string} [props.className='']
+ */
+export const Hero = forwardRef(function Hero(
+	{ index, eyebrow, title, lead, icon, children, className = '', ...rest },
+	ref,
+) {
+	const titleId = useId();
+	const hasEyebrow = index != null || eyebrow != null;
+
+	return (
+		<section
+			ref={ref}
+			className={`tu-hero ${className}`.trim()}
+			aria-labelledby={title != null ? titleId : undefined}
+			{...rest}
+		>
+			{icon != null && (
+				<div className="tu-hero__icon" aria-hidden="true">
+					{icon}
+				</div>
+			)}
+			{hasEyebrow && (
+				<div className="tu-hero__eyebrow">
+					{index != null && <span className="tu-hero__index">{index}</span>}
+					{eyebrow != null && <span className="tu-hero__label">{eyebrow}</span>}
+				</div>
+			)}
+			{title != null && (
+				<h1 id={titleId} className="tu-hero__title">
+					{title}
+				</h1>
+			)}
+			{lead != null && <p className="tu-hero__lead">{lead}</p>}
+			{children != null && <div className="tu-hero__badges">{children}</div>}
+		</section>
+	);
+});
