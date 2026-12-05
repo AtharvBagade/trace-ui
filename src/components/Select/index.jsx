@@ -4,7 +4,8 @@ import './Select.css';
 
 /**
  * Native select styled as an Input field, with a chevron in the field.
- * `className` goes on the field wrapper; `ref` and every other prop go on the `<select>`,
+ * Renders a `<div>` wrapper with a `<label for>`, so the hint and error are read once, via `aria-describedby`.
+ * `className` goes on the wrapper; `ref` and every other prop go on the `<select>`,
  * so `value` + `onChange` (controlled) and `defaultValue` (uncontrolled) work as on a native select.
  *
  * @param {object} props
@@ -17,15 +18,17 @@ import './Select.css';
  * @param {string} [props.defaultValue] Initial value (uncontrolled).
  * @param {(event: import('react').ChangeEvent<HTMLSelectElement>) => void} [props.onChange]
  * @param {boolean} [props.disabled]
+ * @param {string} [props.id] Id for the `<select>`; generated when omitted.
  * @param {string} [props.className='']
  */
 export const Select = forwardRef(function Select(
-	{ label, hint, error, required = false, options = [], className = '', ...rest },
+	{ label, hint, error, required = false, options = [], id, className = '', ...rest },
 	ref
 ) {
-	const id = useId();
-	const hintId = `${id}-hint`;
-	const errorId = `${id}-error`;
+	const generatedId = useId();
+	const controlId = id || generatedId;
+	const hintId = `${controlId}-hint`;
+	const errorId = `${controlId}-error`;
 
 	let describedBy;
 	if (error) {
@@ -35,16 +38,17 @@ export const Select = forwardRef(function Select(
 	}
 
 	return (
-		<label className={`tu-select ${className}`.trim()}>
+		<div className={`tu-select ${className}`.trim()}>
 			{label && (
-				<span className="tu-select__label">
+				<label htmlFor={controlId} className="tu-select__label">
 					{label}
 					{required && <span className="tu-select__required" aria-hidden="true">*</span>}
-				</span>
+				</label>
 			)}
 			<span className="tu-select__box">
 				<select
 					ref={ref}
+					id={controlId}
 					className="tu-select__control"
 					required={required}
 					aria-invalid={error ? true : undefined}
@@ -61,6 +65,6 @@ export const Select = forwardRef(function Select(
 			</span>
 			{error && <span id={errorId} className="tu-select__error">{error}</span>}
 			{!error && hint && <span id={hintId} className="tu-select__hint">{hint}</span>}
-		</label>
+		</div>
 	);
 });

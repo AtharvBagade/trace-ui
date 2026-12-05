@@ -5,7 +5,7 @@ export default function SwitchDemo() {
 	const [sync, setSync] = useState(true);
 
 	return (
-		<div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+		<div className="playground__row">
 			<Switch label="Email updates" />
 			<Switch label="Dark previews" defaultChecked />
 			<Switch label={`Sync files (${sync ? 'on' : 'off'})`} checked={sync} onChange={setSync} />

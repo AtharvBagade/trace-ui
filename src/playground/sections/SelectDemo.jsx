@@ -11,7 +11,7 @@ export default function SelectDemo() {
 	const [region, setRegion] = useState('us');
 
 	return (
-		<div style={{ display: 'grid', gap: 20, maxWidth: 360 }}>
+		<div className="playground__grid">
 			<Select label="Format" options={['PDF', 'PNG', 'SVG']} defaultValue="PNG" />
 			<Select
 				label="Region"
