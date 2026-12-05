@@ -22,11 +22,6 @@
 	border-color: var(--edge-strong);
 }
 
-.tu-button:disabled {
-	opacity: 0.4;
-	cursor: not-allowed;
-}
-
 .tu-button[data-variant="primary"] {
 	background: var(--espresso);
 	border-color: var(--espresso);
@@ -42,6 +37,12 @@
 .tu-button[data-variant="ghost"] {
 	background: transparent;
 	border-color: transparent;
+	box-shadow: none;
+}
+
+.tu-button[data-variant="ghost"]:hover,
+.tu-button[data-variant="ghost"]:active {
+	transform: none;
 	box-shadow: none;
 }
 

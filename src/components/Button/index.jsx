@@ -33,10 +33,9 @@ export const Button = forwardRef(function Button(
 			ref={ref}
 			type={type}
 			disabled={disabled}
-			className={`tu-button ${className}`.trim()}
+			className={`tu-button tu-press ${className}`.trim()}
 			data-variant={variant}
 			data-size={size}
-			data-interactive={variant !== 'ghost' || undefined}
 			{...rest}
 		>
 			{leadingIcon && <span className="tu-button__icon" aria-hidden="true">{leadingIcon}</span>}
