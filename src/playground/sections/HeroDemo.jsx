@@ -1,9 +1,8 @@
-import { Hero, SectionHeader, Badge, Button } from '../../components';
-import { BriefcaseIcon, ReceiptIcon } from '../../icons';
+import { Hero, SectionHeader, Badge, Button, BriefcaseIcon, ReceiptIcon } from '../../components';
 
 export default function HeroDemo() {
 	return (
-		<div style={{ display: 'grid', gap: '48px' }}>
+		<div className="playground__stack">
 			<Hero
 				index="02"
 				eyebrow="Category"
@@ -20,7 +19,7 @@ export default function HeroDemo() {
 				title="Receipts"
 				lead="A hero with a coral tint, no eyebrow and no badges."
 				icon={<ReceiptIcon />}
-				style={{ '--cat': 'var(--coral)' }}
+				data-cat="coral"
 			/>
 
 			<Hero title="Title only" />
