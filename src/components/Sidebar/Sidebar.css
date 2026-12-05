@@ -1,0 +1,254 @@
+.tu-sidebar {
+	position: fixed;
+	inset-block: 0;
+	left: 0;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	width: var(--sidebar-width);
+	max-width: calc(100vw - 48px);
+	padding: 16px;
+	background: var(--paper-2);
+	color: var(--ink);
+	box-shadow: var(--sh-xl);
+}
+
+/* Hidden after the slide ends so off-screen links leave the tab order. */
+.tu-sidebar:not([data-open]) {
+	visibility: hidden;
+	transform: translateX(-100%);
+	transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow), background-color var(--dur-slow) var(--ease);
+}
+
+.tu-sidebar[data-open] {
+	visibility: visible;
+	transform: none;
+	transition: transform var(--dur-slow) var(--ease), visibility 0s linear 0s, background-color var(--dur-slow) var(--ease);
+}
+
+.tu-sidebar__top {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tu-sidebar__header {
+	flex: 1;
+	min-width: 0;
+}
+
+.tu-sidebar__close {
+	flex: none;
+	height: 32px;
+	padding-inline: 10px;
+	border: var(--bw) solid transparent;
+	border-radius: var(--r);
+	background: transparent;
+	color: var(--ink-2);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.tu-sidebar__close:hover {
+	background: var(--hover);
+	color: var(--ink);
+}
+
+.tu-sidebar__close:active {
+	background: var(--active);
+}
+
+.tu-sidebar__nav {
+	flex: 1;
+	min-height: 0;
+	margin-inline: -4px;
+	padding: 4px;
+	overflow-y: auto;
+}
+
+.tu-sidebar__footer {
+	margin-top: auto;
+	padding-top: 16px;
+}
+
+.tu-sidebar__scrim {
+	position: fixed;
+	inset: 0;
+	z-index: 49;
+	padding: 0;
+	border: 0;
+	background: color-mix(in srgb, var(--paper) 70%, transparent);
+	cursor: default;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.tu-sidebar__scrim[data-open] {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.tu-sidebar-group__label {
+	display: block;
+	margin: 12px 0 4px;
+	padding-inline: 8px;
+	color: var(--ink-3);
+	font-size: 12.5px;
+	line-height: 1.4;
+	font-weight: 600;
+}
+
+.tu-sidebar-group__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 0;
+	list-style: none;
+}
+
+.tu-sidebar-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 36px;
+	padding-inline: 8px;
+	border: 2px solid transparent;
+	border-radius: var(--r-xs);
+	color: var(--ink-2);
+	font-size: 13.5px;
+	line-height: 1.3;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.tu-sidebar-item[href]:hover {
+	background: var(--hover);
+	color: var(--ink);
+}
+
+.tu-sidebar-item[href]:active {
+	background: var(--active);
+}
+
+.tu-sidebar-item[aria-current="page"] {
+	background: var(--cat);
+	border-color: var(--edge);
+	color: var(--on-cat);
+	font-weight: 700;
+}
+
+.tu-sidebar-item[aria-current="page"]:hover {
+	background: var(--cat);
+	color: var(--on-cat);
+}
+
+.tu-sidebar-item[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.tu-sidebar-item__icon {
+	display: inline-flex;
+	flex: none;
+	color: currentColor;
+}
+
+.tu-sidebar-item__tile {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--edge);
+	border-radius: var(--r-xs);
+	background: var(--cat);
+	color: var(--on-cat);
+}
+
+.tu-sidebar-item__tile svg {
+	width: 12px;
+	height: 12px;
+}
+
+.tu-sidebar-item__label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tu-sidebar-item__count {
+	flex: none;
+	color: var(--ink-4);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	line-height: 1.4;
+	font-weight: 900;
+	font-variant-numeric: tabular-nums;
+}
+
+.tu-sidebar-item[aria-current="page"] .tu-sidebar-item__count {
+	color: var(--on-cat);
+}
+
+.tu-sidebar-item__subs {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-top: 2px;
+}
+
+.tu-sidebar-item__subs a {
+	display: flex;
+	align-items: center;
+	min-height: 32px;
+	padding-left: 38px;
+	padding-right: 8px;
+	border-radius: var(--r-xs);
+	color: var(--ink-3);
+	font-size: 13px;
+	line-height: 1.3;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.tu-sidebar-item__subs a:hover {
+	background: var(--hover);
+	color: var(--ink);
+}
+
+.tu-sidebar-item__subs a[aria-current] {
+	color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tu-sidebar:not([data-open]),
+	.tu-sidebar[data-open] {
+		transition: none;
+	}
+}
+
+@media (min-width: 768px) {
+	.tu-sidebar {
+		position: static;
+		z-index: auto;
+		flex: none;
+		max-width: none;
+		height: 100%;
+		box-shadow: none;
+	}
+
+	.tu-sidebar:not([data-open]),
+	.tu-sidebar[data-open] {
+		visibility: visible;
+		transform: none;
+		transition: background-color var(--dur-slow) var(--ease);
+	}
+
+	.tu-sidebar__close,
+	.tu-sidebar__scrim {
+		display: none;
+	}
+}
