@@ -32,7 +32,7 @@ src/
   components/
     index.js               # public exports, one line per component
     Button/
-      Button.jsx
+      index.jsx
       Button.css
     Card/ ...
   demo/
