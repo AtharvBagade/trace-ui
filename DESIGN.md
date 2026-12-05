@@ -4,31 +4,11 @@
 > Serif headlines over a soft rounded sans. Quiet surfaces and tactile controls
 > that lift on hover and settle on press.
 
-This document is the source of truth for trace-ui's look **and** for how it is built.
-Agents working on GitHub issues should read §0, §2, §3 and §8 in full, then the
-section for their component in §4.
+This document is the source of truth for how trace-ui looks and behaves.
 
 Visual references:
 - Claude Design canvas *trace-ui Components*, artboard **Option B · Sentient + Chillax** (chosen look) and **Catalogue** (component inventory and props).
 - The tool directory at jellykit.site, which inspired the system. We borrow its structure, rhythm and interaction model. We copy none of its brand, logo, name or illustrations.
-
----
-
-## 0. Stack and dependency policy
-
-| Decision | Choice |
-|---|---|
-| UI | React 18, function components only |
-| Styling | **Plain CSS**: one `tokens.css`, one `base.css`, one `.css` file per component. **No Tailwind, PostCSS, CSS-in-JS or CSS Modules.** |
-| Runtime dependencies | `react`, `react-dom`. **Nothing else.** |
-| Dev dependencies | `vite`, `@vitejs/plugin-react`. Nothing else without an issue that justifies it. |
-| Fonts | Sentient and Chillax from Fontshare (see §2.6). Not committed to the repo. |
-| Class names | Small local `cx()` helper in `src/lib/cx.js`, not `clsx` |
-| Icons | Inline SVG components in `src/icons/`, not an icon package |
-| Theming | CSS custom properties; dark mode = `.dark` class on `<html>` |
-
-Removed from the current repo: `tailwindcss`, `postcss`, `autoprefixer`, `postcss.config.js`,
-`tailwind.config.js` and `design.json`. The build tools move from `dependencies` to `devDependencies`.
 
 ---
 
@@ -127,7 +107,7 @@ highest-contrast element on the page.
 --font-mono:    ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 ```
 
-**Loading.** The demo's `index.html` loads both from the Fontshare CSS API:
+**Loading.** Load both from the Fontshare CSS API:
 
 ```html
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -135,9 +115,8 @@ highest-contrast element on the page.
       href="https://api.fontshare.com/v2/css?f[]=sentient@400,401,500&f[]=chillax@400,500,600,700&display=swap">
 ```
 
-The library itself only names the families in `tokens.css`; apps choose how to load them.
-Font files are **not** committed. The ITF Free Font License allows self-hosting for your own
-sites but not redistributing the files to others, and a repo can become public.
+The tokens only name the families; each app chooses how to load them. Font files are not
+redistributed with trace-ui (the ITF Free Font License allows self-hosting for your own sites only).
 
 **Scale**
 
@@ -261,10 +240,10 @@ Preview wells use a faint diagonal hatch:
 
 ## 4. Components
 
-Each component lives in `src/components/<Name>/` (see §8). Props listed here are the public API.
+Props listed here are each component's public API.
 Every component also forwards `className`, `ref` and any other props (`...rest`) to its root element.
 
-### 4.1 Button · *shipped, needs refit*
+### 4.1 Button
 
 Root `<button class="tu-button" data-variant data-size>`.
 Base: `inline-flex`, gap 8, radius `--r`, `1px` border, Chillax 14/600, `.tu-press`.
@@ -285,9 +264,8 @@ Sizes: `sm` 32px / 13px, `md` 38px / 14px (default), `lg` 46px / 15px / 700.
 | `type`      | `'button' \| 'submit' \| 'reset'`           | `'button'`    |
 | `disabled`  | `boolean`                                   | `false`       |
 
-The current `outline` maps to `secondary` and `solid` maps to `primary`.
 
-### 4.2 Card · *shipped, needs refit*
+### 4.2 Card
 
 Root `<div class="tu-card" data-variant>`, `--surface`, `1px --edge`, radius `--r-lg`, shadow `--sh`, `overflow: hidden`.
 
@@ -304,12 +282,12 @@ Root `<div class="tu-card" data-variant>`, `--surface`, `1px --edge`, radius `--
 | `interactive` | `boolean` (adds `.tu-press`)            | `false`     |
 | `as`          | `'div' \| 'a' \| 'article' \| 'button'` | `'div'`     |
 
-Parts kept: `CardHeader`, `CardTitle` (Sentient 21/500), `CardDescription` (14 `--ink-3`), `CardContent`,
+Parts: `CardHeader`, `CardTitle` (Sentient 21/500), `CardDescription` (14 `--ink-3`), `CardContent`,
 `CardFooter` (top border `--line-soft`). New optional parts for the feature-card anatomy:
 - `CardMeta`: a row with `px 16 py 10`, bottom border, a `Label` at each end.
 - `CardPreview`: `min-height 150`, `p 24`, `.tu-stripes` over the `--cat` tint, bottom border.
 
-### 4.3 Label · *planned*
+### 4.3 Label
 
 `<span class="tu-label">`: Chillax 12.5/600, `--ink-3`, sentence case. Used for eyebrows, breadcrumbs and meta.
 
@@ -317,7 +295,7 @@ Parts kept: `CardHeader`, `CardTitle` (Sentient 21/500), `CardDescription` (14 `
 |------|-------------------------------|----------|
 | `as` | `'span' \| 'p' \| 'label' \| 'div'` | `'span'` |
 
-### 4.4 Kbd · *planned*
+### 4.4 Kbd
 
 Renders one `<kbd class="tu-kbd">` per key. Mono 10.5/700, height 16, `px 4`, radius 3,
 `--surface` background, `1px --edge`, hard offset shadow, 4px gap between caps.
@@ -326,7 +304,7 @@ Renders one `<kbd class="tu-kbd">` per key. Mono 10.5/700, height 16, `px 4`, ra
 |--------|------------|---------|
 | `keys` | `string[]` | —       |
 
-### 4.5 Badge · *planned*
+### 4.5 Badge
 
 Non-interactive. Height 24, `px 8`, radius `--r-sm`, Chillax 12/600.
 
@@ -342,7 +320,7 @@ Non-interactive. Height 24, `px 8`, radius `--r-sm`, Chillax 12/600.
 | `status` | `'success' \| 'warning' \| 'danger'`     | `'success'` |
 | `color`  | pastel token name, e.g. `'mint'`         | `'mint'`    |
 
-### 4.6 Chip · *planned*
+### 4.6 Chip
 
 Interactive filter pill. `<button class="tu-chip" aria-pressed>`: min-height 30, `px 11 py 2`,
 radius `--r`, Chillax 12.5/600, `--surface`, `1px --edge`, `.tu-press`.
@@ -354,7 +332,7 @@ Selected: `--espresso` background, `--on-espresso` text. `tone="danger"`: `--dan
 | `tone`     | `'default' \| 'danger'`  | `'default'` |
 | `onClick`  | `() => void`             | —           |
 
-### 4.7 IconTile · *planned*
+### 4.7 IconTile
 
 Square, radius 5 (4 at size 20), `2px solid --edge`, background = colour token, icon `#111`, icon 16px
 stroke 2. The main carrier of category identity. Decorative unless `label` is given.
@@ -366,7 +344,7 @@ stroke 2. The main carrier of category identity. Decorative unless `label` is gi
 | `size`  | `20 \| 32`                                   | `32`    |
 | `label` | `string` (adds `role="img"` and `aria-label`) | —       |
 
-### 4.8 Input and Textarea · *planned*
+### 4.8 Input and Textarea
 
 Field wrapper: `<label class="tu-field">` with label text (`Label` style), control, then hint or error.
 Control: height 38 (Textarea: auto, `rows` 3, `py 10`), `px 12`, radius `--r`, `--field`, `1px --edge`,
@@ -381,7 +359,7 @@ Chillax 14.5/500, placeholder `--ink-4`. Hover: `--edge-strong`. Error: border a
 | `required` | `boolean` (adds a `--danger` asterisk)   | `false` |
 | `...props` | native input or textarea attributes      | —       |
 
-### 4.9 Select · *planned*
+### 4.9 Select
 
 Native `<select>` styled like Input, with a custom chevron drawn by an inline SVG background
 (token-coloured via `currentColor` mask or a sibling SVG). Same `label`, `hint`, `error`, `required` props.
@@ -391,7 +369,7 @@ Native `<select>` styled like Input, with a custom chevron drawn by an inline SV
 | `options` | `(string \| { value, label })[]`                  | —       |
 | `value` / `onChange` | controlled like a native select       | —       |
 
-### 4.10 Switch · *planned*
+### 4.10 Switch
 
 `<button role="switch" aria-checked class="tu-switch">`: 40×24, radius full, `1px --edge`.
 Track off `--surface-2`, on `--espresso`. Knob 18px `--surface` with `--sh-sm`, moves by `translateX(16px)`.
@@ -404,7 +382,7 @@ Always paired with a visible label or `aria-label`.
 | `label`    | `string`                 | —       |
 | `disabled` | `boolean`                | `false` |
 
-### 4.11 SearchTrigger · *planned*
+### 4.11 SearchTrigger
 
 A button that looks like a field: height 38, radius `--r`, `--field`, `1px --edge`, search icon
 (`--ink-3`), placeholder text 13.5/600 `--ink-3`, `Kbd` right-aligned. Calls `onOpen` on click and
@@ -416,7 +394,7 @@ on the shortcut (default ⌘K / Ctrl+K). The shortcut listener is added only whi
 | `shortcut`    | `string[]`    | `['⌘', 'K']`          |
 | `onOpen`      | `() => void`  | —                     |
 
-### 4.12 Segmented · *planned (replaces tabs)*
+### 4.12 Segmented
 
 `role="radiogroup"`; each option a `role="radio"` button. Track `--surface-2`, radius `--r`, `p 2`, `1px --edge`.
 Option height 30, `px 12`, 12.5/600. Selected: `--surface`, `--sh-sm`, `--ink`; others `--ink-3`.
@@ -429,7 +407,7 @@ Arrow keys move the selection (roving `tabIndex`).
 | `onChange` | `(value) => void`                   | —       |
 | `label`    | `string` (`aria-label` of the group) | —      |
 
-### 4.13 Accordion · *planned*
+### 4.13 Accordion
 
 Two variants:
 - `contained`: rows inside one card; rows divided by `--line-soft`; trigger min-height 52, `px 16`,
@@ -448,7 +426,7 @@ Triggers are `<button aria-expanded aria-controls>`; panels are `role="region" a
 | `variant`     | `'contained' \| 'separate'`                  | `'contained'` |
 | `onChange`    | `(openIds) => void`                          | —             |
 
-### 4.14 ConfigForm · *planned*
+### 4.14 ConfigForm
 
 Renders a form from a field config array, using only trace-ui parts.
 
@@ -480,7 +458,7 @@ Errors appear after the first submit, then update live. On a valid submit, `onSu
 | `field.options`   | for `select` and `segmented`                      | —          |
 | `field.validate`  | `(value, values) => string \| undefined`          | —          |
 
-### 4.15 Sidebar, SidebarItem, TopBar · *planned*
+### 4.15 Sidebar, SidebarItem, TopBar
 
 - **Sidebar**: width 248, `--paper-2`, `p 16`. Group label = `Label` (`px 8`, `mt 12 mb 4`). Footer slot pinned to the bottom (`margin-top: auto`).
 - **SidebarItem**: height 36, `px 8`, gap 10, radius 4, `2px transparent` border, 13.5/700, leading icon or 20px `IconTile`, right-aligned mono count in `--ink-4`. Hover `--hover`. Active: background `--cat`, text `#111`, border `--edge`, `aria-current="page"`, and children (sub-links 13/500, indented 38px) shown.
@@ -494,7 +472,7 @@ Errors appear after the first submit, then update live. On a valid submit, `onSu
 | SidebarItem  | `icon`, `label`, `count`, `active`, `href`, `children` (sub-links) |
 | TopBar       | `back` (`{ href, label }`), `breadcrumb`, `actions` |
 
-### 4.16 Hero · *planned*
+### 4.16 Hero
 
 A `Card` with `p 24 → 48`, tint `color-mix(in srgb, var(--cat) 34%, var(--surface))`.
 Contents: eyebrow row (mono index chip + `Label`), Display h1, Lead (`max-width 640`, `mt 16`),
@@ -510,7 +488,7 @@ then a slot for badges (`mt 22`, gap 12). Decoration: one oversized outline icon
 | `icon`     | `ReactNode` (decorative) | — |
 | `children` | badges row  | —       |
 
-### 4.17 SectionHeader · *planned*
+### 4.17 SectionHeader
 
 h2 (Sentient 24–28/500) left, optional action right (usually a ghost Button or a Segmented), `mb 16`.
 
@@ -552,84 +530,4 @@ everywhere. No emoji in UI chrome.
 - Real elements only: `<button>`, `<a href>`, `<input>` with `<label>`. Never `onClick` on a `div`.
 - Every interactive element shows the focus outline. Hit targets are at least 32px (most are 36–38px).
 - Composite widgets follow WAI-ARIA patterns: Accordion (disclosure), Segmented (radio group), Switch (switch).
-- The demo has a "Skip to content" link as its first focusable element.
-
----
-
-## 8. Architecture and conventions (read before any issue)
-
-### 8.1 Folder structure
-
-```
-index.html                 # loads Fontshare fonts, mounts the demo
-src/
-  main.jsx                 # demo entry
-  App.jsx                  # demo shell; auto-loads every demo section
-  styles/
-    tokens.css             # §2, :root and .dark
-    base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
-  lib/
-    cx.js                  # cx(...args) → class string
-  icons/                   # inline SVG components (stroke = currentColor)
-  components/
-    index.js               # public exports: one line per component, written once in the foundation issue
-    Button/
-      Button.jsx
-      Button.css
-    Card/ ...
-  demo/
-    sections/
-      ButtonDemo.jsx       # one file per component; picked up automatically
-      ...
-```
-
-### 8.2 Avoiding merge conflicts between parallel agents
-
-- The foundation issue creates **every** component folder with a stub (`export function X() { return null }`
-  and an empty `.css`), writes `components/index.js` with all exports, and wires the demo to load sections with
-  `import.meta.glob('./demo/sections/*.jsx', { eager: true })`.
-- After that, a component issue edits **only** its own `src/components/<Name>/` folder and its own
-  `src/demo/sections/<Name>Demo.jsx`. Touching anything else needs a note in the PR explaining why.
-- Shared needs (a new token, a new icon) go in the PR description as a request, or as a small separate PR.
-
-### 8.3 CSS conventions
-
-- Class prefix `tu-`. Block: `.tu-button`. Part: `.tu-card__title`. Variants and sizes as data attributes:
-  `.tu-button[data-variant="primary"]`, `.tu-button[data-size="lg"]`. States use real attributes where they exist:
-  `[aria-pressed="true"]`, `[aria-expanded="true"]`, `[aria-checked="true"]`, `:disabled`, `[aria-invalid="true"]`.
-- Each component imports its own CSS at the top of its `.jsx` (`import './Button.css'`).
-- Only tokens from `tokens.css`. No hex values, except `#111` via `--on-cat`.
-- No `!important` outside the reduced-motion rule. Selectors at most two levels deep.
-- Mobile-first; one breakpoint at 768px unless a component spec says otherwise.
-
-### 8.4 Component conventions
-
-- Named exports only. Function components with `forwardRef` for anything that renders a focusable or measurable root.
-- Spread `...rest` onto the root and merge `className` with `cx()`.
-- Controlled and uncontrolled support where it applies (`value` + `onChange`, or `defaultValue`).
-- Generate ids with `React.useId()` for label, hint and panel associations.
-- JSDoc on each exported component listing its props (we are not adding TypeScript).
-- No new dependencies.
-
-### 8.5 Definition of done (every component issue)
-
-- [ ] Matches §4 for this component, in light and dark (toggle in the demo).
-- [ ] Hover, active, focus-visible and disabled states (where they apply) all present and smooth.
-- [ ] Works by keyboard alone; correct roles and ARIA attributes.
-- [ ] Reduced motion respected.
-- [ ] Demo section added in `src/demo/sections/<Name>Demo.jsx` showing every variant and state.
-- [ ] Only tokens used; no files outside the component's folder and demo section changed.
-- [ ] `npm run build` passes with no warnings.
-
----
-
-## 9. Work plan
-
-Tracked in GitHub issue **#17**. Every issue is labelled `design-system` plus its wave.
-
-| Wave | Runs in parallel? | Issues |
-|------|-------------------|--------|
-| 0    | No, blocks everything | #2 Foundation: remove Tailwind, tokens, base CSS, stubs, demo shell |
-| 1    | Yes, all at once  | #3 Button · #4 Card · #5 Label + Kbd · #6 Badge + Chip · #7 IconTile · #8 Input + Textarea · #9 Select + Switch · #10 Segmented · #11 Accordion · #12 Sidebar + TopBar · #13 Hero + SectionHeader |
-| 2    | Yes               | #14 SearchTrigger (needs #5) · #15 ConfigForm (needs #3, #8, #9, #10) |
-| 3    | No                | #16 Demo page: full catalogue in the chosen look, README |
+- Pages built with trace-ui start with a "Skip to content" link as the first focusable element.
