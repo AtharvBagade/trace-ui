@@ -1,0 +1,43 @@
+.tu-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 24px;
+	padding-inline: 8px;
+	border: var(--bw) solid transparent;
+	border-radius: var(--r-sm);
+	background: var(--espresso);
+	color: var(--on-espresso);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.tu-badge[data-tone="status"] {
+	background: transparent;
+	color: var(--ink-2);
+}
+
+.tu-badge[data-tone="pastel"] {
+	background: var(--badge-color);
+	border-color: var(--edge);
+	color: var(--on-cat);
+}
+
+.tu-badge__dot {
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: var(--r-full);
+	background: var(--success);
+}
+
+.tu-badge[data-status="warning"] .tu-badge__dot {
+	background: var(--warning);
+}
+
+.tu-badge[data-status="danger"] .tu-badge__dot {
+	background: var(--danger);
+}
