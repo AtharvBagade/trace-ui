@@ -69,9 +69,14 @@ body {
 }
 
 .tu-press:disabled,
-.tu-press[aria-disabled="true"] {
+[data-interactive]:disabled {
 	opacity: 0.4;
 	cursor: not-allowed;
+}
+
+a[aria-disabled="true"] {
+	opacity: 0.4;
+	pointer-events: none;
 }
 
 :focus-visible {
