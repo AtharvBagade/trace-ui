@@ -6,19 +6,23 @@
 	--surface-2: #efebe3;
 	--field: #ffffff;
 
-	/* ink = text colour, quieter as the number rises: body, lead, labels, placeholders and counts only. */
+	/* ink = text colour, quieter as the number rises: body, lead, labels, placeholders and counts only.
+	   ink-rgb = the ink colour as bare R G B channels, for rgb(var(--ink-rgb) / alpha). */
 	--ink: #2a2723;
 	--ink-2: #4d4943;
 	--ink-3: #6e6a62;
 	--ink-4: #9e998f;
 	--ink-rgb: 42 39 35;
 
+	/* Browns. on-espresso = text on an espresso background. accent = links and the focus outline. */
 	--espresso: #4a3426;
 	--on-espresso: #fbf6ef;
 	--caramel: #b08463;
 	--latte: #e0c7aa;
 	--accent: #8a5a3b;
 
+	/* edge = borders (edge-strong on hover), line-soft = dividers, hover and active = translucent washes
+	   laid over an element when hovered or pressed. */
 	--edge: #2a272321;
 	--edge-strong: #2a27233d;
 	--line-soft: #2a272314;
@@ -45,8 +49,8 @@
 	--font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 
 	/* r = border radius. Size suffixes: xs = extra small, sm = small, (none) = default, lg = large.
-	   Smallest to largest: kbd keycaps, xs nav items, icon tiles, sm badges, r buttons and fields,
-	   lg cards, full pills. bw = border width. */
+	   Smallest to largest: kbd = keyboard keycaps, xs = nav items, icon = icon tiles, sm = badges,
+	   r = buttons and fields, lg = cards, full = fully rounded pills. bw = border width. */
 	--r-kbd: 3px;
 	--r-xs: 4px;
 	--r-icon: 5px;
@@ -57,20 +61,22 @@
 	--bw: 1px;
 
 	/* sh = box shadow. Size suffixes: sm = small, (none) = default, lg = large, xl = extra large.
-	   sm resting controls and pressed state, sh control hover and resting cards, lg card hover,
-	   xl feature-card hover, key keycaps. */
+	   sm = resting controls and the pressed state, sh = control hover and resting cards, lg = card hover,
+	   xl = feature-card hover, key = the hard offset shadow under keyboard keycaps. */
 	--sh-sm: 0 1px 2px #2a27230f;
 	--sh: 0 1px 2px #2a27230d, 0 4px 14px #2a27230f;
 	--sh-lg: 0 2px 4px #2a27230d, 0 12px 28px #2a272314;
 	--sh-xl: 0 4px 8px #2a27230f, 0 20px 44px #2a27231a;
 	--sh-key: 1.5px 1.5px 0 rgba(0, 0, 0, 0.35);
 
-	/* dur = transition duration: fast for transform and shadow, dur for opacity, slow for colour. */
+	/* ease = the timing curve every transition uses. dur = transition duration: fast for transform and
+	   shadow, dur for opacity, slow for colour. */
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 	--dur-fast: 140ms;
 	--dur: 180ms;
 	--dur-slow: 240ms;
 
+	/* Layout. content-max = widest the main column grows, content-pad = its side padding. */
 	--header-height: 56px;
 	--sidebar-width: 248px;
 	--content-max: 1120px;
