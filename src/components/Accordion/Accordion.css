@@ -20,8 +20,8 @@
 }
 
 /* Every row carries .tu-press so the class string stays static; rows inside one card must not lift. */
-.tu-accordion[data-variant="contained"] .tu-accordion__item:hover,
-.tu-accordion[data-variant="contained"] .tu-accordion__item:active {
+.tu-accordion[data-variant="contained"] > .tu-accordion__item:hover,
+.tu-accordion[data-variant="contained"] > .tu-accordion__item:active {
 	transform: none;
 	box-shadow: none;
 }
@@ -80,7 +80,7 @@
 	color: var(--ink-3);
 }
 
-.tu-accordion__trigger > .tu-accordion__chevron {
+.tu-accordion__chevron {
 	flex-shrink: 0;
 	color: var(--ink-3);
 	transition: transform var(--dur-slow) var(--ease);
@@ -102,7 +102,7 @@
 	color: var(--ink-2);
 }
 
-.tu-accordion__item > .tu-accordion__panel {
+.tu-accordion__panel {
 	display: grid;
 	grid-template-rows: 0fr;
 	opacity: 0;
@@ -128,9 +128,10 @@
 	color: var(--ink-2);
 }
 
+/* base.css only removes transitions inside .tu-root; this covers an accordion used outside it. */
 @media (prefers-reduced-motion: reduce) {
-	.tu-accordion__item > .tu-accordion__panel,
-	.tu-accordion__trigger > .tu-accordion__chevron {
+	.tu-accordion__panel,
+	.tu-accordion__chevron {
 		transition: none;
 	}
 }

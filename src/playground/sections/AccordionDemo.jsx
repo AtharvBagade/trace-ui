@@ -1,10 +1,5 @@
 import { useState } from 'react';
-import { Accordion, IconTile } from '../../components';
-import { BriefcaseIcon, FileIcon, ReceiptIcon } from '../../icons';
-
-const stackStyle = { display: 'grid', gap: 32, maxWidth: 640 };
-const groupStyle = { display: 'grid', gap: 12 };
-const captionStyle = { fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)' };
+import { Accordion, BriefcaseIcon, FileIcon, IconTile, ReceiptIcon } from '../../components';
 
 const faqItems = [
 	{
@@ -51,19 +46,21 @@ export default function AccordionDemo() {
 	const [openIds, setOpenIds] = useState(['invoices']);
 
 	return (
-		<div style={stackStyle}>
-			<div style={groupStyle}>
-				<p style={captionStyle}>Contained, single, first row open</p>
+		<div className="playground__stack">
+			<div>
+				<p className="playground__caption">Contained, single, first row open</p>
 				<Accordion items={faqItems} defaultOpen={['storage']} />
 			</div>
 
-			<div style={groupStyle}>
-				<p style={captionStyle}>Contained, multiple, all closed</p>
+			<div>
+				<p className="playground__caption">Contained, multiple, all closed</p>
 				<Accordion items={faqItems} type="multiple" />
 			</div>
 
-			<div style={groupStyle}>
-				<p style={captionStyle}>Separate, multiple, with icon tiles</p>
+			<div>
+				<p className="playground__caption">
+					Separate, multiple, with icon tiles (open: {openIds.length > 0 ? openIds.join(', ') : 'none'})
+				</p>
 				<Accordion
 					items={documentItems}
 					variant="separate"
@@ -71,11 +68,10 @@ export default function AccordionDemo() {
 					defaultOpen={['invoices']}
 					onChange={setOpenIds}
 				/>
-				<p style={captionStyle}>Open: {openIds.length > 0 ? openIds.join(', ') : 'none'}</p>
 			</div>
 
-			<div style={groupStyle}>
-				<p style={captionStyle}>Separate, single, without icons</p>
+			<div>
+				<p className="playground__caption">Separate, single, without icons</p>
 				<Accordion items={faqItems} variant="separate" />
 			</div>
 		</div>
