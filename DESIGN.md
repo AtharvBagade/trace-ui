@@ -625,11 +625,11 @@ src/
 
 ## 9. Work plan
 
-Tracked as GitHub issues labelled `design-system`, with a tracking issue listing them in order.
+Tracked in GitHub issue **#17**. Every issue is labelled `design-system` plus its wave.
 
 | Wave | Runs in parallel? | Issues |
 |------|-------------------|--------|
-| 0    | No, blocks everything | Foundation: remove Tailwind, tokens, base CSS, stubs, demo shell |
-| 1    | Yes, all at once  | Button · Card · Label + Kbd · Badge + Chip · IconTile · Input + Textarea · Select + Switch · Segmented · Accordion · Sidebar + TopBar · Hero + SectionHeader |
-| 2    | Yes               | SearchTrigger (needs Kbd) · ConfigForm (needs Button, Input, Select, Switch, Segmented) |
-| 3    | No                | Demo page: rebuild App as the full catalogue in the chosen look; update README |
+| 0    | No, blocks everything | #2 Foundation: remove Tailwind, tokens, base CSS, stubs, demo shell |
+| 1    | Yes, all at once  | #3 Button · #4 Card · #5 Label + Kbd · #6 Badge + Chip · #7 IconTile · #8 Input + Textarea · #9 Select + Switch · #10 Segmented · #11 Accordion · #12 Sidebar + TopBar · #13 Hero + SectionHeader |
+| 2    | Yes               | #14 SearchTrigger (needs #5) · #15 ConfigForm (needs #3, #8, #9, #10) |
+| 3    | No                | #16 Demo page: full catalogue in the chosen look, README |
