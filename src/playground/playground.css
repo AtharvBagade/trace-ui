@@ -65,3 +65,28 @@
 		font-size: 28px;
 	}
 }
+
+.playground__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.playground__stack {
+	display: grid;
+	gap: 24px;
+}
+
+.playground__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.playground__caption {
+	margin-bottom: 8px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--ink-3);
+}

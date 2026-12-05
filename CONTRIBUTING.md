@@ -47,6 +47,8 @@ src/
   issue, and imports every section in `App.jsx`.
 - Playground sections import only from `components/index.js` (`import { Button } from '../../components'`), never from a
   component folder, so the playground uses the same public API as an app and a missing export fails the build.
+- Lay out playground sections with the classes in `playground.css` (`playground__row`, `playground__stack`,
+  `playground__grid`, `playground__caption`), not inline `style` objects.
 - After that, a component PR edits **only** its own `src/components/<Name>/` folder and its own
   `src/playground/sections/<Name>Demo.jsx`. The one exception: a PR that adds a new section file also adds its import
   and `<Section>` line to `App.jsx`. Touching anything else needs a note in the PR explaining why.
