@@ -143,7 +143,7 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **IconTile** 32 (`--r-icon`) or 20 (`--r-xs`), 2px edge, color bg, 16px icon stroke 2 `#111`; decorative unless `label`
 - `icon: ReactNode` · `color: token name | 'cat' = 'cat'` · `size: 20|32 = 32` · `label` (adds `role="img"`, `aria-label`)
 
-**Input / Textarea** `<label class="tu-field">` → label text, control, hint or error
+**Input / Textarea** `<div class="tu-field">` → `<label for>`, control, hint or error (not a wrapping `<label>`: screen readers would read the hint and error twice)
 - control h38 (textarea rows 3, py10), px12, `--r`, field bg, 1px edge, 14.5/500, placeholder ink-4, hover edge-strong; error = danger border + message, `aria-invalid`, `aria-describedby`
 - `label` · `hint` · `error` · `required` (danger asterisk) · native attributes
 
