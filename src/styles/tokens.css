@@ -119,3 +119,12 @@
 
 	color-scheme: dark;
 }
+
+[data-cat="apricot"] { --cat: var(--apricot); }
+[data-cat="coral"] { --cat: var(--coral); }
+[data-cat="rose"] { --cat: var(--rose); }
+[data-cat="lavender"] { --cat: var(--lavender); }
+[data-cat="blue"] { --cat: var(--blue); }
+[data-cat="cyan"] { --cat: var(--cyan); }
+[data-cat="mint"] { --cat: var(--mint); }
+[data-cat="acid"] { --cat: var(--acid); }
