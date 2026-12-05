@@ -29,8 +29,22 @@ button.tu-card:disabled {
 	cursor: not-allowed;
 }
 
-.tu-card[data-interactive]:not(:disabled):hover {
+.tu-card[data-interactive]:hover {
 	border-color: var(--edge-strong);
+	box-shadow: var(--sh-lg);
+}
+
+.tu-card.tu-press--lg:hover {
+	box-shadow: var(--sh-xl);
+}
+
+.tu-card[data-interactive]:active {
+	box-shadow: var(--sh-sm);
+}
+
+.tu-card[data-interactive]:disabled {
+	border-color: var(--edge);
+	box-shadow: var(--sh);
 }
 
 .tu-card[data-variant="flat"] {
