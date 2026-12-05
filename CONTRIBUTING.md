@@ -10,7 +10,7 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 | Styling | **Plain CSS**: one `tokens.css`, one `base.css`, one `.css` file per component. **No Tailwind, PostCSS, CSS-in-JS or CSS Modules.** |
 | Runtime dependencies | `react`, `react-dom`. **Nothing else.** |
 | Dev dependencies | `vite`, `@vitejs/plugin-react`. Nothing else without a discussed reason. |
-| Fonts | DM Sans (OFL), loaded from Google Fonts in the demo (DESIGN.md › Type). The library ships no font files and adds no font dependency; apps load it themselves. |
+| Fonts | DM Sans (OFL), loaded from Google Fonts in the playground (DESIGN.md › Type). The library ships no font files and adds no font dependency; apps load it themselves. |
 | Class names | Small local `cx()` helper in `src/lib/cx.js`, not `clsx` |
 | Icons | Inline SVG components in `src/icons/`, not an icon package |
 | Theming | CSS custom properties; dark mode = `.dark` class on `<html>` |
@@ -19,10 +19,10 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 ## 2. Folder structure
 
 ```
-index.html                 # loads DM Sans from Google Fonts, mounts the demo
+index.html                 # loads DM Sans from Google Fonts, mounts the playground
 src/
-  main.jsx                 # demo entry
-  App.jsx                  # demo shell; auto-loads every demo section
+  main.jsx                 # playground entry
+  App.jsx                  # playground shell; auto-loads every section
   styles/
     tokens.css             # DESIGN.md › Tokens, :root and .dark
     base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
@@ -35,19 +35,22 @@ src/
       index.jsx
       Button.css
     Card/ ...
-  demo/
+  playground/
+    playground.css         # playground page only, not part of the library
     sections/
-      ButtonDemo.jsx       # one file per component; picked up automatically
+      ButtonDemo.jsx       # one per component issue; imports from components/index.js
       ...
 ```
 
 ## 3. Parallel work without merge conflicts
 
 - The foundation work creates **every** component folder with a stub (`export function X() { return null }`
-  and an empty `.css`), writes `components/index.js` with all exports, and wires the demo to load sections with
-  `import.meta.glob('./demo/sections/*.jsx', { eager: true })`.
+  and an empty `.css`), writes `components/index.js` with all exports, creates a stub playground section per component
+  issue, and wires the playground to load sections with `import.meta.glob('./playground/sections/*.jsx', { eager: true })`.
+- Playground sections import only from `components/index.js` (`import { Button } from '../../components'`), never from a
+  component folder, so the playground uses the same public API as an app and a missing export fails the build.
 - After that, a component PR edits **only** its own `src/components/<Name>/` folder and its own
-  `src/demo/sections/<Name>Demo.jsx`. Touching anything else needs a note in the PR explaining why.
+  `src/playground/sections/<Name>Demo.jsx`. Touching anything else needs a note in the PR explaining why.
 - Shared needs (a new token, a new icon) go in the PR description as a request, or as a small separate PR.
 
 ## 4. CSS conventions
@@ -71,12 +74,12 @@ src/
 
 ## 6. Definition of done (every component PR)
 
-- [ ] Matches the component's spec in DESIGN.md › Components, in light and dark (toggle in the demo).
+- [ ] Matches the component's spec in DESIGN.md › Components, in light and dark (toggle in the playground).
 - [ ] Hover, active, focus-visible and disabled states (where they apply) all present and smooth.
 - [ ] Works by keyboard alone; correct roles and ARIA attributes.
 - [ ] Reduced motion respected.
-- [ ] Demo section added in `src/demo/sections/<Name>Demo.jsx` showing every variant and state.
-- [ ] Only tokens used; no files outside the component's folder and demo section changed.
+- [ ] Playground section `src/playground/sections/<Name>Demo.jsx` filled in showing every variant and state.
+- [ ] Only tokens used; no files outside the component's folder and playground section changed.
 - [ ] `npm run build` passes with no warnings.
 
 ## 7. Pull requests

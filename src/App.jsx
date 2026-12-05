@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import './demo/demo.css';
+import './playground/playground.css';
 
-// Every file in demo/sections is a section: default export = component, plus `order` and `title`.
-const modules = import.meta.glob('./demo/sections/*.jsx', { eager: true });
+// Every file in playground/sections is a section: default export = component, plus `order` and `title`.
+const modules = import.meta.glob('./playground/sections/*.jsx', { eager: true });
 
 const sections = Object.entries(modules)
   .map(([path, mod]) => ({
@@ -24,14 +24,14 @@ function App() {
   };
 
   return (
-    <div className="tu-root demo">
+    <div className="tu-root playground">
       <a className="tu-skip-link" href="#content">Skip to content</a>
 
-      <header className="demo__header">
-        <span className="demo__brand">trace-ui</span>
+      <header className="playground__header">
+        <span className="playground__brand">trace-ui</span>
         <button
           type="button"
-          className="demo__theme tu-press"
+          className="playground__theme tu-press"
           aria-pressed={dark}
           onClick={toggleTheme}
         >
@@ -39,10 +39,10 @@ function App() {
         </button>
       </header>
 
-      <main id="content" className="demo__main" tabIndex={-1}>
+      <main id="content" className="playground__main" tabIndex={-1}>
         {sections.map(({ id, title, Component }) => (
-          <section key={id} className="demo__section" aria-labelledby={`${id}-title`}>
-            <h2 id={`${id}-title`} className="demo__section-title">{title}</h2>
+          <section key={id} className="playground__section" aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`} className="playground__section-title">{title}</h2>
             <Component />
           </section>
         ))}
