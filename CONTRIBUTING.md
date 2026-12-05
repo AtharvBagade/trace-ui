@@ -10,7 +10,7 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 | Styling | **Plain CSS**: one `tokens.css`, one `base.css`, one `.css` file per component. **No Tailwind, PostCSS, CSS-in-JS or CSS Modules.** |
 | Runtime dependencies | `react`, `react-dom`. **Nothing else.** |
 | Dev dependencies | `vite`, `@vitejs/plugin-react`. Nothing else without a discussed reason. |
-| Fonts | Sentient and Chillax from Fontshare (DESIGN.md §2.6). Not committed to the repo. |
+| Fonts | DM Sans (OFL), loaded from Google Fonts in the demo (DESIGN.md §2.6). The library ships no font files and adds no font dependency; apps load it themselves. |
 | Class names | Small local `cx()` helper in `src/lib/cx.js`, not `clsx` |
 | Icons | Inline SVG components in `src/icons/`, not an icon package |
 | Theming | CSS custom properties; dark mode = `.dark` class on `<html>` |
@@ -19,7 +19,7 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 ## 2. Folder structure
 
 ```
-index.html                 # loads Fontshare fonts, mounts the demo
+index.html                 # loads DM Sans from Google Fonts, mounts the demo
 src/
   main.jsx                 # demo entry
   App.jsx                  # demo shell; auto-loads every demo section

@@ -1,13 +1,13 @@
 # trace-ui — Design System
 
 > Warm paper, dark ink, espresso and caramel browns, pastel categories.
-> Serif headlines over a soft rounded sans. Quiet surfaces and tactile controls
+> One geometric sans, DM Sans, from headline to label. Quiet surfaces and tactile controls
 > that lift on hover and settle on press.
 
 This document is the source of truth for how trace-ui looks and behaves.
 
 Visual references:
-- Claude Design canvas *trace-ui Components*, artboard **Option B · Sentient + Chillax** (chosen look) and **Catalogue** (component inventory and props).
+- Claude Design canvas *trace-ui Components*, artboard **Option F · DM Sans** (chosen look) and **Catalogue** (component inventory and props).
 - The tool directory at jellykit.site, which inspired the system. We borrow its structure, rhythm and interaction model. We copy none of its brand, logo, name or illustrations.
 
 ---
@@ -20,8 +20,8 @@ Visual references:
    Caramel and latte (light browns) carry warmth. Ink carries text.
 3. **Pastels categorise.** Each content group gets one pastel (`--cat`). It shows up in icon tiles, hero
    tints and small badges, never as body text or large saturated fills. **There is no yellow.**
-4. **Serif voice, sans hands.** Headlines are Sentient at medium weight. Everything you read or
-   click (body, labels, buttons) is Chillax.
+4. **One family, many voices.** Everything is DM Sans. Headlines are heavy and tightly tracked;
+   body text is light and open. Hierarchy comes from size, weight and spacing.
 5. **Tactile, smooth motion.** Objects lift 1px on hover and settle on press. Colours, borders and
    shadows always ease. Nothing snaps, except for people who ask for reduced motion.
 6. **Hairline structure.** Borders are 1px, low-alpha ink (`--edge`). Depth comes from soft,
@@ -101,40 +101,53 @@ highest-contrast element on the page.
 
 ### 2.6 Typography
 
+One family does everything: **DM Sans**, a geometric sans with an optical-size axis, so large
+headlines get tighter, crisper shapes and small text gets sturdier ones automatically.
+
 ```css
---font-display: "Sentient", Georgia, "Times New Roman", serif;
---font-sans:    "Chillax", "Helvetica Neue", Arial, system-ui, sans-serif;
---font-mono:    ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+--font-sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+--font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 ```
 
-**Loading.** Load both from the Fontshare CSS API:
+Set `font-optical-sizing: auto` on the root so the optical-size axis follows the font size.
+
+**Loading.** DM Sans is open source (SIL Open Font License 1.1), so it may be loaded from a CDN,
+self-hosted, or bundled with an app. Either of these works:
 
 ```html
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=sentient@400,401,500&f[]=chillax@400,500,600,700&display=swap">
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap">
 ```
 
-The tokens only name the families; each app chooses how to load them. Font files are not
-redistributed with trace-ui (the ITF Free Font License allows self-hosting for your own sites only).
+```js
+// npm: @fontsource-variable/dm-sans
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/dm-sans/wght-italic.css';
+```
+
+The tokens only name the family; each app chooses how to load it. If it is not loaded, the
+fallback stack keeps layouts intact.
 
 **Scale**
 
-| Role            | Family   | Size (mobile → md) | Line height | Weight | Tracking  | Colour    |
-|-----------------|----------|--------------------|-------------|--------|-----------|-----------|
-| Display (h1)    | Sentient | 52 → 84px          | 0.95        | 500    | -0.025em  | `--ink`   |
-| Section (h2)    | Sentient | 24 → 28px          | 1           | 500    | -0.025em  | `--ink`   |
-| Card title (h3) | Sentient | 21px               | 1.05        | 500    | -0.02em   | `--ink`   |
-| Lead            | Chillax  | 18 → 20px          | 1.4         | 450    | normal    | `--ink-2` |
-| Body            | Chillax  | 15px               | 1.5         | 400    | normal    | `--ink`   |
-| Control         | Chillax  | 14px               | 1.3         | 600    | normal    | context   |
-| Label           | Chillax  | 12.5px             | 1.4         | 600    | normal    | `--ink-3` |
-| Mono micro      | Mono     | 9–11px             | 1.4         | 900    | normal    | context   |
+| Role            | Size (mobile → md) | Line height | Weight | Tracking  | Colour    |
+|-----------------|--------------------|-------------|--------|-----------|-----------|
+| Display (h1)    | 52 → 84px          | 0.95        | 650    | -0.04em   | `--ink`   |
+| Section (h2)    | 24 → 28px          | 1           | 650    | -0.03em   | `--ink`   |
+| Card title (h3) | 21px               | 1.05        | 650    | -0.025em  | `--ink`   |
+| Lead            | 18 → 20px          | 1.4         | 450    | normal    | `--ink-2` |
+| Body            | 15px               | 1.5         | 400    | normal    | `--ink`   |
+| Control         | 14px               | 1.3         | 600    | normal    | context   |
+| Label           | 12.5px             | 1.4         | 600    | normal    | `--ink-3` |
+| Mono micro      | 9–11px             | 1.4         | 900    | normal    | context   |
 
 Rules:
-- Sentient is for headings only, at weight 500. You may set **one** word of a hero headline in
-  Sentient italic 400 for emphasis (e.g. "Business *tools*"). Never colour it.
-- Chillax weights used: 400, 450, 500, 600, 700. Body text never goes above 500.
+- Hierarchy comes from size, weight and tracking, not from changing family.
+- Headings use 650 with negative tracking; the tighter tracking is part of the look, so keep it.
+- Body text stays at 400–500. Nothing goes above 700.
+- Italic is for emphasis in running text only, never in headings or controls.
 - Labels are sentence case, never uppercase.
 - Mono is for data inside previews (amounts, IDs, keycaps). Counts use `tabular-nums`.
 
@@ -246,7 +259,7 @@ Every component also forwards `className`, `ref` and any other props (`...rest`)
 ### 4.1 Button
 
 Root `<button class="tu-button" data-variant data-size>`.
-Base: `inline-flex`, gap 8, radius `--r`, `1px` border, Chillax 14/600, `.tu-press`.
+Base: `inline-flex`, gap 8, radius `--r`, `1px` border, 14/600, `.tu-press`.
 
 | Variant     | Background   | Text            | Border       | Resting shadow |
 |-------------|--------------|-----------------|--------------|----------------|
@@ -282,14 +295,14 @@ Root `<div class="tu-card" data-variant>`, `--surface`, `1px --edge`, radius `--
 | `interactive` | `boolean` (adds `.tu-press`)            | `false`     |
 | `as`          | `'div' \| 'a' \| 'article' \| 'button'` | `'div'`     |
 
-Parts: `CardHeader`, `CardTitle` (Sentient 21/500), `CardDescription` (14 `--ink-3`), `CardContent`,
+Parts: `CardHeader`, `CardTitle` (21/650), `CardDescription` (14 `--ink-3`), `CardContent`,
 `CardFooter` (top border `--line-soft`). New optional parts for the feature-card anatomy:
 - `CardMeta`: a row with `px 16 py 10`, bottom border, a `Label` at each end.
 - `CardPreview`: `min-height 150`, `p 24`, `.tu-stripes` over the `--cat` tint, bottom border.
 
 ### 4.3 Label
 
-`<span class="tu-label">`: Chillax 12.5/600, `--ink-3`, sentence case. Used for eyebrows, breadcrumbs and meta.
+`<span class="tu-label">`: 12.5/600, `--ink-3`, sentence case. Used for eyebrows, breadcrumbs and meta.
 
 | Prop | Type                          | Default  |
 |------|-------------------------------|----------|
@@ -306,7 +319,7 @@ Renders one `<kbd class="tu-kbd">` per key. Mono 10.5/700, height 16, `px 4`, ra
 
 ### 4.5 Badge
 
-Non-interactive. Height 24, `px 8`, radius `--r-sm`, Chillax 12/600.
+Non-interactive. Height 24, `px 8`, radius `--r-sm`, 12/600.
 
 | Tone      | Look                                                       |
 |-----------|------------------------------------------------------------|
@@ -323,7 +336,7 @@ Non-interactive. Height 24, `px 8`, radius `--r-sm`, Chillax 12/600.
 ### 4.6 Chip
 
 Interactive filter pill. `<button class="tu-chip" aria-pressed>`: min-height 30, `px 11 py 2`,
-radius `--r`, Chillax 12.5/600, `--surface`, `1px --edge`, `.tu-press`.
+radius `--r`, 12.5/600, `--surface`, `1px --edge`, `.tu-press`.
 Selected: `--espresso` background, `--on-espresso` text. `tone="danger"`: `--danger` border and text.
 
 | Prop       | Type                     | Default     |
@@ -348,7 +361,7 @@ stroke 2. The main carrier of category identity. Decorative unless `label` is gi
 
 Field wrapper: `<label class="tu-field">` with label text (`Label` style), control, then hint or error.
 Control: height 38 (Textarea: auto, `rows` 3, `py 10`), `px 12`, radius `--r`, `--field`, `1px --edge`,
-Chillax 14.5/500, placeholder `--ink-4`. Hover: `--edge-strong`. Error: border and message `--danger`,
+14.5/500, placeholder `--ink-4`. Hover: `--edge-strong`. Error: border and message `--danger`,
 `aria-invalid` and `aria-describedby` set. Focus uses the global outline.
 
 | Prop       | Type                                     | Default |
@@ -483,14 +496,14 @@ then a slot for badges (`mt 22`, gap 12). Decoration: one oversized outline icon
 |------------|-------------|---------|
 | `index`    | `string`    | —       |
 | `eyebrow`  | `string`    | —       |
-| `title`    | `ReactNode` (may include one `<em>`) | — |
+| `title`    | `ReactNode` | — |
 | `lead`     | `string`    | —       |
 | `icon`     | `ReactNode` (decorative) | — |
 | `children` | badges row  | —       |
 
 ### 4.17 SectionHeader
 
-h2 (Sentient 24–28/500) left, optional action right (usually a ghost Button or a Segmented), `mb 16`.
+h2 (24–28/650) left, optional action right (usually a ghost Button or a Segmented), `mb 16`.
 
 | Prop     | Type        | Default |
 |----------|-------------|---------|
