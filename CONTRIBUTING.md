@@ -44,11 +44,12 @@ src/
 
 - The foundation work creates **every** component folder with a stub (`export function X() { return null }`
   and an empty `.css`), writes `components/index.js` with all exports, creates a stub playground section per component
-  issue, and imports every section in `App.jsx`, so component PRs never touch `App.jsx`.
+  issue, and imports every section in `App.jsx`.
 - Playground sections import only from `components/index.js` (`import { Button } from '../../components'`), never from a
   component folder, so the playground uses the same public API as an app and a missing export fails the build.
 - After that, a component PR edits **only** its own `src/components/<Name>/` folder and its own
-  `src/playground/sections/<Name>Demo.jsx`. Touching anything else needs a note in the PR explaining why.
+  `src/playground/sections/<Name>Demo.jsx`. The one exception: a PR that adds a new section file also adds its import
+  and `<Section>` line to `App.jsx`. Touching anything else needs a note in the PR explaining why.
 - Shared needs (a new token, a new icon) go in the PR description as a request, or as a small separate PR.
 
 ## 4. CSS conventions
