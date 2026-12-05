@@ -1,0 +1,25 @@
+.tu-kbd-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	vertical-align: middle;
+}
+
+.tu-kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 16px;
+	height: 16px;
+	padding-inline: 4px;
+	border: var(--bw) solid var(--edge);
+	border-radius: var(--r-kbd);
+	background: var(--surface);
+	box-shadow: var(--sh-key);
+	color: var(--ink-2);
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	line-height: 1;
+	font-weight: 700;
+	white-space: nowrap;
+}
