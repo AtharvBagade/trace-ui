@@ -1,0 +1,87 @@
+# Contributing to trace-ui
+
+How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
+
+## 1. Stack and dependency policy
+
+| Decision | Choice |
+|---|---|
+| UI | React 18, function components only |
+| Styling | **Plain CSS**: one `tokens.css`, one `base.css`, one `.css` file per component. **No Tailwind, PostCSS, CSS-in-JS or CSS Modules.** |
+| Runtime dependencies | `react`, `react-dom`. **Nothing else.** |
+| Dev dependencies | `vite`, `@vitejs/plugin-react`. Nothing else without a discussed reason. |
+| Fonts | DM Sans (OFL), loaded from Google Fonts in the demo (DESIGN.md › Type). The library ships no font files and adds no font dependency; apps load it themselves. |
+| Class names | Small local `cx()` helper in `src/lib/cx.js`, not `clsx` |
+| Icons | Inline SVG components in `src/icons/`, not an icon package |
+| Theming | CSS custom properties; dark mode = `.dark` class on `<html>` |
+
+
+## 2. Folder structure
+
+```
+index.html                 # loads DM Sans from Google Fonts, mounts the demo
+src/
+  main.jsx                 # demo entry
+  App.jsx                  # demo shell; auto-loads every demo section
+  styles/
+    tokens.css             # DESIGN.md › Tokens, :root and .dark
+    base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
+  lib/
+    cx.js                  # cx(...args) → class string
+  icons/                   # inline SVG components (stroke = currentColor)
+  components/
+    index.js               # public exports, one line per component
+    Button/
+      Button.jsx
+      Button.css
+    Card/ ...
+  demo/
+    sections/
+      ButtonDemo.jsx       # one file per component; picked up automatically
+      ...
+```
+
+## 3. Parallel work without merge conflicts
+
+- The foundation work creates **every** component folder with a stub (`export function X() { return null }`
+  and an empty `.css`), writes `components/index.js` with all exports, and wires the demo to load sections with
+  `import.meta.glob('./demo/sections/*.jsx', { eager: true })`.
+- After that, a component PR edits **only** its own `src/components/<Name>/` folder and its own
+  `src/demo/sections/<Name>Demo.jsx`. Touching anything else needs a note in the PR explaining why.
+- Shared needs (a new token, a new icon) go in the PR description as a request, or as a small separate PR.
+
+## 4. CSS conventions
+
+- Class prefix `tu-`. Block: `.tu-button`. Part: `.tu-card__title`. Variants and sizes as data attributes:
+  `.tu-button[data-variant="primary"]`, `.tu-button[data-size="lg"]`. States use real attributes where they exist:
+  `[aria-pressed="true"]`, `[aria-expanded="true"]`, `[aria-checked="true"]`, `:disabled`, `[aria-invalid="true"]`.
+- Each component imports its own CSS at the top of its `.jsx` (`import './Button.css'`).
+- Only tokens from `tokens.css` (DESIGN.md › Tokens). No hex values, except `#111` via `--on-cat`.
+- No `!important` outside the reduced-motion rule. Selectors at most two levels deep.
+- Mobile-first; one breakpoint at 768px unless a component spec says otherwise.
+
+## 5. Component conventions
+
+- Named exports only. Function components with `forwardRef` for anything that renders a focusable or measurable root.
+- Spread `...rest` onto the root and merge `className` with `cx()`.
+- Controlled and uncontrolled support where it applies (`value` + `onChange`, or `defaultValue`).
+- Generate ids with `React.useId()` for label, hint and panel associations.
+- JSDoc on each exported component listing its props (we are not adding TypeScript).
+- No new dependencies.
+
+## 6. Definition of done (every component PR)
+
+- [ ] Matches the component's spec in DESIGN.md › Components, in light and dark (toggle in the demo).
+- [ ] Hover, active, focus-visible and disabled states (where they apply) all present and smooth.
+- [ ] Works by keyboard alone; correct roles and ARIA attributes.
+- [ ] Reduced motion respected.
+- [ ] Demo section added in `src/demo/sections/<Name>Demo.jsx` showing every variant and state.
+- [ ] Only tokens used; no files outside the component's folder and demo section changed.
+- [ ] `npm run build` passes with no warnings.
+
+## 7. Pull requests
+
+- One component (or one issue) per PR, branched from `main`.
+- Touch only the files listed for that work (§3).
+- No new dependencies, no Tailwind, tokens only.
+- Reference the issue with `Closes #<number>`.
