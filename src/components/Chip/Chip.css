@@ -16,10 +16,6 @@
 	white-space: nowrap;
 }
 
-.tu-chip:hover {
-	border-color: var(--edge-strong);
-}
-
 .tu-chip[aria-pressed="true"] {
 	background: var(--espresso);
 	border-color: var(--espresso);

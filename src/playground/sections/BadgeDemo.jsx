@@ -1,8 +1,5 @@
 import { Badge } from '../../components';
 
-const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 };
-const stack = { display: 'grid', gap: 16 };
-
 const pastels = [
 	{ color: 'apricot', label: 'Apricot' },
 	{ color: 'coral', label: 'Coral' },
@@ -16,20 +13,29 @@ const pastels = [
 
 export default function BadgeDemo() {
 	return (
-		<div style={stack}>
-			<div style={row}>
-				<Badge>Neutral</Badge>
-				<Badge>12 files</Badge>
+		<div className="playground__stack">
+			<div>
+				<p className="playground__caption">Neutral</p>
+				<div className="playground__row">
+					<Badge>Neutral</Badge>
+					<Badge>12 files</Badge>
+				</div>
 			</div>
-			<div style={row}>
-				<Badge tone="status" status="success">Synced</Badge>
-				<Badge tone="status" status="warning">Pending review</Badge>
-				<Badge tone="status" status="danger">Failed</Badge>
+			<div>
+				<p className="playground__caption">Status</p>
+				<div className="playground__row">
+					<Badge tone="status" status="success">Synced</Badge>
+					<Badge tone="status" status="warning">Pending review</Badge>
+					<Badge tone="status" status="danger">Failed</Badge>
+				</div>
 			</div>
-			<div style={row}>
-				{pastels.map(({ color, label }) => (
-					<Badge key={color} tone="pastel" color={color}>{label}</Badge>
-				))}
+			<div>
+				<p className="playground__caption">Pastel</p>
+				<div className="playground__row">
+					{pastels.map(({ color, label }) => (
+						<Badge key={color} tone="pastel" color={color}>{label}</Badge>
+					))}
+				</div>
 			</div>
 		</div>
 	);
