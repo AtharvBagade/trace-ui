@@ -1,28 +1,22 @@
-/* DESIGN.md › Tokens. Light on :root, dark under .dark. */
-
 :root {
-  /* Surfaces */
   --paper: #f7f5f0;
   --paper-2: #f2efe8;
   --surface: #fdfcf9;
   --surface-2: #efebe3;
   --field: #ffffff;
 
-  /* Ink */
   --ink: #2a2723;
   --ink-2: #4d4943;
   --ink-3: #6e6a62;
   --ink-4: #9e998f;
   --ink-rgb: 42 39 35;
 
-  /* Browns */
   --espresso: #4a3426;
   --on-espresso: #fbf6ef;
   --caramel: #b08463;
   --latte: #e0c7aa;
   --accent: #8a5a3b;
 
-  /* Lines and states */
   --edge: #2a272321;
   --edge-strong: #2a27233d;
   --line-soft: #2a272314;
@@ -32,7 +26,6 @@
   --warning: #9a6500;
   --danger: #d4291b;
 
-  /* Pastels */
   --apricot: #f4c79a;
   --coral: #f3b1a8;
   --rose: #f1b3cb;
@@ -45,11 +38,9 @@
   --cat: var(--latte);
   --on-cat: #111;
 
-  /* Type */
   --font-sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 
-  /* Radius and border */
   --r-kbd: 3px;
   --r-xs: 4px;
   --r-icon: 5px;
@@ -59,20 +50,17 @@
   --r-full: 9999px;
   --bw: 1px;
 
-  /* Shadow */
   --sh-sm: 0 1px 2px #2a27230f;
   --sh: 0 1px 2px #2a27230d, 0 4px 14px #2a27230f;
   --sh-lg: 0 2px 4px #2a27230d, 0 12px 28px #2a272314;
   --sh-xl: 0 4px 8px #2a27230f, 0 20px 44px #2a27231a;
   --sh-key: 1.5px 1.5px 0 rgba(0, 0, 0, 0.35);
 
-  /* Motion */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 140ms;
   --dur: 180ms;
   --dur-slow: 240ms;
 
-  /* Layout */
   --header-height: 56px;
   --sidebar-width: 248px;
   --content-max: 1120px;

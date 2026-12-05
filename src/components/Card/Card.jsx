@@ -1,7 +1,5 @@
 import './Card.css';
 
-// Stub: replaced by the Card issue.
-
 export function Card() {
   return null;
 }

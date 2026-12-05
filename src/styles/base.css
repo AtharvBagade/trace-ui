@@ -1,5 +1,3 @@
-/* Reset, body type, motion and shared utilities. DESIGN.md › Type, › Motion and interaction. */
-
 *,
 *::before,
 *::after {
@@ -42,7 +40,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Motion */
 .tu-root {
   color: var(--ink);
   background: var(--paper);
@@ -100,7 +97,6 @@ body {
   color: var(--on-cat);
 }
 
-/* Hidden until focused; the first tab stop on every page. */
 .tu-skip-link {
   position: absolute;
   top: 8px;

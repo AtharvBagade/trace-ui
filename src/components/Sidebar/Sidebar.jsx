@@ -1,7 +1,5 @@
 import './Sidebar.css';
 
-// Stub: replaced by the Sidebar issue.
-
 export function Sidebar() {
   return null;
 }
