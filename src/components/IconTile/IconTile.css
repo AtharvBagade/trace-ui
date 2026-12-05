@@ -1,0 +1,29 @@
+.tu-icon-tile {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border: 2px solid var(--edge);
+	border-radius: var(--r-icon);
+	background: var(--tile-color, var(--cat));
+	color: var(--on-cat);
+}
+
+.tu-icon-tile[data-size="20"] {
+	width: 20px;
+	height: 20px;
+	border-radius: var(--r-xs);
+}
+
+.tu-icon-tile > svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* A 16px icon would fill the 16px inside of a 20px tile edge to edge. */
+.tu-icon-tile[data-size="20"] > svg {
+	width: 12px;
+	height: 12px;
+}
