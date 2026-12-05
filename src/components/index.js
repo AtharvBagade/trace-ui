@@ -16,3 +16,4 @@ export { Sidebar, SidebarGroup, SidebarItem } from './Sidebar';
 export { TopBar } from './TopBar';
 export { Hero } from './Hero';
 export { SectionHeader } from './SectionHeader';
+export * from '../icons';

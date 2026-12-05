@@ -26,7 +26,7 @@ src/
   styles/
     tokens.css             # DESIGN.md › Tokens, :root and .dark
     base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
-  icons/                   # inline SVG components (stroke = currentColor)
+  icons/                   # inline SVG components (stroke = currentColor), re-exported by components/index.js
   components/
     index.js               # public exports, one line per component
     Button/
@@ -45,7 +45,8 @@ src/
 - The foundation work creates **every** component folder with a stub (`export function X() { return null }`
   and an empty `.css`), writes `components/index.js` with all exports, creates a stub playground section per component
   issue, and imports every section in `App.jsx`.
-- Playground sections import only from `components/index.js` (`import { Button } from '../../components'`), never from a
+- Playground sections import only from `components/index.js` (`import { Button, SearchIcon } from '../../components'`;
+  it re-exports the icons too), never from a
   component folder, so the playground uses the same public API as an app and a missing export fails the build.
 - Lay out playground sections with the classes in `playground.css` (`playground__row`, `playground__stack`,
   `playground__grid`, `playground__caption`), not inline `style` objects.
