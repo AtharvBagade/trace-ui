@@ -57,6 +57,10 @@ export const MinusIcon = make('MinusIcon', <path d="M5 12h14" />);
 
 export const CheckIcon = make('CheckIcon', <path d="m5 12.5 4.5 4.5L19 7.5" />);
 
+export const MenuIcon = make('MenuIcon', <path d="M4 7h16M4 12h16M4 17h16" />);
+
+export const XIcon = make('XIcon', <path d="m6 6 12 12M18 6 6 18" />);
+
 export const HomeIcon = make('HomeIcon', <>
 	<path d="M4 10.5 12 4l8 6.5" />
 	<path d="M6 9v11h12V9" />

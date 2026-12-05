@@ -51,7 +51,8 @@ Pastels
 --apricot #f4c79a #cfa074   --coral #f3b1a8 #d08f86   --rose #f1b3cb #c98ca6   --lavender #d2c9f0 #a99fcb
 --blue    #a9b5ef #7f8fd0   --cyan  #a8dde3 #83b9bf   --mint #aee3c6 #86bfa1   --acid     #d6ecaa #a9c27f
 
---cat: var(--latte)   override per scope: [data-cat="pdf"] { --cat: var(--coral) }
+--cat: var(--latte)   override per scope with a pastel name: data-cat="coral" (rules in tokens.css)
+                      apps map their own categories: [data-cat="pdf"] { --cat: var(--coral) }
 --on-cat: #111
 Tint: color-mix(in srgb, var(--cat) 34%, var(--surface))
 
@@ -101,7 +102,7 @@ Body 400–500, max weight 700 outside headings. Italic only in running text. Se
   transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-fast), var(--dur-fast), var(--dur);
   transition-timing-function: var(--ease);
 }
-.tu-press:hover  { transform: translateY(-1px); box-shadow: var(--sh-lg); }
+.tu-press:hover  { transform: translateY(-1px); box-shadow: var(--sh); }   /* cards raise this to --sh-lg */
 .tu-press:active { transform: none; box-shadow: var(--sh-sm); }
 .tu-press--lg:hover { box-shadow: var(--sh-xl); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -142,7 +143,7 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **IconTile** 32 (`--r-icon`) or 20 (`--r-xs`), 2px edge, color bg, 16px icon stroke 2 `#111`; decorative unless `label`
 - `icon: ReactNode` · `color: token name | 'cat' = 'cat'` · `size: 20|32 = 32` · `label` (adds `role="img"`, `aria-label`)
 
-**Input / Textarea** `<label class="tu-field">` → label text, control, hint or error
+**Input / Textarea** `<div class="tu-field">` → `<label for>`, control, hint or error (not a wrapping `<label>`: screen readers would read the hint and error twice)
 - control h38 (textarea rows 3, py10), px12, `--r`, field bg, 1px edge, 14.5/500, placeholder ink-4, hover edge-strong; error = danger border + message, `aria-invalid`, `aria-describedby`
 - `label` · `hint` · `error` · `required` (danger asterisk) · native attributes
 

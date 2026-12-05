@@ -26,7 +26,7 @@ src/
   styles/
     tokens.css             # DESIGN.md › Tokens, :root and .dark
     base.css               # reset, body, .tu-root, motion, focus, .tu-press, .tu-stripes, ::selection
-  icons/                   # inline SVG components (stroke = currentColor)
+  icons/                   # inline SVG components (stroke = currentColor), re-exported by components/index.js
   components/
     index.js               # public exports, one line per component
     Button/
@@ -45,8 +45,11 @@ src/
 - The foundation work creates **every** component folder with a stub (`export function X() { return null }`
   and an empty `.css`), writes `components/index.js` with all exports, creates a stub playground section per component
   issue, and imports every section in `App.jsx`.
-- Playground sections import only from `components/index.js` (`import { Button } from '../../components'`), never from a
+- Playground sections import only from `components/index.js` (`import { Button, SearchIcon } from '../../components'`;
+  it re-exports the icons too), never from a
   component folder, so the playground uses the same public API as an app and a missing export fails the build.
+- Lay out playground sections with the classes in `playground.css` (`playground__row`, `playground__stack`,
+  `playground__grid`, `playground__caption`), not inline `style` objects.
 - After that, a component PR edits **only** its own `src/components/<Name>/` folder and its own
   `src/playground/sections/<Name>Demo.jsx`. The one exception: a PR that adds a new section file also adds its import
   and `<Section>` line to `App.jsx`. Touching anything else needs a note in the PR explaining why.
@@ -61,6 +64,8 @@ src/
   `data-interactive={interactive || undefined}` (styled in `base.css`), and an exception like the ghost button
   cancels the lift in its own CSS (`.tu-button[data-variant="ghost"]:hover { transform: none; box-shadow: none }`).
 - Each component imports its own CSS at the top of its `.jsx` (`import './Button.css'`).
+- `tokens.css` and `base.css` load before any component CSS (`main.jsx` imports them before `App`), so a
+  component overrides base behaviour in its own CSS at the same specificity. Never raise specificity to beat `base.css`.
 - Only tokens from `tokens.css` (DESIGN.md › Tokens). No hex values, except `#111` via `--on-cat`.
 - No `!important` outside the reduced-motion rule. Selectors at most two levels deep.
 - Mobile-first; one breakpoint at 768px unless a component spec says otherwise.

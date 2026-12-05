@@ -55,7 +55,7 @@ body {
 .tu-press:not(:disabled):hover,
 [data-interactive]:not(:disabled):hover {
 	transform: translateY(-1px);
-	box-shadow: var(--sh-lg);
+	box-shadow: var(--sh);
 }
 
 .tu-press--lg:not(:disabled):hover {
@@ -69,9 +69,14 @@ body {
 }
 
 .tu-press:disabled,
-.tu-press[aria-disabled="true"] {
+[data-interactive]:disabled {
 	opacity: 0.4;
 	cursor: not-allowed;
+}
+
+a[aria-disabled="true"] {
+	opacity: 0.4;
+	pointer-events: none;
 }
 
 :focus-visible {
