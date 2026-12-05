@@ -30,3 +30,6 @@ Thumbs.db
 
 # Testing
 coverage/
+
+# Claude Code agent worktrees
+.claude/

@@ -61,6 +61,8 @@ src/
   `data-interactive={interactive || undefined}` (styled in `base.css`), and an exception like the ghost button
   cancels the lift in its own CSS (`.tu-button[data-variant="ghost"]:hover { transform: none; box-shadow: none }`).
 - Each component imports its own CSS at the top of its `.jsx` (`import './Button.css'`).
+- `tokens.css` and `base.css` load before any component CSS (`main.jsx` imports them before `App`), so a
+  component overrides base behaviour in its own CSS at the same specificity. Never raise specificity to beat `base.css`.
 - Only tokens from `tokens.css` (DESIGN.md › Tokens). No hex values, except `#111` via `--on-cat`.
 - No `!important` outside the reduced-motion rule. Selectors at most two levels deep.
 - Mobile-first; one breakpoint at 768px unless a component spec says otherwise.
