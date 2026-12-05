@@ -1,23 +1,16 @@
 import { useRef, useState } from 'react';
 import { Button, Input, Textarea } from '../../components';
 
-const grid = {
-	display: 'grid',
-	gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-	gap: 16,
-	alignItems: 'start',
-};
-
 export default function InputDemo() {
 	const focusRef = useRef(null);
 	const [name, setName] = useState('Ada Lovelace');
 	const [notes, setNotes] = useState('');
 
 	return (
-		<div style={grid}>
+		<div className="playground__grid">
 			<Input label="Project name" defaultValue="Field notes" />
 			<Input label="Email" type="email" placeholder="you@example.com" hint="Used for receipts only" />
-			<div style={{ display: 'grid', gap: 8 }}>
+			<div className="playground__stack">
 				<Input ref={focusRef} label="Focused" placeholder="Click the button below" />
 				<Button size="sm" onClick={() => focusRef.current.focus()}>Focus the field</Button>
 			</div>
