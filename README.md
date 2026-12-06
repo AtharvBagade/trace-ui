@@ -1,7 +1,7 @@
 # umber
 
 A warm, minimal React component library styled with plain CSS. Warm paper surfaces, ink text, brown accents and
-pastel categories, in light and dark.
+pastel categories, in light and dark. Published on npm as **`umber-react`**.
 
 It includes Button, Card, Label, Kbd, Badge, Chip, IconTile, Input and Textarea, Select, Switch, Segmented,
 Accordion, ConfigForm (forms built from a config), Sidebar and TopBar, Hero and SectionHeader, plus a small set of
@@ -10,7 +10,7 @@ inline SVG icons.
 ## Install
 
 ```sh
-npm install umber
+npm install umber-react
 ```
 
 `react` and `react-dom` 18 or newer are peer dependencies.
@@ -21,7 +21,7 @@ Import components and render them. There is no stylesheet to import and no wrapp
 own CSS, and the design tokens load with the package.
 
 ```jsx
-import { Button, Card, CardContent } from 'umber';
+import { Button, Card, CardContent } from 'umber-react';
 
 export function Example() {
 	return (
@@ -54,7 +54,7 @@ Component styles never touch the rest of your page. Each component root carries 
 margins, block images), import the reset once:
 
 ```js
-import 'umber/reset.css';
+import 'umber-react/reset.css';
 ```
 
 TypeScript types ship with the package.
