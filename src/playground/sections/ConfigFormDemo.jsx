@@ -26,7 +26,7 @@ const invoiceClientSections = [
 				width: 'half',
 				optional: true,
 				hidden: (values) => values.clientType !== 'Business',
-				validate: (value) => (value && !/^[A-Z]{2}[0-9A-Z]{2,12}$/.test(value) ? 'Start with a two-letter country code, e.g. DE123456789' : undefined),
+				validate: (value) => (/^[A-Z]{2}[0-9A-Z]{2,12}$/.test(value) ? undefined : 'Start with a two-letter country code, e.g. DE123456789'),
 			},
 		],
 	},
@@ -111,13 +111,33 @@ export default function ConfigFormDemo() {
 			</div>
 
 			<div>
-				<p className="playground__caption">Flat fields with a custom rule</p>
+				<p className="playground__caption">
+					Flat fields; Project name has custom messages, Slug runs two validators and shows only the first failure
+				</p>
 				<Card>
 					<CardContent>
 						<ConfigForm
 							fields={[
-								{ name: 'project', type: 'text', label: 'Project name', width: 'half', required: true, min: 3 },
-								{ name: 'slug', type: 'text', label: 'Slug', width: 'half', optional: true, validate: (value) => (value && !/^[a-z0-9-]+$/.test(value) ? 'Use lowercase letters, numbers and dashes' : undefined) },
+								{
+									name: 'project',
+									type: 'text',
+									label: 'Project name',
+									width: 'half',
+									required: true,
+									min: 3,
+									messages: { required: 'Name the project', min: 'Use at least 3 characters for the name' },
+								},
+								{
+									name: 'slug',
+									type: 'text',
+									label: 'Slug',
+									width: 'half',
+									optional: true,
+									validate: [
+										(value) => (/^[a-z0-9-]+$/.test(value) ? undefined : 'Use lowercase letters, numbers and dashes'),
+										(value) => (value.startsWith('-') || value.endsWith('-') ? 'Don’t start or end with a dash' : undefined),
+									],
+								},
 								{ name: 'password', type: 'password', label: 'Access password', width: 'half', required: true, min: 8 },
 								{ name: 'visibility', type: 'segmented', label: 'Visibility', width: 'half', options: ['Private', 'Team', 'Public'] },
 							]}

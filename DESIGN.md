@@ -168,9 +168,10 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 - sections: each a `<fieldset>` with a `<legend>` title (h3 size) and optional description, its own 2-col grid, line-soft divider between sections; always open, never collapsible
 - rules: `required`, `disabled` and `hidden` take `boolean | (values) => boolean`, re-evaluated on every change; a section's `disabled`/`hidden` applies to all its fields. `optional: true` adds a muted "Optional" after the label
 - disabled or hidden fields keep their value in state (re-enabling restores it), are skipped by validation and left out of `onSubmit` values
-- validation: `required`, `min`/`max`, email format, `validate(value, values) → string|undefined`; errors show after first submit, then live. On an invalid submit, focus the first invalid field across all sections and set the status to "N fields need attention"
+- each field type is one entry in a type table: its empty value, what counts as empty, its required message, its validators and the component it renders. An unknown `type` throws
+- validation: an empty field only fails `required`. Otherwise the type's validators run (email format; min/max as length for text types, value for number), then the field's `validate` (one validator or an array). Validator: `(value, field, values) → string|undefined`; the first message wins and nothing after it runs. Built-ins exported as `validators`; `messages: { required, email, min, max }` overrides default text. Errors show after first submit, then live. On an invalid submit, focus the first invalid field across all sections and set the status to "N fields need attention"
 - `fields: FieldConfig[]` or `sections: SectionConfig[]` (one or the other) · `initialValues = {}` · `onSubmit(values)` (valid only) · `submitLabel = 'Submit'`
-- FieldConfig: `name`, `type`, `label`, `hint`, `width`, `required`, `optional`, `disabled`, `hidden`, `min`, `max`, `options`, `validate`
+- FieldConfig: `name`, `type`, `label`, `hint`, `width`, `required`, `optional`, `disabled`, `hidden`, `min`, `max`, `options`, `messages`, `validate`
 - SectionConfig: `id`, `title`, `description`, `disabled`, `hidden`, `fields: FieldConfig[]`
 
 **Sidebar / SidebarGroup / SidebarItem / TopBar**

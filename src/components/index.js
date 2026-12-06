@@ -10,7 +10,7 @@ export { Select } from './Select';
 export { Switch } from './Switch';
 export { Segmented } from './Segmented';
 export { Accordion } from './Accordion';
-export { ConfigForm } from './ConfigForm';
+export { ConfigForm, validators } from './ConfigForm';
 export { Sidebar, SidebarGroup, SidebarItem } from './Sidebar';
 export { TopBar } from './TopBar';
 export { Hero } from './Hero';

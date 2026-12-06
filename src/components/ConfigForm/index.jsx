@@ -1,56 +1,32 @@
 import { forwardRef, useId, useRef, useState } from 'react';
 import { Button } from '../Button';
-import { Input, Textarea } from '../Input';
-import { Select } from '../Select';
-import { Switch } from '../Switch';
-import { Segmented } from '../Segmented';
+import { fieldTypeFor } from './fieldTypes';
 import './ConfigForm.css';
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export { validators } from './validators';
 
 function resolveRule(rule, values) {
 	return typeof rule === 'function' ? Boolean(rule(values)) : Boolean(rule);
 }
 
-function errorFor(field, value, required, values) {
-	const text = value === undefined || value === null ? '' : String(value).trim();
-	const isEmpty = field.type === 'switch' ? value !== true : text === '';
-
-	if (isEmpty) {
-		if (!required) {
-			return undefined;
-		}
-		if (field.type === 'switch') {
-			return 'Turn this on to continue';
-		}
-		if (field.type === 'select' || field.type === 'segmented') {
-			return 'Choose an option';
-		}
-		return 'This field is required';
+// The type's own validators run first, then the field's `validate`; the first message wins and nothing after it runs.
+function errorFor(field, type, value, required, values) {
+	if (type.isEmpty(value)) {
+		return required ? field.messages?.required ?? type.requiredMessage : undefined;
 	}
 
-	if (field.type === 'email' && !EMAIL_PATTERN.test(text)) {
-		return 'Enter a valid email address';
+	let custom = [];
+	if (Array.isArray(field.validate)) {
+		custom = field.validate;
+	} else if (field.validate) {
+		custom = [field.validate];
 	}
 
-	if (field.type === 'number') {
-		if (field.min !== undefined && value < field.min) {
-			return `Use ${field.min} or more`;
+	for (const validator of [...type.validators, ...custom]) {
+		const message = validator(value, field, values);
+		if (message) {
+			return message;
 		}
-		if (field.max !== undefined && value > field.max) {
-			return `Use ${field.max} or less`;
-		}
-	} else if (typeof value === 'string') {
-		if (field.min !== undefined && value.length < field.min) {
-			return `Use at least ${field.min} characters`;
-		}
-		if (field.max !== undefined && value.length > field.max) {
-			return `Use at most ${field.max} characters`;
-		}
-	}
-
-	if (field.validate) {
-		return field.validate(value, values) || undefined;
 	}
 	return undefined;
 }
@@ -62,24 +38,21 @@ function resolveGroups(groups, values) {
 		const sectionDisabled = resolveRule(group.disabled, values);
 		const sectionHidden = resolveRule(group.hidden, values);
 		const fields = (group.fields || []).map((field) => {
+			const type = fieldTypeFor(field);
 			const disabled = sectionDisabled || resolveRule(field.disabled, values);
 			const hidden = sectionHidden || resolveRule(field.hidden, values);
 			const required = resolveRule(field.required, values);
 			const active = !disabled && !hidden;
-			let value = values[field.name];
-			if (value === undefined && field.type === 'switch') {
-				value = false;
-			} else if (value === undefined && field.type !== 'number') {
-				value = '';
-			}
+			const value = values[field.name] === undefined ? type.emptyValue : values[field.name];
 			return {
 				field,
+				type,
 				value,
 				disabled,
 				hidden,
 				required,
 				active,
-				error: active ? errorFor(field, value, required, values) : undefined,
+				error: active ? errorFor(field, type, value, required, values) : undefined,
 			};
 		});
 		return { group, disabled: sectionDisabled, hidden: sectionHidden, fields };
@@ -91,12 +64,18 @@ function resolveGroups(groups, values) {
  * Pass either `fields` (one flat grid) or `sections` (each a `<fieldset>` with its own grid), not both.
  * `ref` and every other prop go on the `<form>`.
  *
- * FieldConfig: `name`, `type` ('text'|'email'|'number'|'password'|'textarea'|'select'|'segmented'|'switch'),
- * `label`, `hint`, `placeholder`, `width` ('half'|'full' = 'full'), `required`, `optional`, `disabled`, `hidden`,
- * `min`, `max`, `options`, `validate(value, values) => string|undefined`.
+ * FieldConfig: `name`, `type` ('text'|'email'|'number'|'password'|'textarea'|'select'|'segmented'|'switch' = 'text';
+ * any other value throws), `label`, `hint`, `placeholder`, `width` ('half'|'full' = 'full'), `required`, `optional`,
+ * `disabled`, `hidden`, `min`, `max`, `options`, `messages`, `validate`.
  * Number fields hold a number, or `undefined` when empty; give their `initialValues` as numbers.
  * `required`, `disabled` and `hidden` take `boolean | (values) => boolean`. `min`/`max` bound a number field's
  * value and a text field's length.
+ *
+ * Validation: an empty field only fails `required`. Otherwise the type's validators run (email format, min/max),
+ * then `validate`, which is one validator or an array of them. A validator is
+ * `(value, field, values) => string | undefined`; the first message wins and nothing after it runs.
+ * The built-ins are exported as `validators` for reuse. `messages` overrides the default text by key:
+ * `required`, `email`, `min`, `max`.
  *
  * SectionConfig: `id`, `title`, `description`, `disabled`, `hidden`, `fields`. A section's `disabled`/`hidden`
  * applies to every field in it.
@@ -176,12 +155,7 @@ function ConfigFormRender(
 	}
 
 	const renderField = (state) => {
-		const { field, value, disabled, required } = state;
-		const error = attempted ? state.error : undefined;
-		const controlId = `${formId}-${field.name}`;
-		const setRef = (node) => {
-			controlRefs.current[field.name] = node;
-		};
+		const { field, type, value, disabled, required } = state;
 		const label = (
 			<>
 				{field.label}
@@ -189,100 +163,19 @@ function ConfigFormRender(
 			</>
 		);
 
-		if (field.type === 'textarea') {
-			return (
-				<Textarea
-					ref={setRef}
-					id={controlId}
-					name={field.name}
-					label={label}
-					hint={field.hint}
-					error={error}
-					required={required}
-					disabled={disabled}
-					placeholder={field.placeholder}
-					value={value}
-					onChange={(event) => setValue(field.name, event.target.value)}
-				/>
-			);
-		}
-
-		if (field.type === 'select') {
-			return (
-				<Select
-					ref={setRef}
-					id={controlId}
-					name={field.name}
-					label={label}
-					hint={field.hint}
-					error={error}
-					required={required}
-					disabled={disabled}
-					options={[{ value: '', label: field.placeholder || 'Choose one' }, ...(field.options || [])]}
-					value={value}
-					onChange={(event) => setValue(field.name, event.target.value)}
-				/>
-			);
-		}
-
-		if (field.type === 'segmented') {
-			return (
-				<Segmented
-					ref={setRef}
-					label={label}
-					hint={field.hint}
-					error={error}
-					required={required}
-					disabled={disabled}
-					options={field.options || []}
-					value={value}
-					onChange={(next) => setValue(field.name, next)}
-				/>
-			);
-		}
-
-		if (field.type === 'switch') {
-			return (
-				<Switch
-					ref={setRef}
-					id={controlId}
-					label={label}
-					hint={field.hint}
-					error={error}
-					required={required}
-					disabled={disabled}
-					checked={value === true}
-					onChange={(next) => setValue(field.name, next)}
-				/>
-			);
-		}
-
-		return (
-			<Input
-				ref={setRef}
-				id={controlId}
-				name={field.name}
-				type={field.type || 'text'}
-				label={label}
-				hint={field.hint}
-				error={error}
-				required={required}
-				disabled={disabled}
-				placeholder={field.placeholder}
-				min={field.type === 'number' ? field.min : undefined}
-				max={field.type === 'number' ? field.max : undefined}
-				value={value ?? ''}
-				onChange={(event) => {
-					// Number fields hold real numbers so rules, validate and onSubmit all see the same type.
-					// The browser reports '' for an empty or unparsable number input; store that as undefined.
-					if (field.type === 'number') {
-						setValue(field.name, event.target.value === '' ? undefined : Number(event.target.value));
-					} else {
-						setValue(field.name, event.target.value);
-					}
-				}}
-			/>
-		);
+		return type.render({
+			setRef: (node) => {
+				controlRefs.current[field.name] = node;
+			},
+			controlId: `${formId}-${field.name}`,
+			field,
+			label,
+			error: attempted ? state.error : undefined,
+			required,
+			disabled,
+			value,
+			setValue: (next) => setValue(field.name, next),
+		});
 	};
 
 	const renderGrid = (group) => (
