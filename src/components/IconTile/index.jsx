@@ -1,5 +1,34 @@
+import { forwardRef } from 'react';
 import './IconTile.css';
 
-export function IconTile() {
-	return null;
-}
+/**
+ * Square pastel tile that carries category identity.
+ * Decorative by default; pass `label` to expose it as an image.
+ *
+ * @param {object} props
+ * @param {import('react').ReactNode} props.icon Icon element, usually from `src/icons`.
+ * @param {string} [props.color='cat'] Pastel or brown token name (`'mint'`, `'caramel'`, ...), or `'cat'` for the scope's category colour.
+ * @param {20|32} [props.size=32] Tile size in px.
+ * @param {string} [props.label] Accessible name; adds `role="img"` and `aria-label`.
+ * @param {string} [props.className='']
+ * @param {object} [props.style]
+ */
+export const IconTile = forwardRef(function IconTile(
+	{ icon, color = 'cat', size = 32, label, className = '', style, ...rest },
+	ref
+) {
+	return (
+		<span
+			ref={ref}
+			className={`tu-icon-tile ${className}`.trim()}
+			data-size={size}
+			role={label ? 'img' : undefined}
+			aria-label={label || undefined}
+			aria-hidden={label ? undefined : true}
+			style={{ '--tile-color': `var(--${color})`, ...style }}
+			{...rest}
+		>
+			{icon}
+		</span>
+	);
+});
