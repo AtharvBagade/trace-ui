@@ -8,7 +8,7 @@ import './Switch.css';
  * Pass `checked` + `onChange` to control it, or `defaultChecked` to let it manage its own state.
  * With `hint` or `error` the switch sits in Input's `.tu-field` wrapper with the text below it;
  * without them it renders only the button.
- * `className` goes on the outermost element (the wrapper when there is one); `ref` and every other prop
+ * `className` goes on the outermost element (the wrapper when there is one); `ref`, `id` and the aria props
  * go on the button, and a passed `aria-describedby` is kept.
  *
  * @param {object} props
@@ -20,6 +20,10 @@ import './Switch.css';
  * @param {import('react').ReactNode} [props.error] Error message; sets `aria-invalid` and a danger border on the track.
  * @param {boolean} [props.required=false] Shows a danger asterisk after the label and sets `aria-required`.
  * @param {boolean} [props.disabled=false]
+ * @param {(event: import('react').MouseEvent<HTMLButtonElement>) => void} [props.onClick] Runs before `onChange`.
+ * @param {string} [props.id]
+ * @param {string} [props['aria-label']] Accessible name when there is no visible `label`.
+ * @param {string} [props['aria-describedby']] Joined after the hint or error id.
  * @param {string} [props.className='']
  */
 function SwitchRender(
@@ -33,9 +37,10 @@ function SwitchRender(
 		required = false,
 		disabled = false,
 		onClick,
-		className = '',
+		id,
+		'aria-label': ariaLabel,
 		'aria-describedby': ariaDescribedBy,
-		...rest
+		className = '',
 	},
 	ref
 ) {
@@ -73,16 +78,17 @@ function SwitchRender(
 	const control = (
 		<button
 			ref={ref}
+			id={id}
 			type="button"
 			role="switch"
 			aria-checked={isOn}
+			aria-label={ariaLabel}
 			aria-describedby={describedBy}
 			aria-required={required || undefined}
 			aria-invalid={error ? true : undefined}
 			disabled={disabled}
 			className={hasField ? 'tu-switch' : controlClasses}
 			onClick={handleClick}
-			{...rest}
 		>
 			<span className="tu-switch__track" aria-hidden="true">
 				<span className="tu-switch__knob" />

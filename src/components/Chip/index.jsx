@@ -10,11 +10,23 @@ import './Chip.css';
  * @param {(event: React.MouseEvent<HTMLButtonElement>) => void} [props.onClick]
  * @param {boolean} [props.disabled]
  * @param {string} [props.type='button']
+ * @param {string} [props.id]
+ * @param {string} [props['aria-label']]
  * @param {string} [props.className='']
  * @param {React.ReactNode} props.children
  */
 function ChipRender(
-	{ selected = false, tone = 'default', type = 'button', className = '', children, ...rest },
+	{
+		selected = false,
+		tone = 'default',
+		onClick,
+		disabled,
+		type = 'button',
+		id,
+		'aria-label': ariaLabel,
+		className = '',
+		children,
+	},
 	ref,
 ) {
 	const classes = `tu-chip tu-press ${className}`.trim();
@@ -22,11 +34,14 @@ function ChipRender(
 	return (
 		<button
 			ref={ref}
+			id={id}
 			type={type}
+			disabled={disabled}
+			onClick={onClick}
+			aria-label={ariaLabel}
 			className={classes}
 			aria-pressed={selected}
 			data-tone={tone}
-			{...rest}
 		>
 			{children}
 		</button>

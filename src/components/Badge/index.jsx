@@ -13,7 +13,7 @@ import './Badge.css';
  * @param {React.ReactNode} props.children
  */
 function BadgeRender(
-	{ tone = 'neutral', status = 'success', color = 'mint', className = '', style, children, ...rest },
+	{ tone = 'neutral', status = 'success', color = 'mint', className = '', style, children, id },
 	ref,
 ) {
 	const badgeStyle = tone === 'pastel' ? { '--badge-color': `var(--${color})`, ...style } : style;
@@ -27,7 +27,7 @@ function BadgeRender(
 			data-tone={tone}
 			data-status={tone === 'status' ? status : undefined}
 			style={badgeStyle}
-			{...rest}
+			id={id}
 		>
 			{tone === 'status' ? <span className="tu-badge__dot" aria-hidden="true" /> : null}
 			{children}

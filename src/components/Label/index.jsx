@@ -8,10 +8,12 @@ const LABEL_TAGS = ['span', 'p', 'label', 'div'];
  *
  * @param {object} props
  * @param {'span'|'p'|'label'|'div'} [props.as='span'] Element to render.
+ * @param {string} [props.htmlFor] With `as="label"`, the id of the control it labels.
+ * @param {string} [props.id]
  * @param {string} [props.className=''] Extra class merged after `tu-label`.
  * @param {React.ReactNode} [props.children] Label text.
  */
-function LabelRender({ as = 'span', className = '', children, ...rest }, ref) {
+function LabelRender({ as = 'span', htmlFor, id, className = '', children }, ref) {
 	let Tag = as;
 	if (!LABEL_TAGS.includes(as)) {
 		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
@@ -22,7 +24,7 @@ function LabelRender({ as = 'span', className = '', children, ...rest }, ref) {
 	const classes = `tu-label ${className}`.trim();
 
 	return (
-		<Tag ref={ref} className={classes} {...rest}>
+		<Tag ref={ref} id={id} htmlFor={Tag === 'label' ? htmlFor : undefined} className={classes}>
 			{children}
 		</Tag>
 	);

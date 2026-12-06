@@ -25,7 +25,10 @@ function normalizeOption(option) {
  * - `required: boolean = false` shows a danger asterisk after the label and sets `aria-required`.
  * - `disabled: boolean = false` disables every option.
  * - `className: string = ''` merged onto the outermost element (the wrapper when there is one).
- * - `ref` and any other props go to the `div[role="radiogroup"]`; a passed `aria-describedby` is kept.
+ * - `id: string` id for the radiogroup.
+ * - `aria-label: string` names the group when there is no visible `label`.
+ * - `aria-describedby: string` joined after the hint or error id.
+ * - `ref` goes to the `div[role="radiogroup"]`.
  */
 function SegmentedRender(
 	{
@@ -38,9 +41,10 @@ function SegmentedRender(
 		error,
 		required = false,
 		disabled = false,
-		className = '',
+		id,
+		'aria-label': ariaLabel,
 		'aria-describedby': ariaDescribedBy,
-		...rest
+		className = '',
 	},
 	ref
 ) {
@@ -125,14 +129,15 @@ function SegmentedRender(
 	const group = (
 		<div
 			ref={ref}
+			id={id}
 			role="radiogroup"
+			aria-label={ariaLabel}
 			aria-labelledby={label ? labelId : undefined}
 			aria-describedby={describedBy}
 			aria-required={required || undefined}
 			aria-invalid={error ? true : undefined}
 			aria-disabled={disabled || undefined}
 			className={hasField ? 'tu-segmented' : controlClasses}
-			{...rest}
 		>
 			{items.map((item, index) => (
 				<button

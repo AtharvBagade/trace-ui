@@ -91,7 +91,7 @@ function resolveGroups(groups, values) {
  * @param {string} [props.className='']
  */
 function ConfigFormRender(
-	{ fields, sections, initialValues = {}, onSubmit, submitLabel = 'Submit', className = '', ...rest },
+	{ fields, sections, initialValues = {}, onSubmit, submitLabel = 'Submit', className = '', id },
 	ref
 ) {
 	const formId = useId();
@@ -196,7 +196,7 @@ function ConfigFormRender(
 	const classes = `tu-config-form ${className}`.trim();
 
 	return (
-		<form ref={ref} noValidate className={classes} onSubmit={handleSubmit} {...rest}>
+		<form ref={ref} noValidate className={classes} onSubmit={handleSubmit} id={id}>
 			{isFlat ? renderGrid(groups[0]) : groups.filter((group) => !group.hidden).map((group) => {
 				const descriptionId = `${formId}-${group.group.id}-description`;
 				return (

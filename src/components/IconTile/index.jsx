@@ -14,7 +14,7 @@ import './IconTile.css';
  * @param {object} [props.style]
  */
 function IconTileRender(
-	{ icon, color = 'cat', size = 32, label, className = '', style, ...rest },
+	{ icon, color = 'cat', size = 32, label, className = '', style, id },
 	ref
 ) {
 	const classes = `tu-icon-tile ${className}`.trim();
@@ -28,7 +28,7 @@ function IconTileRender(
 			aria-label={label || undefined}
 			aria-hidden={label ? undefined : true}
 			style={{ '--tile-color': `var(--${color})`, ...style }}
-			{...rest}
+			id={id}
 		>
 			{icon}
 		</span>

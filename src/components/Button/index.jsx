@@ -9,8 +9,11 @@ import './Button.css';
  * @param {'sm'|'md'|'lg'} [props.size='md']
  * @param {'button'|'submit'|'reset'} [props.type='button']
  * @param {boolean} [props.disabled]
+ * @param {(event: React.MouseEvent<HTMLButtonElement>) => void} [props.onClick]
  * @param {React.ReactNode} [props.leadingIcon] Icon shown before the label; decorative.
  * @param {React.ReactNode} [props.trailingIcon] Icon shown after the label; decorative.
+ * @param {string} [props.id]
+ * @param {string} [props['aria-label']] Accessible name for icon-only buttons.
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
@@ -20,11 +23,13 @@ function ButtonRender(
 		size = 'md',
 		type = 'button',
 		disabled,
+		onClick,
 		leadingIcon,
 		trailingIcon,
+		id,
+		'aria-label': ariaLabel,
 		className = '',
 		children,
-		...rest
 	},
 	ref,
 ) {
@@ -33,12 +38,14 @@ function ButtonRender(
 	return (
 		<button
 			ref={ref}
+			id={id}
 			type={type}
 			disabled={disabled}
+			onClick={onClick}
+			aria-label={ariaLabel}
 			className={classes}
 			data-variant={variant}
 			data-size={size}
-			{...rest}
 		>
 			{leadingIcon ? <span className="tu-button__icon" aria-hidden="true">{leadingIcon}</span> : null}
 			{children}

@@ -12,11 +12,35 @@ const CARD_TITLE_TAGS = ['h2', 'h3', 'h4', 'p'];
  * @param {boolean} [props.interactive=false] Lifts on hover and settles on press. Use with `as="a"` or `as="button"`.
  *   Add `className="tu-press--lg"` for the larger feature-card shadow.
  * @param {'div'|'a'|'article'|'button'} [props.as='div'] Element to render.
+ * @param {string} [props.href] With `as="a"`.
+ * @param {string} [props.target] With `as="a"`.
+ * @param {string} [props.rel] With `as="a"`.
+ * @param {boolean} [props.disabled] With `as="button"`.
+ * @param {(event: React.MouseEvent) => void} [props.onClick]
+ * @param {string} [props.id]
+ * @param {string} [props['aria-label']]
+ * @param {boolean} [props['aria-hidden']]
+ * @param {string} [props['data-cat']] Pastel name that sets `--cat` for this card, e.g. "mint".
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
 function CardRender(
-	{ variant = 'default', interactive = false, as = 'div', className = '', children, ...rest },
+	{
+		variant = 'default',
+		interactive = false,
+		as = 'div',
+		href,
+		target,
+		rel,
+		disabled,
+		onClick,
+		id,
+		'aria-label': ariaLabel,
+		'aria-hidden': ariaHidden,
+		'data-cat': dataCat,
+		className = '',
+		children,
+	},
 	ref,
 ) {
 	let Tag = as;
@@ -26,18 +50,27 @@ function CardRender(
 		Tag = 'div';
 	}
 
-	const buttonProps = Tag === 'button' ? { type: 'button' } : {};
+	const isLink = Tag === 'a';
+	const isButton = Tag === 'button';
 
 	const classes = `tu-card ${className}`.trim();
 
 	return (
 		<Tag
 			ref={ref}
+			id={id}
+			href={isLink ? href : undefined}
+			target={isLink ? target : undefined}
+			rel={isLink ? rel : undefined}
+			type={isButton ? 'button' : undefined}
+			disabled={isButton ? disabled : undefined}
+			onClick={onClick}
+			aria-label={ariaLabel}
+			aria-hidden={ariaHidden}
 			className={classes}
 			data-variant={variant}
 			data-interactive={interactive || undefined}
-			{...buttonProps}
-			{...rest}
+			data-cat={dataCat}
 		>
 			{children}
 		</Tag>
@@ -53,11 +86,11 @@ export const Card = forwardRef(CardRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardHeaderRender({ className = '', children, ...rest }, ref) {
+function CardHeaderRender({ className = '', children, id }, ref) {
 	const classes = `tu-card__header ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} {...rest}>
+		<div ref={ref} className={classes} id={id}>
 			{children}
 		</div>
 	);
@@ -73,7 +106,7 @@ export const CardHeader = forwardRef(CardHeaderRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardTitleRender({ as = 'h3', className = '', children, ...rest }, ref) {
+function CardTitleRender({ as = 'h3', className = '', children, id }, ref) {
 	let Tag = as;
 	if (!CARD_TITLE_TAGS.includes(as)) {
 		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
@@ -84,7 +117,7 @@ function CardTitleRender({ as = 'h3', className = '', children, ...rest }, ref) 
 	const classes = `tu-card__title ${className}`.trim();
 
 	return (
-		<Tag ref={ref} className={classes} {...rest}>
+		<Tag ref={ref} className={classes} id={id}>
 			{children}
 		</Tag>
 	);
@@ -99,11 +132,11 @@ export const CardTitle = forwardRef(CardTitleRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardDescriptionRender({ className = '', children, ...rest }, ref) {
+function CardDescriptionRender({ className = '', children, id }, ref) {
 	const classes = `tu-card__description ${className}`.trim();
 
 	return (
-		<p ref={ref} className={classes} {...rest}>
+		<p ref={ref} className={classes} id={id}>
 			{children}
 		</p>
 	);
@@ -118,11 +151,11 @@ export const CardDescription = forwardRef(CardDescriptionRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardContentRender({ className = '', children, ...rest }, ref) {
+function CardContentRender({ className = '', children, id }, ref) {
 	const classes = `tu-card__content ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} {...rest}>
+		<div ref={ref} className={classes} id={id}>
 			{children}
 		</div>
 	);
@@ -137,11 +170,11 @@ export const CardContent = forwardRef(CardContentRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardFooterRender({ className = '', children, ...rest }, ref) {
+function CardFooterRender({ className = '', children, id }, ref) {
 	const classes = `tu-card__footer ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} {...rest}>
+		<div ref={ref} className={classes} id={id}>
 			{children}
 		</div>
 	);
@@ -156,11 +189,11 @@ export const CardFooter = forwardRef(CardFooterRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardMetaRender({ className = '', children, ...rest }, ref) {
+function CardMetaRender({ className = '', children, id }, ref) {
 	const classes = `tu-card__meta ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} {...rest}>
+		<div ref={ref} className={classes} id={id}>
 			{children}
 		</div>
 	);
@@ -175,11 +208,11 @@ export const CardMeta = forwardRef(CardMetaRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardPreviewRender({ className = '', children, ...rest }, ref) {
+function CardPreviewRender({ className = '', children, id }, ref) {
 	const classes = `tu-card__preview tu-stripes ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} {...rest}>
+		<div ref={ref} className={classes} id={id}>
 			{children}
 		</div>
 	);
