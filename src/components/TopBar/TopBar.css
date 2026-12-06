@@ -59,10 +59,6 @@
 .tu-topbar__crumb {
 	min-width: 0;
 	overflow: hidden;
-	color: var(--ink-3);
-	font-size: 12.5px;
-	line-height: 1.4;
-	font-weight: 600;
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }

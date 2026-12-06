@@ -91,10 +91,6 @@
 	display: block;
 	margin: 12px 0 4px;
 	padding-inline: 8px;
-	color: var(--ink-3);
-	font-size: 12.5px;
-	line-height: 1.4;
-	font-weight: 600;
 }
 
 .tu-sidebar-group__list {
@@ -145,24 +141,6 @@
 	display: inline-flex;
 	flex: none;
 	color: currentColor;
-}
-
-.tu-sidebar-item__tile {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	width: 20px;
-	height: 20px;
-	border: 2px solid var(--edge);
-	border-radius: var(--r-xs);
-	background: var(--cat);
-	color: var(--on-cat);
-}
-
-.tu-sidebar-item__tile svg {
-	width: 12px;
-	height: 12px;
 }
 
 .tu-sidebar-item__label {

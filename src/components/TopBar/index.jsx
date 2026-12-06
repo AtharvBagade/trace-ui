@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { ArrowLeftIcon, MenuIcon } from '../../icons';
+import { Label } from '../Label';
 import './TopBar.css';
 
 /**
@@ -53,8 +54,7 @@ function TopBarRender(
 					<span>{back.label}</span>
 				</a>
 			) : null}
-			{/* TODO: swap for <Label> once issue #5 is merged. */}
-			{breadcrumb ? <span className="tu-topbar__crumb">{breadcrumb}</span> : null}
+			{breadcrumb ? <Label className="tu-topbar__crumb">{breadcrumb}</Label> : null}
 			{actions ? <div className="tu-topbar__actions">{actions}</div> : null}
 		</header>
 	);
