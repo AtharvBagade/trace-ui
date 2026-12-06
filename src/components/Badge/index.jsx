@@ -18,16 +18,18 @@ function BadgeRender(
 ) {
 	const badgeStyle = tone === 'pastel' ? { '--badge-color': `var(--${color})`, ...style } : style;
 
+	const classes = `tu-badge ${className}`.trim();
+
 	return (
 		<span
 			ref={ref}
-			className={`tu-badge ${className}`.trim()}
+			className={classes}
 			data-tone={tone}
 			data-status={tone === 'status' ? status : undefined}
 			style={badgeStyle}
 			{...rest}
 		>
-			{tone === 'status' && <span className="tu-badge__dot" aria-hidden="true" />}
+			{tone === 'status' ? <span className="tu-badge__dot" aria-hidden="true" /> : null}
 			{children}
 		</span>
 	);

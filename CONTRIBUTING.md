@@ -76,8 +76,10 @@ src/
 - Named exports only. Function components with `forwardRef` for anything that renders a focusable or measurable root.
   Declare the render function as `function ButtonRender(props, ref)` and export it on its own line below:
   `export const Button = forwardRef(ButtonRender);`. Don't pass an inline function to `forwardRef`.
-- Spread `...rest` onto the root and merge `className` as `` className={`tu-button ${className}`.trim()} `` with
-  `className = ''` as the default.
+- Spread `...rest` onto the root and merge `className` into a variable first, then pass it:
+  `` const classes = `tu-button ${className}`.trim(); `` … `className={classes}`, with `className = ''` as the default.
+  Any trimmed string goes into a variable before it is used; never call `.trim()` inline in a prop or argument.
+- Render conditionally with a ternary: `{label ? <Label>{label}</Label> : null}`. Never `{label && <Label />}`.
 - Controlled and uncontrolled support where it applies (`value` + `onChange`, or `defaultValue`).
 - Generate ids with `React.useId()` for label, hint and panel associations.
 - JSDoc on each exported component listing its props (we are not adding TypeScript).

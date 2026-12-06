@@ -22,31 +22,33 @@ function HeroRender(
 	const titleId = useId();
 	const hasEyebrow = index != null || eyebrow != null;
 
+	const classes = `tu-hero ${className}`.trim();
+
 	return (
 		<section
 			ref={ref}
-			className={`tu-hero ${className}`.trim()}
+			className={classes}
 			aria-labelledby={title != null ? titleId : undefined}
 			{...rest}
 		>
-			{icon != null && (
+			{icon != null ? (
 				<div className="tu-hero__icon" aria-hidden="true">
 					{icon}
 				</div>
-			)}
-			{hasEyebrow && (
+			) : null}
+			{hasEyebrow ? (
 				<div className="tu-hero__eyebrow">
-					{index != null && <span className="tu-hero__index">{index}</span>}
-					{eyebrow != null && <span className="tu-hero__label">{eyebrow}</span>}
+					{index != null ? <span className="tu-hero__index">{index}</span> : null}
+					{eyebrow != null ? <span className="tu-hero__label">{eyebrow}</span> : null}
 				</div>
-			)}
-			{title != null && (
+			) : null}
+			{title != null ? (
 				<h1 id={titleId} className="tu-hero__title">
 					{title}
 				</h1>
-			)}
-			{lead != null && <p className="tu-hero__lead">{lead}</p>}
-			{children != null && <div className="tu-hero__badges">{children}</div>}
+			) : null}
+			{lead != null ? <p className="tu-hero__lead">{lead}</p> : null}
+			{children != null ? <div className="tu-hero__badges">{children}</div> : null}
 		</section>
 	);
 }

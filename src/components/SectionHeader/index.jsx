@@ -16,10 +16,12 @@ function SectionHeaderRender(
 ) {
 	const Heading = as;
 
+	const classes = `tu-section-header ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-section-header ${className}`.trim()} {...rest}>
+		<div ref={ref} className={classes} {...rest}>
 			<Heading className="tu-section-header__title">{title}</Heading>
-			{action != null && <div className="tu-section-header__action">{action}</div>}
+			{action != null ? <div className="tu-section-header__action">{action}</div> : null}
 		</div>
 	);
 }
