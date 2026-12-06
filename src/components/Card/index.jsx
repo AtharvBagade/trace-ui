@@ -1,6 +1,9 @@
 import { forwardRef } from 'react';
 import './Card.css';
 
+const CARD_TAGS = ['div', 'a', 'article', 'button'];
+const CARD_TITLE_TAGS = ['h2', 'h3', 'h4', 'p'];
+
 /**
  * Surface for grouping content. Build it from the parts below.
  *
@@ -13,9 +16,16 @@ import './Card.css';
  * @param {React.ReactNode} [props.children]
  */
 function CardRender(
-	{ variant = 'default', interactive = false, as: Tag = 'div', className = '', children, ...rest },
+	{ variant = 'default', interactive = false, as = 'div', className = '', children, ...rest },
 	ref,
 ) {
+	let Tag = as;
+	if (!CARD_TAGS.includes(as)) {
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`Card: ${given} is not an allowed tag (${CARD_TAGS.join(', ')}); rendering <div> instead.`);
+		Tag = 'div';
+	}
+
 	const buttonProps = Tag === 'button' ? { type: 'button' } : {};
 
 	const classes = `tu-card ${className}`.trim();
@@ -63,7 +73,14 @@ export const CardHeader = forwardRef(CardHeaderRender);
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-function CardTitleRender({ as: Tag = 'h3', className = '', children, ...rest }, ref) {
+function CardTitleRender({ as = 'h3', className = '', children, ...rest }, ref) {
+	let Tag = as;
+	if (!CARD_TITLE_TAGS.includes(as)) {
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`CardTitle: ${given} is not an allowed tag (${CARD_TITLE_TAGS.join(', ')}); rendering <h3> instead.`);
+		Tag = 'h3';
+	}
+
 	const classes = `tu-card__title ${className}`.trim();
 
 	return (

@@ -117,7 +117,7 @@ Body 400–500, max weight 700 outside headings. Italic only in running text. Se
 
 ## Components
 
-All components forward `className`, `ref` and `...rest` to the root. Props are `name: type = default`.
+All components forward `className`, `ref` and `...rest` to the root. Props are `name: type = default`. An `as` prop only accepts the tags listed for it; anything else logs a console warning and renders the default tag.
 
 **Button** `.tu-button[data-variant][data-size]` · inline-flex, gap 8, `--r`, 1px border, 14/600, `.tu-press`
 - `primary` espresso bg/border, on-espresso text · `secondary` surface, edge · `ghost` transparent, hover wash, no lift · `cat` caramel, `#111`

@@ -1,6 +1,8 @@
 import { forwardRef } from 'react';
 import './Label.css';
 
+const LABEL_TAGS = ['span', 'p', 'label', 'div'];
+
 /**
  * Sentence-case meta text for breadcrumbs, group headings and card meta.
  *
@@ -9,13 +11,20 @@ import './Label.css';
  * @param {string} [props.className=''] Extra class merged after `tu-label`.
  * @param {React.ReactNode} [props.children] Label text.
  */
-function LabelRender({ as: Component = 'span', className = '', children, ...rest }, ref) {
+function LabelRender({ as = 'span', className = '', children, ...rest }, ref) {
+	let Tag = as;
+	if (!LABEL_TAGS.includes(as)) {
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`Label: ${given} is not an allowed tag (${LABEL_TAGS.join(', ')}); rendering <span> instead.`);
+		Tag = 'span';
+	}
+
 	const classes = `tu-label ${className}`.trim();
 
 	return (
-		<Component ref={ref} className={classes} {...rest}>
+		<Tag ref={ref} className={classes} {...rest}>
 			{children}
-		</Component>
+		</Tag>
 	);
 }
 
