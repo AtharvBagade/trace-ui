@@ -65,7 +65,7 @@ const invoiceClientSections = [
 const invoiceClientInitialValues = {
 	clientType: 'Individual',
 	currency: 'USD',
-	terms: '14',
+	terms: 14,
 	recurring: false,
 	reminders: true,
 };

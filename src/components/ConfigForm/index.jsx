@@ -33,14 +33,10 @@ function errorFor(field, value, required, values) {
 	}
 
 	if (field.type === 'number') {
-		const number = Number(value);
-		if (Number.isNaN(number)) {
-			return 'Enter a number';
-		}
-		if (field.min !== undefined && number < field.min) {
+		if (field.min !== undefined && value < field.min) {
 			return `Use ${field.min} or more`;
 		}
-		if (field.max !== undefined && number > field.max) {
+		if (field.max !== undefined && value > field.max) {
 			return `Use ${field.max} or less`;
 		}
 	} else if (typeof value === 'string') {
@@ -69,7 +65,12 @@ function resolveGroups(groups, values) {
 			const hidden = sectionHidden || resolveRule(field.hidden, values);
 			const required = resolveRule(field.required, values);
 			const active = !disabled && !hidden;
-			const value = values[field.name] ?? (field.type === 'switch' ? false : '');
+			let value = values[field.name];
+			if (value === undefined && field.type === 'switch') {
+				value = false;
+			} else if (value === undefined && field.type !== 'number') {
+				value = '';
+			}
 			return {
 				field,
 				value,
@@ -92,6 +93,7 @@ function resolveGroups(groups, values) {
  * FieldConfig: `name`, `type` ('text'|'email'|'number'|'password'|'textarea'|'select'|'segmented'|'switch'),
  * `label`, `hint`, `placeholder`, `width` ('half'|'full' = 'full'), `required`, `optional`, `disabled`, `hidden`,
  * `min`, `max`, `options`, `validate(value, values) => string|undefined`.
+ * Number fields hold a number, or `undefined` when empty; give their `initialValues` as numbers.
  * `required`, `disabled` and `hidden` take `boolean | (values) => boolean`. `min`/`max` bound a number field's
  * value and a text field's length.
  *
@@ -294,8 +296,16 @@ export const ConfigForm = forwardRef(function ConfigForm(
 				placeholder={field.placeholder}
 				min={field.type === 'number' ? field.min : undefined}
 				max={field.type === 'number' ? field.max : undefined}
-				value={value}
-				onChange={(event) => setValue(field.name, event.target.value)}
+				value={value ?? ''}
+				onChange={(event) => {
+					// Number fields hold real numbers so rules, validate and onSubmit all see the same type.
+					// The browser reports '' for an empty or unparsable number input; store that as undefined.
+					if (field.type === 'number') {
+						setValue(field.name, event.target.value === '' ? undefined : Number(event.target.value));
+					} else {
+						setValue(field.name, event.target.value);
+					}
+				}}
 			/>
 		);
 	};
