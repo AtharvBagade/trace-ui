@@ -86,26 +86,28 @@ export default function ConfigFormDemo() {
 					Sections; Company is required and enabled only for business clients, VAT number is hidden otherwise,
 					Every is enabled and required by Recurring, and the portal section is disabled
 				</p>
-				<Card>
-					<CardContent>
-						<ConfigForm
-							sections={invoiceClientSections}
-							initialValues={invoiceClientInitialValues}
-							submitLabel="Save client"
-							onSubmit={setSubmitted}
-						/>
-					</CardContent>
-				</Card>
-			</div>
+				<div className="playground__columns">
+					<Card>
+						<CardContent>
+							<ConfigForm
+								sections={invoiceClientSections}
+								initialValues={invoiceClientInitialValues}
+								submitLabel="Save client"
+								onSubmit={setSubmitted}
+							/>
+						</CardContent>
+					</Card>
 
-			<div className="playground__stack">
-				<Textarea label="Config" readOnly rows={14} value={configSource} />
-				<Textarea
-					label="Last submitted values"
-					readOnly
-					rows={14}
-					value={submitted ? JSON.stringify(submitted, null, 2) : 'Nothing submitted yet'}
-				/>
+					<div className="playground__stack">
+						<Textarea label="Config" readOnly rows={14} value={configSource} />
+						<Textarea
+							label="Last submitted values"
+							readOnly
+							rows={14}
+							value={submitted ? JSON.stringify(submitted, null, 2) : 'Nothing submitted yet'}
+						/>
+					</div>
+				</div>
 			</div>
 
 			<div>

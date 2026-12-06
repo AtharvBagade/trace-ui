@@ -13,27 +13,6 @@ import {
 	TopBar,
 } from '../../components';
 
-// No playground class gives a fixed-height bordered flex frame, so these few layout rules stay inline.
-const frameStyle = {
-	display: 'flex',
-	height: 520,
-	overflow: 'hidden',
-	border: 'var(--bw) solid var(--edge)',
-	borderRadius: 'var(--r-lg)',
-};
-
-const mainStyle = {
-	display: 'flex',
-	flexDirection: 'column',
-	flex: 1,
-	minWidth: 0,
-};
-
-const contentStyle = {
-	padding: 24,
-	overflowY: 'auto',
-};
-
 const labels = {
 	home: 'Home',
 	recent: 'Recent',
@@ -57,7 +36,7 @@ export default function ShellDemo() {
 	}
 
 	return (
-		<div style={frameStyle}>
+		<div className="playground__frame">
 			<Sidebar
 				id={sidebarId}
 				open={open}
@@ -126,7 +105,7 @@ export default function ShellDemo() {
 				</SidebarGroup>
 			</Sidebar>
 
-			<div style={mainStyle}>
+			<div className="playground__frame-main">
 				<TopBar
 					back={{ href: '#shell', label: 'Back' }}
 					breadcrumb={`Workspace / ${labels[active]}`}
@@ -135,7 +114,7 @@ export default function ShellDemo() {
 					menuControls={sidebarId}
 					actions={<Button size="sm">Share</Button>}
 				/>
-				<div className="playground__stack" style={contentStyle}>
+				<div className="playground__frame-content">
 					<p>
 						Pick an item in the sidebar to make it active. Below 768px the sidebar is a drawer:
 						open it with the menu button, close it with Escape, the close button or the backdrop.

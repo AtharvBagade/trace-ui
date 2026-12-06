@@ -1,69 +1,44 @@
+/* The page itself never scrolls: main does, so the TopBar stays put and the sidebar keeps its full height. */
 .playground {
-	min-height: 100vh;
-}
-
-.playground__header {
-	position: sticky;
-	top: 0;
-	z-index: 10;
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	height: var(--header-height);
-	padding-inline: var(--content-pad);
-	background: var(--surface);
-	border-bottom: var(--bw) solid var(--line-soft);
+	height: 100vh;
+	height: 100dvh;
 }
 
 .playground__brand {
+	display: block;
+	padding-inline: 8px;
 	font-size: 17px;
+	line-height: 32px;
 	font-weight: 650;
 	letter-spacing: -0.02em;
 }
 
-.playground__theme {
-	height: 32px;
-	padding-inline: 12px;
-	border: var(--bw) solid var(--edge);
-	border-radius: var(--r);
-	background: var(--surface);
-	box-shadow: var(--sh-sm);
-	font-size: 13px;
-	font-weight: 600;
-}
-
-.playground__theme[aria-pressed="true"] {
-	background: var(--espresso);
-	border-color: var(--espresso);
-	color: var(--on-espresso);
+.playground__column {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
 }
 
 .playground__main {
-	max-width: var(--content-max);
-	margin-inline: auto;
-	padding: 48px var(--content-pad);
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding-block: 32px 48px;
+	padding-inline: max(var(--content-pad), calc((100% - var(--content-max)) / 2));
 }
 
 .playground__main:focus {
 	outline: none;
 }
 
+.playground__hero {
+	margin-bottom: 48px;
+}
+
 .playground__section + .playground__section {
 	margin-top: 48px;
-}
-
-.playground__section-title {
-	margin-bottom: 16px;
-	font-size: 24px;
-	line-height: 1;
-	font-weight: 650;
-	letter-spacing: -0.03em;
-}
-
-@media (min-width: 768px) {
-	.playground__section-title {
-		font-size: 28px;
-	}
 }
 
 .playground__row {
@@ -84,9 +59,43 @@
 	gap: 16px;
 }
 
+/* Sized by the space the column actually gets (the sidebar takes 248px), so it stacks without a breakpoint. */
+.playground__columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+	align-items: start;
+	gap: 24px;
+}
+
 .playground__caption {
 	margin-bottom: 8px;
 	font-size: 12.5px;
 	font-weight: 600;
 	color: var(--ink-3);
+}
+
+.playground__frame {
+	display: flex;
+	height: 520px;
+	overflow: hidden;
+	border: var(--bw) solid var(--edge);
+	border-radius: var(--r-lg);
+}
+
+.playground__frame-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.playground__frame-content {
+	padding: 24px;
+	overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+	.playground__main {
+		padding-block: 48px;
+	}
 }
