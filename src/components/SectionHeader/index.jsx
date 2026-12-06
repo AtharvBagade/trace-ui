@@ -18,7 +18,8 @@ function SectionHeaderRender(
 ) {
 	let Heading = as;
 	if (!SECTION_HEADER_TAGS.includes(as)) {
-		console.warn(`SectionHeader: "${as}" is not an allowed tag (${SECTION_HEADER_TAGS.join(', ')}); rendering <h2> instead.`);
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`SectionHeader: ${given} is not an allowed tag (${SECTION_HEADER_TAGS.join(', ')}); rendering <h2> instead.`);
 		Heading = 'h2';
 	}
 

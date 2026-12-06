@@ -14,7 +14,8 @@ const LABEL_TAGS = ['span', 'p', 'label', 'div'];
 function LabelRender({ as = 'span', className = '', children, ...rest }, ref) {
 	let Tag = as;
 	if (!LABEL_TAGS.includes(as)) {
-		console.warn(`Label: "${as}" is not an allowed tag (${LABEL_TAGS.join(', ')}); rendering <span> instead.`);
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`Label: ${given} is not an allowed tag (${LABEL_TAGS.join(', ')}); rendering <span> instead.`);
 		Tag = 'span';
 	}
 

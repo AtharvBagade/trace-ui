@@ -21,7 +21,8 @@ function CardRender(
 ) {
 	let Tag = as;
 	if (!CARD_TAGS.includes(as)) {
-		console.warn(`Card: "${as}" is not an allowed tag (${CARD_TAGS.join(', ')}); rendering <div> instead.`);
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`Card: ${given} is not an allowed tag (${CARD_TAGS.join(', ')}); rendering <div> instead.`);
 		Tag = 'div';
 	}
 
@@ -75,7 +76,8 @@ export const CardHeader = forwardRef(CardHeaderRender);
 function CardTitleRender({ as = 'h3', className = '', children, ...rest }, ref) {
 	let Tag = as;
 	if (!CARD_TITLE_TAGS.includes(as)) {
-		console.warn(`CardTitle: "${as}" is not an allowed tag (${CARD_TITLE_TAGS.join(', ')}); rendering <h3> instead.`);
+		const given = typeof as === 'string' ? `"${as}"` : `component ${as?.displayName || as?.name || as?.render?.name || '(anonymous)'}`;
+		console.warn(`CardTitle: ${given} is not an allowed tag (${CARD_TITLE_TAGS.join(', ')}); rendering <h3> instead.`);
 		Tag = 'h3';
 	}
 
