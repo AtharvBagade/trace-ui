@@ -35,9 +35,15 @@
 	line-height: 1.5;
 }
 
-.tu-config-form__section:disabled .tu-config-form__legend,
-.tu-config-form__section:disabled .tu-config-form__description {
+.tu-config-form__section[data-disabled],
+.tu-config-form__cell[data-disabled] {
 	opacity: 0.4;
+}
+
+/* Disabled controls fade themselves too; inside a faded section or cell that would fade them twice. */
+.tu-config-form__section[data-disabled] :disabled,
+.tu-config-form__cell[data-disabled] :disabled {
+	opacity: 1;
 }
 
 .tu-config-form__grid {
