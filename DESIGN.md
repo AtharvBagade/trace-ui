@@ -1,13 +1,13 @@
 # umber design
 
-Warm paper, ink text, brown accents, pastel categories, DM Sans throughout. Controls lift on hover and settle on press.
+Warm paper, ink text, brown accents, pastel categories. Controls lift on hover and settle on press.
 
 ## Rules
 
 - Surfaces are warm off-white (light) or warm near-black (dark). No pure `#fff`/`#000` surfaces, no cool greys.
 - Espresso = primary actions and selected states. Caramel/latte = warmth. Ink = text. **No yellow.**
 - One pastel per category (`--cat`), used in icon tiles, tints and badges only; never body text or large raw fills.
-- Hierarchy from size, weight and tracking; one font family.
+- Hierarchy from size, weight and tracking.
 - Borders 1px `--edge`; depth from soft warm shadows.
 - Component CSS uses tokens only. The one literal allowed is `#111` (`--on-cat`) for text on pastel, caramel or latte.
 
@@ -75,11 +75,8 @@ Spacing  multiples of 4: 4 8 12 16 20 24 32 48
 ## Type
 
 ```
---font-sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;   font-optical-sizing: auto
 --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace
 ```
-
-DM Sans is OFL. Load via Google Fonts (`DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800`) or `@fontsource-variable/dm-sans`.
 
 | Role | Size (mobile → md) | LH | Weight | Tracking | Colour |
 |---|---|---|---|---|---|

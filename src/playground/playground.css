@@ -1,5 +1,7 @@
-/* The page itself never scrolls: main does, so the TopBar stays put and the sidebar keeps its full height. */
+/* The page itself never scrolls: main does, so the TopBar stays put and the sidebar keeps its full height.
+   Components inherit the app's font, so the playground picks one like any app would. */
 .playground {
+	font-family: system-ui, sans-serif;
 	display: flex;
 	height: 100vh;
 	height: 100dvh;

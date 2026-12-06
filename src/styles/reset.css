@@ -1,5 +1,6 @@
 /* Optional page-wide reset, shipped as umber-react/reset.css. Components don't need it; import it when umber
-   should own the whole page: body font, paper background, theme fade and no default margins anywhere. */
+   should own the whole page: paper background, text size and colour, theme fade and no default margins anywhere.
+   It sets no font family; the app picks its own. */
 
 *,
 *::before,
@@ -31,7 +32,6 @@ button {
 }
 
 body {
-	font-family: var(--font-sans);
 	font-size: 15px;
 	line-height: 1.5;
 	font-weight: 400;
