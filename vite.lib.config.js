@@ -12,7 +12,12 @@ function keepCssImports() {
 		enforce: 'post',
 		generateBundle(options, bundle) {
 			for (const chunk of Object.values(bundle)) {
-				if (chunk.type !== 'chunk' || !chunk.viteMetadata?.importedCss.size) {
+				if (chunk.type !== 'chunk') {
+					continue;
+				}
+				// Vite leaves a `/* empty css */` comment where each CSS import used to be.
+				chunk.code = chunk.code.replace(/^\/\* empty css\s*\*\/\n/gm, '');
+				if (!chunk.viteMetadata?.importedCss.size) {
 					continue;
 				}
 				const chunkDir = path.posix.dirname(chunk.fileName);
