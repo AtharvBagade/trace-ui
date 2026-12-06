@@ -7,8 +7,14 @@ import { forwardRef } from 'react';
  * @param {object} props
  * @param {number} [props.size=16] Width and height in px.
  * @param {number} [props.strokeWidth=2]
+ * @param {string} [props.className]
+ * @param {boolean} [props['aria-hidden']=true]
+ * @param {string} [props['aria-label']]
  */
-function IconRender({ size = 16, strokeWidth = 2, children, ...rest }, ref) {
+function IconRender(
+	{ size = 16, strokeWidth = 2, className, 'aria-hidden': ariaHidden = true, 'aria-label': ariaLabel, children },
+	ref,
+) {
 	return (
 		<svg
 			ref={ref}
@@ -21,9 +27,10 @@ function IconRender({ size = 16, strokeWidth = 2, children, ...rest }, ref) {
 			strokeWidth={strokeWidth}
 			strokeLinecap="round"
 			strokeLinejoin="round"
-			aria-hidden="true"
+			className={className}
+			aria-hidden={ariaHidden}
+			aria-label={ariaLabel}
 			focusable="false"
-			{...rest}
 		>
 			{children}
 		</svg>
@@ -33,8 +40,15 @@ function IconRender({ size = 16, strokeWidth = 2, children, ...rest }, ref) {
 const Icon = forwardRef(IconRender);
 
 function make(name, paths) {
-	const C = forwardRef((props, ref) => (
-		<Icon ref={ref} {...props}>
+	const C = forwardRef(({ size, strokeWidth, className, 'aria-hidden': ariaHidden, 'aria-label': ariaLabel }, ref) => (
+		<Icon
+			ref={ref}
+			size={size}
+			strokeWidth={strokeWidth}
+			className={className}
+			aria-hidden={ariaHidden}
+			aria-label={ariaLabel}
+		>
 			{paths}
 		</Icon>
 	));

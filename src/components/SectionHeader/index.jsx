@@ -13,7 +13,7 @@ const SECTION_HEADER_TAGS = ['h2', 'h3'];
  * @param {string} [props.className='']
  */
 function SectionHeaderRender(
-	{ title, action, as = 'h2', className = '', ...rest },
+	{ title, action, as = 'h2', className = '', id },
 	ref,
 ) {
 	let Heading = as;
@@ -26,7 +26,7 @@ function SectionHeaderRender(
 	const classes = `tu-section-header ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} {...rest}>
+		<div ref={ref} className={classes} id={id}>
 			<Heading className="tu-section-header__title">{title}</Heading>
 			{action != null ? <div className="tu-section-header__action">{action}</div> : null}
 		</div>

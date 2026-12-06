@@ -27,14 +27,14 @@ function TopBarRender(
 		menuControls,
 		menuLabel = 'Open navigation',
 		className = '',
-		...rest
+		id
 	},
 	ref,
 ) {
 	const classes = `tu-topbar ${className}`.trim();
 
 	return (
-		<header ref={ref} className={classes} {...rest}>
+		<header ref={ref} className={classes} id={id}>
 			{onMenuClick ? (
 				<button
 					type="button"

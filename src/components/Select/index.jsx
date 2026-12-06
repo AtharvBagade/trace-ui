@@ -6,7 +6,7 @@ import './Select.css';
 /**
  * Native select styled as an Input field, with a chevron in the field.
  * Renders a `<div>` wrapper with a `<label for>`, so the hint and error are read once, via `aria-describedby`.
- * `className` goes on the wrapper; `ref` and every other prop go on the `<select>`,
+ * `className` goes on the wrapper; `ref` and the control props go on the `<select>`,
  * so `value` + `onChange` (controlled) and `defaultValue` (uncontrolled) work as on a native select.
  *
  * @param {object} props
@@ -18,12 +18,32 @@ import './Select.css';
  * @param {string} [props.value] Selected value (controlled).
  * @param {string} [props.defaultValue] Initial value (uncontrolled).
  * @param {(event: import('react').ChangeEvent<HTMLSelectElement>) => void} [props.onChange]
+ * @param {(event: import('react').FocusEvent<HTMLSelectElement>) => void} [props.onBlur]
+ * @param {string} [props.name]
  * @param {boolean} [props.disabled]
  * @param {string} [props.id] Id for the `<select>`; generated when omitted.
+ * @param {string} [props['aria-label']] Accessible name when there is no visible `label`.
+ * @param {string} [props['aria-describedby']] Joined after the hint or error id.
  * @param {string} [props.className='']
  */
 function SelectRender(
-	{ label, hint, error, required = false, options = [], id, className = '', 'aria-describedby': callerDescribedBy, ...rest },
+	{
+		label,
+		hint,
+		error,
+		required = false,
+		options = [],
+		value,
+		defaultValue,
+		onChange,
+		onBlur,
+		name,
+		disabled,
+		id,
+		'aria-label': ariaLabel,
+		'aria-describedby': callerDescribedBy,
+		className = '',
+	},
 	ref
 ) {
 	const generatedId = useId();
@@ -53,16 +73,22 @@ function SelectRender(
 				<select
 					ref={ref}
 					id={controlId}
+					name={name}
+					value={value}
+					defaultValue={defaultValue}
+					onChange={onChange}
+					onBlur={onBlur}
+					disabled={disabled}
 					className="tu-field__control tu-select__control"
 					required={required}
+					aria-label={ariaLabel}
 					aria-invalid={error ? true : undefined}
 					aria-describedby={describedBy}
-					{...rest}
 				>
 					{options.map((option) => {
-						const value = typeof option === 'string' ? option : option.value;
+						const optionValue = typeof option === 'string' ? option : option.value;
 						const text = typeof option === 'string' ? option : option.label;
-						return <option key={value} value={value}>{text}</option>;
+						return <option key={optionValue} value={optionValue}>{text}</option>;
 					})}
 				</select>
 				<ChevronDownIcon className="tu-select__chevron" />

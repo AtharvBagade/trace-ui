@@ -21,7 +21,7 @@ function AccordionRender(
 		variant = 'contained',
 		onChange,
 		className = '',
-		...rest
+		id
 	},
 	ref,
 ) {
@@ -46,7 +46,7 @@ function AccordionRender(
 	const classes = `tu-accordion ${className}`.trim();
 
 	return (
-		<div ref={ref} className={classes} data-variant={variant} {...rest}>
+		<div ref={ref} className={classes} data-variant={variant} id={id}>
 			{items.map((item) => {
 				const open = openIds.includes(item.id);
 				const triggerId = `${baseId}-${item.id}-trigger`;

@@ -8,7 +8,7 @@ import './Sidebar.css';
  * to its close button; Escape, the close button and the scrim call `onClose`, and
  * focus returns to whatever had it before (usually the TopBar menu button).
  *
- * `className`, `ref` and `...rest` go to the `<aside>` root. Pass an `id` and give
+ * `className`, `ref`, `id` and `onKeyDown` go to the `<aside>` root. Pass an `id` and give
  * the same id to TopBar's `menuControls`.
  *
  * @param {object} props
@@ -19,6 +19,8 @@ import './Sidebar.css';
  * @param {boolean} [props.open=false] Drawer open state below 768px.
  * @param {() => void} [props.onClose] Called when the drawer asks to close.
  * @param {string} [props.closeLabel='Close navigation'] Accessible name of the drawer close button.
+ * @param {(event: React.KeyboardEvent) => void} [props.onKeyDown] Runs before the Escape handling.
+ * @param {string} [props.id]
  * @param {string} [props.className='']
  */
 function SidebarRender(
@@ -31,8 +33,8 @@ function SidebarRender(
 		onClose,
 		closeLabel = 'Close navigation',
 		onKeyDown,
+		id,
 		className = '',
-		...rest
 	},
 	ref,
 ) {
@@ -67,10 +69,10 @@ function SidebarRender(
 		<>
 			<aside
 				ref={ref}
+				id={id}
 				className={classes}
 				data-open={open || undefined}
 				onKeyDown={handleKeyDown}
-				{...rest}
 			>
 				<div className="tu-sidebar__top">
 					<div className="tu-sidebar__header">{header}</div>
@@ -113,7 +115,7 @@ export const Sidebar = forwardRef(SidebarRender);
  * @param {string} [props.className='']
  */
 function SidebarGroupRender(
-	{ label, children, className = '', ...rest },
+	{ label, children, className = '', id },
 	ref,
 ) {
 	const labelId = useId();
@@ -126,7 +128,7 @@ function SidebarGroupRender(
 			role="group"
 			aria-labelledby={label ? labelId : undefined}
 			className={classes}
-			{...rest}
+			id={id}
 		>
 			{/* TODO: swap for <Label> once issue #5 is merged. */}
 			{label ? <span id={labelId} className="tu-sidebar-group__label">{label}</span> : null}
@@ -139,8 +141,8 @@ export const SidebarGroup = forwardRef(SidebarGroupRender);
 
 /**
  * One navigation link in a SidebarGroup. Renders an `<li>` holding the link; the
- * link is the element that receives `className`, `ref` and `...rest` (so `onClick`
- * works as expected). Sub-links in `children` are shown only while `active`.
+ * link is the element that receives `className`, `ref`, `id` and `onClick`.
+ * Sub-links in `children` are shown only while `active`.
  *
  * @param {object} props
  * @param {React.ReactNode} [props.icon] 16px icon, or the icon inside the tile when `tile` is set.
@@ -150,7 +152,9 @@ export const SidebarGroup = forwardRef(SidebarGroupRender);
  * @param {boolean} [props.active=false] Current page: cat background and `aria-current="page"`.
  * @param {string} [props.href]
  * @param {boolean} [props.disabled=false] Removes the href and sets `aria-disabled`.
+ * @param {(event: React.MouseEvent<HTMLAnchorElement>) => void} [props.onClick]
  * @param {React.ReactNode} [props.children] Sub-links (`<a>` elements), shown when active.
+ * @param {string} [props.id]
  * @param {string} [props.className='']
  */
 function SidebarItemRender(
@@ -162,9 +166,10 @@ function SidebarItemRender(
 		active = false,
 		href,
 		disabled = false,
+		onClick,
 		children,
+		id,
 		className = '',
-		...rest
 	},
 	ref,
 ) {
@@ -176,12 +181,13 @@ function SidebarItemRender(
 		<li className="tu-sidebar-group__entry">
 			<a
 				ref={ref}
+				id={id}
 				className={classes}
 				href={disabled ? undefined : href}
+				onClick={onClick}
 				role={disabled ? 'link' : undefined}
 				aria-disabled={disabled || undefined}
 				aria-current={active ? 'page' : undefined}
-				{...rest}
 			>
 				{icon && !tile ? <span className="tu-sidebar-item__icon">{icon}</span> : null}
 				{/* TODO: swap for <IconTile size={20}> once issue #7 is merged. */}
