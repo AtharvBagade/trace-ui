@@ -1,6 +1,8 @@
 import { forwardRef } from 'react';
 import './SectionHeader.css';
 
+const SECTION_HEADER_TAGS = ['h2', 'h3'];
+
 /**
  * Section title with an optional action on the right, e.g. a "View all" ghost button.
  *
@@ -14,7 +16,11 @@ function SectionHeaderRender(
 	{ title, action, as = 'h2', className = '', ...rest },
 	ref,
 ) {
-	const Heading = as;
+	let Heading = as;
+	if (!SECTION_HEADER_TAGS.includes(as)) {
+		console.warn(`SectionHeader: "${as}" is not an allowed tag (${SECTION_HEADER_TAGS.join(', ')}); rendering <h2> instead.`);
+		Heading = 'h2';
+	}
 
 	const classes = `tu-section-header ${className}`.trim();
 
