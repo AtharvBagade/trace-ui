@@ -1,5 +1,6 @@
 import { forwardRef, useId } from 'react';
 import { ChevronDownIcon } from '../../icons';
+import '../Input/Input.css';
 import './Select.css';
 
 /**
@@ -38,18 +39,18 @@ export const Select = forwardRef(function Select(
 	}
 
 	return (
-		<div className={`tu-select ${className}`.trim()}>
+		<div className={`tu-field tu-select ${className}`.trim()}>
 			{label && (
-				<label htmlFor={controlId} className="tu-select__label">
+				<label htmlFor={controlId} className="tu-field__label">
 					{label}
-					{required && <span className="tu-select__required" aria-hidden="true">*</span>}
+					{required && <span className="tu-field__required" aria-hidden="true">*</span>}
 				</label>
 			)}
 			<span className="tu-select__box">
 				<select
 					ref={ref}
 					id={controlId}
-					className="tu-select__control"
+					className="tu-field__control tu-select__control"
 					required={required}
 					aria-invalid={error ? true : undefined}
 					aria-describedby={describedBy}
@@ -63,8 +64,8 @@ export const Select = forwardRef(function Select(
 				</select>
 				<ChevronDownIcon className="tu-select__chevron" />
 			</span>
-			{error && <span id={errorId} className="tu-select__error">{error}</span>}
-			{!error && hint && <span id={hintId} className="tu-select__hint">{hint}</span>}
+			{error && <p id={errorId} className="tu-field__error">{error}</p>}
+			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
 		</div>
 	);
 });
