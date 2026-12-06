@@ -44,9 +44,13 @@
 	border-color: var(--danger);
 }
 
+/* Safari keeps text in disabled fields selectable, so a click placed a blinking caret in a field you can't type in. */
 .tu-field__control:disabled {
 	opacity: 0.4;
 	cursor: not-allowed;
+	-webkit-user-select: none;
+	user-select: none;
+	caret-color: transparent;
 }
 
 textarea.tu-field__control {

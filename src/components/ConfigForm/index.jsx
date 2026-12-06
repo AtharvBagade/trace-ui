@@ -313,7 +313,12 @@ export const ConfigForm = forwardRef(function ConfigForm(
 	const renderGrid = (group) => (
 		<div className="tu-config-form__grid">
 			{group.fields.filter((state) => !state.hidden).map((state) => (
-				<div key={state.field.name} className="tu-config-form__cell" data-width={state.field.width || 'full'}>
+				<div
+					key={state.field.name}
+					className="tu-config-form__cell"
+					data-width={state.field.width || 'full'}
+					data-disabled={(state.disabled && !group.disabled) || undefined}
+				>
 					{renderField(state)}
 				</div>
 			))}
@@ -329,6 +334,7 @@ export const ConfigForm = forwardRef(function ConfigForm(
 						key={group.group.id}
 						className="tu-config-form__section"
 						disabled={group.disabled}
+						data-disabled={group.disabled || undefined}
 						aria-describedby={group.group.description ? descriptionId : undefined}
 					>
 						<legend className="tu-config-form__legend">{group.group.title}</legend>
