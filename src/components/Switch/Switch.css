@@ -1,3 +1,8 @@
+/* Keep the button its own width so the empty space beside the label isn't a click target. */
+.tu-switch-field {
+	justify-items: start;
+}
+
 .tu-switch {
 	display: inline-flex;
 	align-items: center;
@@ -49,6 +54,11 @@
 .tu-switch[aria-checked="true"] .tu-switch__track {
 	border-color: var(--espresso);
 	background: var(--espresso);
+}
+
+/* After the checked rule so an invalid switch shows the danger border whether it is on or off. */
+.tu-switch[aria-invalid="true"] .tu-switch__track {
+	border-color: var(--danger);
 }
 
 .tu-switch__knob {

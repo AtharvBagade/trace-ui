@@ -178,8 +178,6 @@ export const ConfigForm = forwardRef(function ConfigForm(
 		const { field, value, disabled, required } = state;
 		const error = attempted ? state.error : undefined;
 		const controlId = `${formId}-${field.name}`;
-		const hintId = `${controlId}-hint`;
-		const errorId = `${controlId}-error`;
 		const setRef = (node) => {
 			controlRefs.current[field.name] = node;
 		};
@@ -226,59 +224,35 @@ export const ConfigForm = forwardRef(function ConfigForm(
 			);
 		}
 
-		if (field.type === 'segmented' || field.type === 'switch') {
-			const labelId = `${controlId}-label`;
-			let describedBy;
-			if (error) {
-				describedBy = errorId;
-			} else if (field.hint) {
-				describedBy = hintId;
-			}
-			const markers = (
-				<>
-					{required && <span className="tu-config-form__required" aria-hidden="true">*</span>}
-					{field.optional && !required && <span className="tu-config-form__optional">Optional</span>}
-				</>
-			);
-
+		if (field.type === 'segmented') {
 			return (
-				<div className="tu-config-form__group">
-					{field.type === 'segmented' ? (
-						<>
-							<span id={labelId} className="tu-config-form__label">
-								{field.label}
-								{markers}
-							</span>
-							<Segmented
-								ref={setRef}
-								options={field.options || []}
-								value={value}
-								onChange={(next) => setValue(field.name, next)}
-								disabled={disabled}
-								aria-labelledby={labelId}
-								aria-describedby={describedBy}
-								aria-required={required || undefined}
-								aria-invalid={error ? true : undefined}
-							/>
-						</>
-					) : (
-						<Switch
-							ref={setRef}
-							id={controlId}
-							checked={value === true}
-							onChange={(next) => setValue(field.name, next)}
-							disabled={disabled}
-							label={<>{field.label}{markers}</>}
-							aria-describedby={describedBy}
-							aria-invalid={error ? true : undefined}
-						/>
-					)}
-					{error ? (
-						<p id={errorId} className="tu-config-form__error">{error}</p>
-					) : field.hint && (
-						<p id={hintId} className="tu-config-form__hint">{field.hint}</p>
-					)}
-				</div>
+				<Segmented
+					ref={setRef}
+					label={label}
+					hint={field.hint}
+					error={error}
+					required={required}
+					disabled={disabled}
+					options={field.options || []}
+					value={value}
+					onChange={(next) => setValue(field.name, next)}
+				/>
+			);
+		}
+
+		if (field.type === 'switch') {
+			return (
+				<Switch
+					ref={setRef}
+					id={controlId}
+					label={label}
+					hint={field.hint}
+					error={error}
+					required={required}
+					disabled={disabled}
+					checked={value === true}
+					onChange={(next) => setValue(field.name, next)}
+				/>
 			);
 		}
 

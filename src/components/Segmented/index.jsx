@@ -1,4 +1,5 @@
-import { forwardRef, useRef, useState } from 'react';
+import { forwardRef, useId, useRef, useState } from 'react';
+import '../Input/Input.css';
 import './Segmented.css';
 
 function normalizeOption(option) {
@@ -10,21 +11,43 @@ function normalizeOption(option) {
 
 /**
  * Single-choice control built on the WAI-ARIA radio group pattern.
+ * With `label`, `hint` or `error` the group sits in Input's `.tu-field` wrapper, with the label above it
+ * and the hint or error below; without them it renders only the group. Without `label`, pass an `aria-label`.
  *
  * Props:
  * - `options: (string | {value, label, disabled?})[]` the choices, in order.
  * - `value: string` selected value when controlled.
  * - `defaultValue: string` initial value when uncontrolled.
  * - `onChange(value)` called when the user picks a different option.
- * - `label: string` accessible name for the group (`aria-label`).
+ * - `label: ReactNode` visible label above the group; names it via `aria-labelledby`.
+ * - `hint: ReactNode` help text under the group; hidden while `error` is set.
+ * - `error: ReactNode` error message; sets `aria-invalid` and a danger border on the track.
+ * - `required: boolean = false` shows a danger asterisk after the label and sets `aria-required`.
  * - `disabled: boolean = false` disables every option.
- * - `className: string = ''` merged onto the root.
- * - `ref` and any other props go to the root `div[role="radiogroup"]`.
+ * - `className: string = ''` merged onto the outermost element (the wrapper when there is one).
+ * - `ref` and any other props go to the `div[role="radiogroup"]`; a passed `aria-describedby` is kept.
  */
 export const Segmented = forwardRef(function Segmented(
-	{ options = [], value, defaultValue, onChange, label, disabled = false, className = '', ...rest },
+	{
+		options = [],
+		value,
+		defaultValue,
+		onChange,
+		label,
+		hint,
+		error,
+		required = false,
+		disabled = false,
+		className = '',
+		'aria-describedby': ariaDescribedBy,
+		...rest
+	},
 	ref
 ) {
+	const baseId = useId();
+	const labelId = `${baseId}-label`;
+	const hintId = `${baseId}-hint`;
+	const errorId = `${baseId}-error`;
 	const [internalValue, setInternalValue] = useState(defaultValue);
 	const isControlled = value !== undefined;
 	const selectedValue = isControlled ? value : internalValue;
@@ -88,13 +111,25 @@ export const Segmented = forwardRef(function Segmented(
 		}
 	};
 
-	return (
+	let describedBy = ariaDescribedBy;
+	if (error) {
+		describedBy = `${errorId} ${ariaDescribedBy || ''}`.trim();
+	} else if (hint) {
+		describedBy = `${hintId} ${ariaDescribedBy || ''}`.trim();
+	}
+
+	const hasField = Boolean(label || hint || error);
+
+	const group = (
 		<div
 			ref={ref}
 			role="radiogroup"
-			aria-label={label}
+			aria-labelledby={label ? labelId : undefined}
+			aria-describedby={describedBy}
+			aria-required={required || undefined}
+			aria-invalid={error ? true : undefined}
 			aria-disabled={disabled || undefined}
-			className={`tu-segmented ${className}`.trim()}
+			className={hasField ? 'tu-segmented' : `tu-segmented ${className}`.trim()}
 			{...rest}
 		>
 			{items.map((item, index) => (
@@ -113,6 +148,25 @@ export const Segmented = forwardRef(function Segmented(
 					{item.label}
 				</button>
 			))}
+		</div>
+	);
+
+	if (!hasField) {
+		return group;
+	}
+
+	// A radiogroup isn't labelable, so the label is a plain element referenced by aria-labelledby, not a <label for>.
+	return (
+		<div className={`tu-field tu-segmented-field ${className}`.trim()}>
+			{label && (
+				<span id={labelId} className="tu-field__label">
+					{label}
+					{required && <span className="tu-field__required" aria-hidden="true">*</span>}
+				</span>
+			)}
+			{group}
+			{error && <p id={errorId} className="tu-field__error">{error}</p>}
+			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
 		</div>
 	);
 });

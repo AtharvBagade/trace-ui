@@ -150,10 +150,12 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **Select** native `<select>` styled as Input, token-coloured chevron · same field props · `options: (string | {value,label})[]` · `value`/`onChange`
 
 **Switch** `<button role="switch" aria-checked>` · 40×24, `--r-full`, 1px edge; track surface-2 → espresso; knob 18 surface `--sh-sm`, `translateX(16px)`; needs visible label or `aria-label`
-- `checked = false` · `onChange(checked)` · `label` · `disabled`
+- hint or error under the switch in the Input `.tu-field` wrapper (error replaces hint, `aria-describedby`); error = danger track border + `aria-invalid`; required = danger asterisk after the label + `aria-required`
+- `checked = false` · `onChange(checked)` · `label` · `hint` · `error` · `required` · `disabled`
 
 **Segmented** `role="radiogroup"` of `role="radio"` buttons · track surface-2, `--r`, p2, 1px edge; option h30, px12, 12.5/600; selected surface + sh-sm + ink, others ink-3; arrow keys, roving tabIndex
-- `options: (string | {value,label})[]` · `value` · `onChange(value)` · `label` (group aria-label)
+- field props as Input, in the `.tu-field` wrapper: visible label above the group (`aria-labelledby`; without it pass `aria-label`), hint or error below (error replaces hint, `aria-describedby`); error = danger track border + `aria-invalid`; required = danger asterisk + `aria-required`
+- `options: (string | {value,label})[]` · `value` · `onChange(value)` · `label` · `hint` · `error` · `required` · `disabled`
 
 **Accordion** triggers `<button aria-expanded aria-controls>`, panels `role="region"`; height `grid-template-rows 0fr→1fr` + opacity at `--dur-slow`
 - `contained`: rows in one card, line-soft dividers, trigger min-h 52 px16, title 15/600, optional meta label, chevron rotates 180°, open row hover wash

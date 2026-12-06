@@ -10,6 +10,15 @@
 	border-radius: var(--r);
 }
 
+/* Keep the track its own width instead of stretching across the field's grid. */
+.tu-segmented-field {
+	justify-items: start;
+}
+
+.tu-segmented[aria-invalid="true"] {
+	border-color: var(--danger);
+}
+
 .tu-segmented__option {
 	flex: none;
 	height: 30px;
