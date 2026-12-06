@@ -23,7 +23,7 @@ import './Select.css';
  * @param {string} [props.className='']
  */
 export const Select = forwardRef(function Select(
-	{ label, hint, error, required = false, options = [], id, className = '', ...rest },
+	{ label, hint, error, required = false, options = [], id, className = '', 'aria-describedby': callerDescribedBy, ...rest },
 	ref
 ) {
 	const generatedId = useId();
@@ -31,12 +31,13 @@ export const Select = forwardRef(function Select(
 	const hintId = `${controlId}-hint`;
 	const errorId = `${controlId}-error`;
 
-	let describedBy;
+	let ownDescribedBy = '';
 	if (error) {
-		describedBy = errorId;
+		ownDescribedBy = errorId;
 	} else if (hint) {
-		describedBy = hintId;
+		ownDescribedBy = hintId;
 	}
+	const describedBy = `${ownDescribedBy} ${callerDescribedBy || ''}`.trim() || undefined;
 
 	return (
 		<div className={`tu-field tu-select ${className}`.trim()}>
