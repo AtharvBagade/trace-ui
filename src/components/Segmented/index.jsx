@@ -27,7 +27,7 @@ function normalizeOption(option) {
  * - `className: string = ''` merged onto the outermost element (the wrapper when there is one).
  * - `ref` and any other props go to the `div[role="radiogroup"]`; a passed `aria-describedby` is kept.
  */
-export const Segmented = forwardRef(function Segmented(
+function SegmentedRender(
 	{
 		options = [],
 		value,
@@ -169,4 +169,6 @@ export const Segmented = forwardRef(function Segmented(
 			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
 		</div>
 	);
-});
+}
+
+export const Segmented = forwardRef(SegmentedRender);

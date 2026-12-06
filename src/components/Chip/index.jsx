@@ -13,7 +13,7 @@ import './Chip.css';
  * @param {string} [props.className='']
  * @param {React.ReactNode} props.children
  */
-export const Chip = forwardRef(function Chip(
+function ChipRender(
 	{ selected = false, tone = 'default', type = 'button', className = '', children, ...rest },
 	ref,
 ) {
@@ -29,4 +29,6 @@ export const Chip = forwardRef(function Chip(
 			{children}
 		</button>
 	);
-});
+}
+
+export const Chip = forwardRef(ChipRender);

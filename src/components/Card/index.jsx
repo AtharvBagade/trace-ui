@@ -12,7 +12,7 @@ import './Card.css';
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const Card = forwardRef(function Card(
+function CardRender(
 	{ variant = 'default', interactive = false, as: Tag = 'div', className = '', children, ...rest },
 	ref,
 ) {
@@ -30,7 +30,9 @@ export const Card = forwardRef(function Card(
 			{children}
 		</Tag>
 	);
-});
+}
+
+export const Card = forwardRef(CardRender);
 
 /**
  * Top block holding the title and description.
@@ -39,13 +41,15 @@ export const Card = forwardRef(function Card(
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardHeader = forwardRef(function CardHeader({ className = '', children, ...rest }, ref) {
+function CardHeaderRender({ className = '', children, ...rest }, ref) {
 	return (
 		<div ref={ref} className={`tu-card__header ${className}`.trim()} {...rest}>
 			{children}
 		</div>
 	);
-});
+}
+
+export const CardHeader = forwardRef(CardHeaderRender);
 
 /**
  * Card heading, 21/650.
@@ -55,13 +59,15 @@ export const CardHeader = forwardRef(function CardHeader({ className = '', child
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardTitle = forwardRef(function CardTitle({ as: Tag = 'h3', className = '', children, ...rest }, ref) {
+function CardTitleRender({ as: Tag = 'h3', className = '', children, ...rest }, ref) {
 	return (
 		<Tag ref={ref} className={`tu-card__title ${className}`.trim()} {...rest}>
 			{children}
 		</Tag>
 	);
-});
+}
+
+export const CardTitle = forwardRef(CardTitleRender);
 
 /**
  * Secondary text under the title, 14 ink-3.
@@ -70,13 +76,15 @@ export const CardTitle = forwardRef(function CardTitle({ as: Tag = 'h3', classNa
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardDescription = forwardRef(function CardDescription({ className = '', children, ...rest }, ref) {
+function CardDescriptionRender({ className = '', children, ...rest }, ref) {
 	return (
 		<p ref={ref} className={`tu-card__description ${className}`.trim()} {...rest}>
 			{children}
 		</p>
 	);
-});
+}
+
+export const CardDescription = forwardRef(CardDescriptionRender);
 
 /**
  * Main body of the card.
@@ -85,13 +93,15 @@ export const CardDescription = forwardRef(function CardDescription({ className =
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardContent = forwardRef(function CardContent({ className = '', children, ...rest }, ref) {
+function CardContentRender({ className = '', children, ...rest }, ref) {
 	return (
 		<div ref={ref} className={`tu-card__content ${className}`.trim()} {...rest}>
 			{children}
 		</div>
 	);
-});
+}
+
+export const CardContent = forwardRef(CardContentRender);
 
 /**
  * Bottom row with a soft top line, for actions or meta.
@@ -100,13 +110,15 @@ export const CardContent = forwardRef(function CardContent({ className = '', chi
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardFooter = forwardRef(function CardFooter({ className = '', children, ...rest }, ref) {
+function CardFooterRender({ className = '', children, ...rest }, ref) {
 	return (
 		<div ref={ref} className={`tu-card__footer ${className}`.trim()} {...rest}>
 			{children}
 		</div>
 	);
-});
+}
+
+export const CardFooter = forwardRef(CardFooterRender);
 
 /**
  * Thin strip with a label at each end, separated by a bottom border. Pass two children.
@@ -115,13 +127,15 @@ export const CardFooter = forwardRef(function CardFooter({ className = '', child
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardMeta = forwardRef(function CardMeta({ className = '', children, ...rest }, ref) {
+function CardMetaRender({ className = '', children, ...rest }, ref) {
 	return (
 		<div ref={ref} className={`tu-card__meta ${className}`.trim()} {...rest}>
 			{children}
 		</div>
 	);
-});
+}
+
+export const CardMeta = forwardRef(CardMetaRender);
 
 /**
  * Preview area for feature cards: stripes over the `--cat` tint, min height 150.
@@ -130,10 +144,12 @@ export const CardMeta = forwardRef(function CardMeta({ className = '', children,
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const CardPreview = forwardRef(function CardPreview({ className = '', children, ...rest }, ref) {
+function CardPreviewRender({ className = '', children, ...rest }, ref) {
 	return (
 		<div ref={ref} className={`tu-card__preview tu-stripes ${className}`.trim()} {...rest}>
 			{children}
 		</div>
 	);
-});
+}
+
+export const CardPreview = forwardRef(CardPreviewRender);

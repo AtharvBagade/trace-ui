@@ -42,7 +42,7 @@ function describedByFor(id, hint, error, describedBy) {
  * @param {string} [props.type='text']
  * @param {string} [props.className=''] Extra class for the wrapper.
  */
-export const Input = forwardRef(function Input(
+function InputRender(
 	{ label, hint, error, required = false, id, type = 'text', className = '', 'aria-describedby': describedBy, ...rest },
 	ref,
 ) {
@@ -63,7 +63,9 @@ export const Input = forwardRef(function Input(
 			/>
 		</Field>
 	);
-});
+}
+
+export const Input = forwardRef(InputRender);
 
 /**
  * Multi-line text field with the same wrapper and styles as `Input`. Resizes vertically.
@@ -79,7 +81,7 @@ export const Input = forwardRef(function Input(
  * @param {number} [props.rows=3]
  * @param {string} [props.className=''] Extra class for the wrapper.
  */
-export const Textarea = forwardRef(function Textarea(
+function TextareaRender(
 	{ label, hint, error, required = false, id, rows = 3, className = '', 'aria-describedby': describedBy, ...rest },
 	ref,
 ) {
@@ -100,4 +102,6 @@ export const Textarea = forwardRef(function Textarea(
 			/>
 		</Field>
 	);
-});
+}
+
+export const Textarea = forwardRef(TextareaRender);

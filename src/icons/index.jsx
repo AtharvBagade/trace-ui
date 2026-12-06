@@ -8,7 +8,7 @@ import { forwardRef } from 'react';
  * @param {number} [props.size=16] Width and height in px.
  * @param {number} [props.strokeWidth=2]
  */
-const Icon = forwardRef(function Icon({ size = 16, strokeWidth = 2, children, ...rest }, ref) {
+function IconRender({ size = 16, strokeWidth = 2, children, ...rest }, ref) {
 	return (
 		<svg
 			ref={ref}
@@ -28,7 +28,9 @@ const Icon = forwardRef(function Icon({ size = 16, strokeWidth = 2, children, ..
 			{children}
 		</svg>
 	);
-});
+}
+
+const Icon = forwardRef(IconRender);
 
 function make(name, paths) {
 	const C = forwardRef((props, ref) => (

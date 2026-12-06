@@ -21,7 +21,7 @@ import './Sidebar.css';
  * @param {string} [props.closeLabel='Close navigation'] Accessible name of the drawer close button.
  * @param {string} [props.className='']
  */
-export const Sidebar = forwardRef(function Sidebar(
+function SidebarRender(
 	{
 		header,
 		footer,
@@ -98,7 +98,9 @@ export const Sidebar = forwardRef(function Sidebar(
 			/>
 		</>
 	);
-});
+}
+
+export const Sidebar = forwardRef(SidebarRender);
 
 /**
  * A labelled group of SidebarItems. Renders a `role="group"` with a list.
@@ -108,7 +110,7 @@ export const Sidebar = forwardRef(function Sidebar(
  * @param {React.ReactNode} [props.children] SidebarItem elements.
  * @param {string} [props.className='']
  */
-export const SidebarGroup = forwardRef(function SidebarGroup(
+function SidebarGroupRender(
 	{ label, children, className = '', ...rest },
 	ref,
 ) {
@@ -127,7 +129,9 @@ export const SidebarGroup = forwardRef(function SidebarGroup(
 			<ul className="tu-sidebar-group__list">{children}</ul>
 		</div>
 	);
-});
+}
+
+export const SidebarGroup = forwardRef(SidebarGroupRender);
 
 /**
  * One navigation link in a SidebarGroup. Renders an `<li>` holding the link; the
@@ -145,7 +149,7 @@ export const SidebarGroup = forwardRef(function SidebarGroup(
  * @param {React.ReactNode} [props.children] Sub-links (`<a>` elements), shown when active.
  * @param {string} [props.className='']
  */
-export const SidebarItem = forwardRef(function SidebarItem(
+function SidebarItemRender(
 	{
 		icon,
 		tile,
@@ -184,4 +188,6 @@ export const SidebarItem = forwardRef(function SidebarItem(
 			{active && children && <div className="tu-sidebar-item__subs">{children}</div>}
 		</li>
 	);
-});
+}
+
+export const SidebarItem = forwardRef(SidebarItemRender);

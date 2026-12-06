@@ -17,7 +17,7 @@ import './TopBar.css';
  * @param {string} [props.menuLabel='Open navigation'] Accessible name of the menu button.
  * @param {string} [props.className='']
  */
-export const TopBar = forwardRef(function TopBar(
+function TopBarRender(
 	{
 		back,
 		breadcrumb,
@@ -56,4 +56,6 @@ export const TopBar = forwardRef(function TopBar(
 			{actions && <div className="tu-topbar__actions">{actions}</div>}
 		</header>
 	);
-});
+}
+
+export const TopBar = forwardRef(TopBarRender);

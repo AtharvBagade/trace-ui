@@ -15,7 +15,7 @@ import './Hero.css';
  * @param {React.ReactNode} [props.children] Badges shown under the lead.
  * @param {string} [props.className='']
  */
-export const Hero = forwardRef(function Hero(
+function HeroRender(
 	{ index, eyebrow, title, lead, icon, children, className = '', ...rest },
 	ref,
 ) {
@@ -49,4 +49,6 @@ export const Hero = forwardRef(function Hero(
 			{children != null && <div className="tu-hero__badges">{children}</div>}
 		</section>
 	);
-});
+}
+
+export const Hero = forwardRef(HeroRender);

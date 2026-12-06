@@ -22,7 +22,7 @@ import './Switch.css';
  * @param {boolean} [props.disabled=false]
  * @param {string} [props.className='']
  */
-export const Switch = forwardRef(function Switch(
+function SwitchRender(
 	{
 		checked,
 		defaultChecked = false,
@@ -105,4 +105,6 @@ export const Switch = forwardRef(function Switch(
 			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
 		</div>
 	);
-});
+}
+
+export const Switch = forwardRef(SwitchRender);

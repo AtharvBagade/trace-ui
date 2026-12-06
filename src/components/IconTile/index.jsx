@@ -13,7 +13,7 @@ import './IconTile.css';
  * @param {string} [props.className='']
  * @param {object} [props.style]
  */
-export const IconTile = forwardRef(function IconTile(
+function IconTileRender(
 	{ icon, color = 'cat', size = 32, label, className = '', style, ...rest },
 	ref
 ) {
@@ -31,4 +31,6 @@ export const IconTile = forwardRef(function IconTile(
 			{icon}
 		</span>
 	);
-});
+}
+
+export const IconTile = forwardRef(IconTileRender);
