@@ -60,7 +60,7 @@ function App() {
 				label="Components"
 				open={menuOpen}
 				onClose={closeMenu}
-				header={<span className="playground__brand">trace-ui</span>}
+				header={<span className="playground__brand">umber</span>}
 			>
 				<SidebarGroup label="Basics">
 					<SidebarItem href="#button" label="Button" onClick={closeMenu} />
@@ -97,7 +97,7 @@ function App() {
 				<main id="content" className="playground__main" tabIndex={-1}>
 					<Hero
 						className="playground__hero"
-						title="trace-ui"
+						title="umber"
 						lead="Warm, minimal React components, styled with plain CSS and design tokens."
 					>
 						<Badge tone="neutral">No dependencies</Badge>

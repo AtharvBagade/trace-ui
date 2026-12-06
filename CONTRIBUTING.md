@@ -1,6 +1,6 @@
-# Contributing to trace-ui
+# Contributing to umber
 
-How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
+How umber is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 
 ## 1. Stack and dependency policy
 
@@ -8,7 +8,7 @@ How trace-ui is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 |---|---|
 | UI | React 18, function components only |
 | Styling | **Plain CSS**: one `tokens.css`, one `base.css`, one `.css` file per component. **No Tailwind, PostCSS, CSS-in-JS or CSS Modules.** |
-| Package | Published to npm as `traceui`. ES modules only; `react` and `react-dom` (>=18) are peer dependencies. |
+| Package | Published to npm as `umber`. ES modules only; `react` and `react-dom` (>=18) are peer dependencies. |
 | Runtime dependencies | None beyond the React peers. **Nothing else.** |
 | Dev dependencies | `vite`, `@vitejs/plugin-react`, `typescript` and `@types/react` (types only, never shipped), and `react`/`react-dom` for the playground. Nothing else without a discussed reason. |
 | Fonts | DM Sans (OFL), loaded from Google Fonts in the playground (DESIGN.md › Type). The library ships no font files and adds no font dependency; apps load it themselves. |
@@ -31,7 +31,7 @@ src/
   styles/
     tokens.css             # DESIGN.md › Tokens, :root and .dark
     base.css               # .tu-base (scoped, zero specificity), motion, focus, .tu-press, .tu-stripes
-    reset.css              # optional page-wide reset, shipped as traceui/reset.css; the playground imports it
+    reset.css              # optional page-wide reset, shipped as umber/reset.css; the playground imports it
   icons/                   # inline SVG components (stroke = currentColor), re-exported by components/index.js
   components/
     index.js               # public exports, one line per component

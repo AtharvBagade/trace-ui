@@ -41,7 +41,7 @@ export default function ShellDemo() {
 				id={sidebarId}
 				open={open}
 				onClose={() => setOpen(false)}
-				header={<p className="playground__caption">trace-ui</p>}
+				header={<p className="playground__caption">umber</p>}
 				footer={<p className="playground__caption">Runs in your browser</p>}
 			>
 				<SidebarGroup label="Workspace">

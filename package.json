@@ -1,5 +1,5 @@
 {
-	"name": "traceui",
+	"name": "umber",
 	"version": "0.1.0",
 	"description": "A warm, minimal React component library: plain CSS, light and dark themes, no runtime dependencies beyond React.",
 	"license": "MIT",
