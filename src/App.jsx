@@ -9,7 +9,6 @@ import IconTileDemo from './playground/sections/IconTileDemo';
 import InputDemo from './playground/sections/InputDemo';
 import SelectDemo from './playground/sections/SelectDemo';
 import SwitchDemo from './playground/sections/SwitchDemo';
-import SearchTriggerDemo from './playground/sections/SearchTriggerDemo';
 import SegmentedDemo from './playground/sections/SegmentedDemo';
 import AccordionDemo from './playground/sections/AccordionDemo';
 import ConfigFormDemo from './playground/sections/ConfigFormDemo';
@@ -63,7 +62,6 @@ function App() {
 				<Section id="input" title="Input and textarea"><InputDemo /></Section>
 				<Section id="select" title="Select"><SelectDemo /></Section>
 				<Section id="switch" title="Switch"><SwitchDemo /></Section>
-				<Section id="search-trigger" title="Search trigger"><SearchTriggerDemo /></Section>
 				<Section id="segmented" title="Segmented"><SegmentedDemo /></Section>
 				<Section id="accordion" title="Accordion"><AccordionDemo /></Section>
 				<Section id="config-form" title="Config form"><ConfigFormDemo /></Section>

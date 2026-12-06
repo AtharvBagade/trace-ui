@@ -152,9 +152,6 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **Switch** `<button role="switch" aria-checked>` · 40×24, `--r-full`, 1px edge; track surface-2 → espresso; knob 18 surface `--sh-sm`, `translateX(16px)`; needs visible label or `aria-label`
 - `checked = false` · `onChange(checked)` · `label` · `disabled`
 
-**SearchTrigger** field-styled `<button>` · full width of its container, h38, `--r`, field bg, 1px edge, search icon ink-3, placeholder 13.5/600 ink-3; calls `onOpen` on click. No keyboard shortcut (global key listeners clash between instances and with the host app). What it opens is up to the app.
-- `placeholder = 'Search everything'` · `onOpen` · `disabled`
-
 **Segmented** `role="radiogroup"` of `role="radio"` buttons · track surface-2, `--r`, p2, 1px edge; option h30, px12, 12.5/600; selected surface + sh-sm + ink, others ink-3; arrow keys, roving tabIndex
 - `options: (string | {value,label})[]` · `value` · `onChange(value)` · `label` (group aria-label)
 
