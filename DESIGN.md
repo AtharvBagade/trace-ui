@@ -1,4 +1,4 @@
-# trace-ui design
+# umber design
 
 Warm paper, ink text, brown accents, pastel categories, DM Sans throughout. Controls lift on hover and settle on press.
 
@@ -162,7 +162,7 @@ All components forward `className` and `ref` to the root. Props are `name: type 
 - `separate`: each item a `.tu-press` card (`--r-lg`, sh-sm), optional IconTile, +/− in a 24px surface-2 square
 - `items: {id,title,meta?,icon?,content}[]` · `type: 'single'|'multiple' = 'single'` · `defaultOpen: string[] = []` · `variant: 'contained'|'separate' = 'contained'` · `onChange(openIds)`
 
-**ConfigForm** renders a form from config using trace-ui parts
+**ConfigForm** renders a form from config using umber parts
 - types: `text|email|number|password` → Input · `textarea` → Textarea · `select` → Select · `segmented` → Segmented · `switch` → Switch
 - 2-col grid, gap 14/12; `width: 'half'|'full' = 'full'`. Actions row (top line-soft): primary submit, ghost Reset, status dot + text
 - sections: each a `<fieldset>` with a `<legend>` title (h3 size) and optional description, its own 2-col grid, line-soft divider between sections; always open, never collapsible
