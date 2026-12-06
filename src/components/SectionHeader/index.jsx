@@ -1,5 +1,25 @@
+import { forwardRef } from 'react';
 import './SectionHeader.css';
 
-export function SectionHeader() {
-	return null;
-}
+/**
+ * Section title with an optional action on the right, e.g. a "View all" ghost button.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.title Heading text.
+ * @param {React.ReactNode} [props.action] Content aligned to the right of the title.
+ * @param {'h2'|'h3'} [props.as='h2'] Heading level.
+ * @param {string} [props.className='']
+ */
+export const SectionHeader = forwardRef(function SectionHeader(
+	{ title, action, as = 'h2', className = '', ...rest },
+	ref,
+) {
+	const Heading = as;
+
+	return (
+		<div ref={ref} className={`tu-section-header ${className}`.trim()} {...rest}>
+			<Heading className="tu-section-header__title">{title}</Heading>
+			{action != null && <div className="tu-section-header__action">{action}</div>}
+		</div>
+	);
+});
