@@ -45,7 +45,6 @@
 	--cat: var(--latte);
 	--on-cat: #111;
 
-	--font-sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
 	--font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 
 	/* r = border radius. Size suffixes: xs = extra small, sm = small, (none) = default, lg = large.

@@ -11,7 +11,6 @@ How umber is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 | Package | Published to npm as `umber-react`. ES modules only; `react` and `react-dom` (>=18) are peer dependencies. |
 | Runtime dependencies | None beyond the React peers. **Nothing else.** |
 | Dev dependencies | `vite`, `@vitejs/plugin-react`, `typescript` and `@types/react` (types only, never shipped), and `react`/`react-dom` for the playground. Nothing else without a discussed reason. |
-| Fonts | DM Sans (OFL), loaded from Google Fonts in the playground (DESIGN.md › Type). The library ships no font files and adds no font dependency; apps load it themselves. |
 | Class names | One static class per element, no class-name helper (§4) |
 | Icons | Inline SVG components in `src/icons/`, not an icon package |
 | Theming | CSS custom properties; dark mode = `.dark` class on `<html>` |
@@ -20,7 +19,7 @@ How umber is built. For how it looks and behaves, see [DESIGN.md](DESIGN.md).
 ## 2. Folder structure
 
 ```
-index.html                 # loads DM Sans from Google Fonts, mounts the playground
+index.html                 # mounts the playground
 vite.config.js             # playground dev server and demo build (dist-demo/)
 vite.lib.config.js         # npm package build (dist/), one file per module with its CSS import kept
 tsconfig.types.json        # generates dist/*.d.ts from the JSDoc

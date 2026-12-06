@@ -38,20 +38,13 @@ This needs a bundler that handles CSS imports (Vite, Next.js, webpack, Parcel an
 components you use ends up in your build.
 
 Component styles never touch the rest of your page. Each component root carries a `tu-base` class whose base styles
-(font, box-sizing, focus ring, theme fade) apply only to that component and stay at zero specificity, so any
+(box-sizing, focus ring, theme fade) apply only to that component and stay at zero specificity, so any
 `className` you pass wins.
 
-**Font.** The components use DM Sans. Load it yourself, for example from Google Fonts:
+Components inherit your app's font.
 
-```html
-<link
-	rel="stylesheet"
-	href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap"
-/>
-```
-
-**Optional page reset.** To let umber style the whole page as well (body font and paper background, no default
-margins, block images), import the reset once:
+**Optional page reset.** To let umber style the whole page as well (paper background, text size and colour, no
+default margins, block images), import the reset once:
 
 ```js
 import 'umber-react/reset.css';
