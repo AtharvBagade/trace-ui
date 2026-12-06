@@ -69,50 +69,11 @@
 	min-width: 0;
 }
 
-.tu-config-form__group {
-	display: grid;
-	align-content: start;
-	justify-items: start;
-	gap: 8px;
-	min-width: 0;
-}
-
-.tu-config-form__label {
-	font-size: 12.5px;
-	line-height: 1.4;
-	font-weight: 600;
-	color: var(--ink-3);
-}
-
-.tu-config-form__required {
-	margin-left: 4px;
-	color: var(--danger);
-}
-
 .tu-config-form__optional {
 	margin-left: 6px;
 	font-size: 12.5px;
 	font-weight: 500;
 	color: var(--ink-3);
-}
-
-.tu-config-form__group .tu-segmented[aria-invalid="true"] {
-	border-color: var(--danger);
-}
-
-.tu-config-form__hint,
-.tu-config-form__error {
-	font-size: 12.5px;
-	line-height: 1.4;
-	font-weight: 500;
-}
-
-.tu-config-form__hint {
-	color: var(--ink-3);
-}
-
-.tu-config-form__error {
-	color: var(--danger);
 }
 
 .tu-config-form__actions {
