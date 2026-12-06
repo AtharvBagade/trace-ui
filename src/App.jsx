@@ -69,14 +69,14 @@ function App() {
 					<SidebarItem href="#kbd" label="Kbd" onClick={closeMenu} />
 					<SidebarItem href="#badge" label="Badge" onClick={closeMenu} />
 					<SidebarItem href="#chip" label="Chip" onClick={closeMenu} />
-					<SidebarItem href="#icon-tile" label="IconTile" onClick={closeMenu} />
+					<SidebarItem href="#icon-tile" label="Icon tile" onClick={closeMenu} />
 				</SidebarGroup>
 				<SidebarGroup label="Forms">
 					<SidebarItem href="#input" label="Input and textarea" onClick={closeMenu} />
 					<SidebarItem href="#select" label="Select" onClick={closeMenu} />
 					<SidebarItem href="#switch" label="Switch" onClick={closeMenu} />
 					<SidebarItem href="#segmented" label="Segmented" onClick={closeMenu} />
-					<SidebarItem href="#config-form" label="ConfigForm" onClick={closeMenu} />
+					<SidebarItem href="#config-form" label="Config form" onClick={closeMenu} />
 				</SidebarGroup>
 				<SidebarGroup label="Layout and navigation">
 					<SidebarItem href="#accordion" label="Accordion" onClick={closeMenu} />
@@ -111,13 +111,13 @@ function App() {
 					<Section id="kbd" title="Kbd"><KbdDemo /></Section>
 					<Section id="badge" title="Badge"><BadgeDemo /></Section>
 					<Section id="chip" title="Chip"><ChipDemo /></Section>
-					<Section id="icon-tile" title="IconTile"><IconTileDemo /></Section>
+					<Section id="icon-tile" title="Icon tile"><IconTileDemo /></Section>
 					<Section id="input" title="Input and textarea"><InputDemo /></Section>
 					<Section id="select" title="Select"><SelectDemo /></Section>
 					<Section id="switch" title="Switch"><SwitchDemo /></Section>
 					<Section id="segmented" title="Segmented"><SegmentedDemo /></Section>
+					<Section id="config-form" title="Config form"><ConfigFormDemo /></Section>
 					<Section id="accordion" title="Accordion"><AccordionDemo /></Section>
-					<Section id="config-form" title="ConfigForm"><ConfigFormDemo /></Section>
 					<Section id="shell" title="Sidebar and top bar"><ShellDemo /></Section>
 					<Section id="hero" title="Hero and section header"><HeroDemo /></Section>
 				</main>

@@ -1,5 +1,7 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
 import { XIcon } from '../../icons';
+import { IconTile } from '../IconTile';
+import { Label } from '../Label';
 import './Sidebar.css';
 
 /**
@@ -130,8 +132,7 @@ function SidebarGroupRender(
 			className={classes}
 			id={id}
 		>
-			{/* TODO: swap for <Label> once issue #5 is merged. */}
-			{label ? <span id={labelId} className="tu-sidebar-group__label">{label}</span> : null}
+			{label ? <Label id={labelId} className="tu-sidebar-group__label">{label}</Label> : null}
 			<ul className="tu-sidebar-group__list">{children}</ul>
 		</div>
 	);
@@ -173,8 +174,6 @@ function SidebarItemRender(
 	},
 	ref,
 ) {
-	const tileStyle = tile && tile !== 'cat' ? { '--cat': `var(--${tile})` } : undefined;
-
 	const classes = `tu-sidebar-item ${className}`.trim();
 
 	return (
@@ -190,8 +189,7 @@ function SidebarItemRender(
 				aria-current={active ? 'page' : undefined}
 			>
 				{icon && !tile ? <span className="tu-sidebar-item__icon">{icon}</span> : null}
-				{/* TODO: swap for <IconTile size={20}> once issue #7 is merged. */}
-				{icon && tile ? <span className="tu-sidebar-item__tile" style={tileStyle}>{icon}</span> : null}
+				{icon && tile ? <IconTile icon={icon} color={tile} size={20} /> : null}
 				<span className="tu-sidebar-item__label">{label}</span>
 				{count !== undefined && count !== null ? (
 					<span className="tu-sidebar-item__count">{count}</span>
