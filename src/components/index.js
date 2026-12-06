@@ -8,7 +8,6 @@ export { IconTile } from './IconTile';
 export { Input, Textarea } from './Input';
 export { Select } from './Select';
 export { Switch } from './Switch';
-export { SearchTrigger } from './SearchTrigger';
 export { Segmented } from './Segmented';
 export { Accordion } from './Accordion';
 export { ConfigForm } from './ConfigForm';
