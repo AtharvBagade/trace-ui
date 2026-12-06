@@ -43,8 +43,10 @@ function AccordionRender(
 		}
 	};
 
+	const classes = `tu-accordion ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-accordion ${className}`.trim()} data-variant={variant} {...rest}>
+		<div ref={ref} className={classes} data-variant={variant} {...rest}>
 			{items.map((item) => {
 				const open = openIds.includes(item.id);
 				const triggerId = `${baseId}-${item.id}-trigger`;
@@ -62,7 +64,7 @@ function AccordionRender(
 						>
 							{item.icon}
 							<span className="tu-accordion__title">{item.title}</span>
-							{item.meta && <span className="tu-accordion__meta">{item.meta}</span>}
+							{item.meta ? <span className="tu-accordion__meta">{item.meta}</span> : null}
 							{variant === 'separate' ? (
 								<span className="tu-accordion__toggle" aria-hidden="true">
 									{open ? <MinusIcon size={14} /> : <PlusIcon size={14} />}

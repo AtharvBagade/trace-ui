@@ -17,10 +17,12 @@ function IconTileRender(
 	{ icon, color = 'cat', size = 32, label, className = '', style, ...rest },
 	ref
 ) {
+	const classes = `tu-icon-tile ${className}`.trim();
+
 	return (
 		<span
 			ref={ref}
-			className={`tu-icon-tile ${className}`.trim()}
+			className={classes}
 			data-size={size}
 			role={label ? 'img' : undefined}
 			aria-label={label || undefined}

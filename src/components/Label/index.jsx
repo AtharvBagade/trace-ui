@@ -10,8 +10,10 @@ import './Label.css';
  * @param {React.ReactNode} [props.children] Label text.
  */
 function LabelRender({ as: Component = 'span', className = '', children, ...rest }, ref) {
+	const classes = `tu-label ${className}`.trim();
+
 	return (
-		<Component ref={ref} className={`tu-label ${className}`.trim()} {...rest}>
+		<Component ref={ref} className={classes} {...rest}>
 			{children}
 		</Component>
 	);

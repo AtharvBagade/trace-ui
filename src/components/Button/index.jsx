@@ -28,19 +28,21 @@ function ButtonRender(
 	},
 	ref,
 ) {
+	const classes = `tu-button tu-press ${className}`.trim();
+
 	return (
 		<button
 			ref={ref}
 			type={type}
 			disabled={disabled}
-			className={`tu-button tu-press ${className}`.trim()}
+			className={classes}
 			data-variant={variant}
 			data-size={size}
 			{...rest}
 		>
-			{leadingIcon && <span className="tu-button__icon" aria-hidden="true">{leadingIcon}</span>}
+			{leadingIcon ? <span className="tu-button__icon" aria-hidden="true">{leadingIcon}</span> : null}
 			{children}
-			{trailingIcon && <span className="tu-button__icon" aria-hidden="true">{trailingIcon}</span>}
+			{trailingIcon ? <span className="tu-button__icon" aria-hidden="true">{trailingIcon}</span> : null}
 		</button>
 	);
 }

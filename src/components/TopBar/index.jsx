@@ -31,9 +31,11 @@ function TopBarRender(
 	},
 	ref,
 ) {
+	const classes = `tu-topbar ${className}`.trim();
+
 	return (
-		<header ref={ref} className={`tu-topbar ${className}`.trim()} {...rest}>
-			{onMenuClick && (
+		<header ref={ref} className={classes} {...rest}>
+			{onMenuClick ? (
 				<button
 					type="button"
 					className="tu-topbar__menu"
@@ -44,16 +46,16 @@ function TopBarRender(
 				>
 					<MenuIcon />
 				</button>
-			)}
-			{back && (
+			) : null}
+			{back ? (
 				<a className="tu-topbar__back" href={back.href}>
 					<ArrowLeftIcon />
 					<span>{back.label}</span>
 				</a>
-			)}
+			) : null}
 			{/* TODO: swap for <Label> once issue #5 is merged. */}
-			{breadcrumb && <span className="tu-topbar__crumb">{breadcrumb}</span>}
-			{actions && <div className="tu-topbar__actions">{actions}</div>}
+			{breadcrumb ? <span className="tu-topbar__crumb">{breadcrumb}</span> : null}
+			{actions ? <div className="tu-topbar__actions">{actions}</div> : null}
 		</header>
 	);
 }

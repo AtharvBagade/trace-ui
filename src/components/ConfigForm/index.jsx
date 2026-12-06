@@ -13,7 +13,8 @@ function resolveRule(rule, values) {
 }
 
 function errorFor(field, value, required, values) {
-	const isEmpty = field.type === 'switch' ? value !== true : value === undefined || value === null || String(value).trim() === '';
+	const text = value === undefined || value === null ? '' : String(value).trim();
+	const isEmpty = field.type === 'switch' ? value !== true : text === '';
 
 	if (isEmpty) {
 		if (!required) {
@@ -28,7 +29,7 @@ function errorFor(field, value, required, values) {
 		return 'This field is required';
 	}
 
-	if (field.type === 'email' && !EMAIL_PATTERN.test(String(value).trim())) {
+	if (field.type === 'email' && !EMAIL_PATTERN.test(text)) {
 		return 'Enter a valid email address';
 	}
 
@@ -184,7 +185,7 @@ function ConfigFormRender(
 		const label = (
 			<>
 				{field.label}
-				{field.optional && !required && <span className="tu-config-form__optional">Optional</span>}
+				{field.optional && !required ? <span className="tu-config-form__optional">Optional</span> : null}
 			</>
 		);
 
@@ -299,8 +300,10 @@ function ConfigFormRender(
 		</div>
 	);
 
+	const classes = `tu-config-form ${className}`.trim();
+
 	return (
-		<form ref={ref} noValidate className={`tu-config-form ${className}`.trim()} onSubmit={handleSubmit} {...rest}>
+		<form ref={ref} noValidate className={classes} onSubmit={handleSubmit} {...rest}>
 			{isFlat ? renderGrid(groups[0]) : groups.filter((group) => !group.hidden).map((group) => {
 				const descriptionId = `${formId}-${group.group.id}-description`;
 				return (
@@ -312,9 +315,9 @@ function ConfigFormRender(
 						aria-describedby={group.group.description ? descriptionId : undefined}
 					>
 						<legend className="tu-config-form__legend">{group.group.title}</legend>
-						{group.group.description && (
+						{group.group.description ? (
 							<p id={descriptionId} className="tu-config-form__description">{group.group.description}</p>
-						)}
+						) : null}
 						{renderGrid(group)}
 					</fieldset>
 				);

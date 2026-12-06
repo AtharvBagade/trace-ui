@@ -67,6 +67,8 @@ function SwitchRender(
 	}
 
 	const hasField = Boolean(hint || error);
+	const controlClasses = `tu-switch ${className}`.trim();
+	const fieldClasses = `tu-field tu-switch-field ${className}`.trim();
 
 	const control = (
 		<button
@@ -78,19 +80,19 @@ function SwitchRender(
 			aria-required={required || undefined}
 			aria-invalid={error ? true : undefined}
 			disabled={disabled}
-			className={hasField ? 'tu-switch' : `tu-switch ${className}`.trim()}
+			className={hasField ? 'tu-switch' : controlClasses}
 			onClick={handleClick}
 			{...rest}
 		>
 			<span className="tu-switch__track" aria-hidden="true">
 				<span className="tu-switch__knob" />
 			</span>
-			{label && (
+			{label ? (
 				<span className="tu-switch__label">
 					{label}
-					{required && <span className="tu-field__required" aria-hidden="true">*</span>}
+					{required ? <span className="tu-field__required" aria-hidden="true">*</span> : null}
 				</span>
-			)}
+			) : null}
 		</button>
 	);
 
@@ -99,10 +101,10 @@ function SwitchRender(
 	}
 
 	return (
-		<div className={`tu-field tu-switch-field ${className}`.trim()}>
+		<div className={fieldClasses}>
 			{control}
-			{error && <p id={errorId} className="tu-field__error">{error}</p>}
-			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
+			{error ? <p id={errorId} className="tu-field__error">{error}</p> : null}
+			{!error && hint ? <p id={hintId} className="tu-field__hint">{hint}</p> : null}
 		</div>
 	);
 }

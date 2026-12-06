@@ -61,11 +61,13 @@ function SidebarRender(
 		}
 	}
 
+	const classes = `tu-sidebar ${className}`.trim();
+
 	return (
 		<>
 			<aside
 				ref={ref}
-				className={`tu-sidebar ${className}`.trim()}
+				className={classes}
 				data-open={open || undefined}
 				onKeyDown={handleKeyDown}
 				{...rest}
@@ -85,7 +87,7 @@ function SidebarRender(
 				<nav className="tu-sidebar__nav" aria-label={label}>
 					{children}
 				</nav>
-				{footer && <div className="tu-sidebar__footer">{footer}</div>}
+				{footer ? <div className="tu-sidebar__footer">{footer}</div> : null}
 			</aside>
 			{/* Pointer-only shortcut; keyboard users have Escape and the close button. */}
 			<button
@@ -116,16 +118,18 @@ function SidebarGroupRender(
 ) {
 	const labelId = useId();
 
+	const classes = `tu-sidebar-group ${className}`.trim();
+
 	return (
 		<div
 			ref={ref}
 			role="group"
 			aria-labelledby={label ? labelId : undefined}
-			className={`tu-sidebar-group ${className}`.trim()}
+			className={classes}
 			{...rest}
 		>
 			{/* TODO: swap for <Label> once issue #5 is merged. */}
-			{label && <span id={labelId} className="tu-sidebar-group__label">{label}</span>}
+			{label ? <span id={labelId} className="tu-sidebar-group__label">{label}</span> : null}
 			<ul className="tu-sidebar-group__list">{children}</ul>
 		</div>
 	);
@@ -166,26 +170,28 @@ function SidebarItemRender(
 ) {
 	const tileStyle = tile && tile !== 'cat' ? { '--cat': `var(--${tile})` } : undefined;
 
+	const classes = `tu-sidebar-item ${className}`.trim();
+
 	return (
 		<li className="tu-sidebar-group__entry">
 			<a
 				ref={ref}
-				className={`tu-sidebar-item ${className}`.trim()}
+				className={classes}
 				href={disabled ? undefined : href}
 				role={disabled ? 'link' : undefined}
 				aria-disabled={disabled || undefined}
 				aria-current={active ? 'page' : undefined}
 				{...rest}
 			>
-				{icon && !tile && <span className="tu-sidebar-item__icon">{icon}</span>}
+				{icon && !tile ? <span className="tu-sidebar-item__icon">{icon}</span> : null}
 				{/* TODO: swap for <IconTile size={20}> once issue #7 is merged. */}
-				{icon && tile && <span className="tu-sidebar-item__tile" style={tileStyle}>{icon}</span>}
+				{icon && tile ? <span className="tu-sidebar-item__tile" style={tileStyle}>{icon}</span> : null}
 				<span className="tu-sidebar-item__label">{label}</span>
-				{count !== undefined && count !== null && (
+				{count !== undefined && count !== null ? (
 					<span className="tu-sidebar-item__count">{count}</span>
-				)}
+				) : null}
 			</a>
-			{active && children && <div className="tu-sidebar-item__subs">{children}</div>}
+			{active && children ? <div className="tu-sidebar-item__subs">{children}</div> : null}
 		</li>
 	);
 }

@@ -5,27 +5,30 @@ import './Input.css';
 // so the hint and error text stay out of the control's accessible name and are read once,
 // through aria-describedby.
 function Field({ id, label, hint, error, required, className, children }) {
+	const classes = `tu-field ${className}`.trim();
+
 	return (
-		<div className={`tu-field ${className}`.trim()}>
-			{label && (
+		<div className={classes}>
+			{label ? (
 				<label className="tu-field__label" htmlFor={id}>
 					{label}
-					{required && <span className="tu-field__required" aria-hidden="true">*</span>}
+					{required ? <span className="tu-field__required" aria-hidden="true">*</span> : null}
 				</label>
-			)}
+			) : null}
 			{children}
 			{error ? (
 				<p className="tu-field__error" id={`${id}-error`}>{error}</p>
-			) : hint && (
+			) : hint ? (
 				<p className="tu-field__hint" id={`${id}-hint`}>{hint}</p>
-			)}
+			) : null}
 		</div>
 	);
 }
 
 function describedByFor(id, hint, error, describedBy) {
 	const own = error ? `${id}-error` : hint ? `${id}-hint` : '';
-	return `${own} ${describedBy || ''}`.trim() || undefined;
+	const combined = `${own} ${describedBy || ''}`.trim();
+	return combined || undefined;
 }
 
 /**

@@ -119,6 +119,8 @@ function SegmentedRender(
 	}
 
 	const hasField = Boolean(label || hint || error);
+	const controlClasses = `tu-segmented ${className}`.trim();
+	const fieldClasses = `tu-field tu-segmented-field ${className}`.trim();
 
 	const group = (
 		<div
@@ -129,7 +131,7 @@ function SegmentedRender(
 			aria-required={required || undefined}
 			aria-invalid={error ? true : undefined}
 			aria-disabled={disabled || undefined}
-			className={hasField ? 'tu-segmented' : `tu-segmented ${className}`.trim()}
+			className={hasField ? 'tu-segmented' : controlClasses}
 			{...rest}
 		>
 			{items.map((item, index) => (
@@ -157,16 +159,16 @@ function SegmentedRender(
 
 	// A radiogroup isn't labelable, so the label is a plain element referenced by aria-labelledby, not a <label for>.
 	return (
-		<div className={`tu-field tu-segmented-field ${className}`.trim()}>
-			{label && (
+		<div className={fieldClasses}>
+			{label ? (
 				<span id={labelId} className="tu-field__label">
 					{label}
-					{required && <span className="tu-field__required" aria-hidden="true">*</span>}
+					{required ? <span className="tu-field__required" aria-hidden="true">*</span> : null}
 				</span>
-			)}
+			) : null}
 			{group}
-			{error && <p id={errorId} className="tu-field__error">{error}</p>}
-			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
+			{error ? <p id={errorId} className="tu-field__error">{error}</p> : null}
+			{!error && hint ? <p id={hintId} className="tu-field__hint">{hint}</p> : null}
 		</div>
 	);
 }

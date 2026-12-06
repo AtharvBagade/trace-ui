@@ -39,14 +39,16 @@ function SelectRender(
 	}
 	const describedBy = `${ownDescribedBy} ${callerDescribedBy || ''}`.trim() || undefined;
 
+	const classes = `tu-field tu-select ${className}`.trim();
+
 	return (
-		<div className={`tu-field tu-select ${className}`.trim()}>
-			{label && (
+		<div className={classes}>
+			{label ? (
 				<label htmlFor={controlId} className="tu-field__label">
 					{label}
-					{required && <span className="tu-field__required" aria-hidden="true">*</span>}
+					{required ? <span className="tu-field__required" aria-hidden="true">*</span> : null}
 				</label>
-			)}
+			) : null}
 			<span className="tu-select__box">
 				<select
 					ref={ref}
@@ -65,8 +67,8 @@ function SelectRender(
 				</select>
 				<ChevronDownIcon className="tu-select__chevron" />
 			</span>
-			{error && <p id={errorId} className="tu-field__error">{error}</p>}
-			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
+			{error ? <p id={errorId} className="tu-field__error">{error}</p> : null}
+			{!error && hint ? <p id={hintId} className="tu-field__hint">{hint}</p> : null}
 		</div>
 	);
 }

@@ -17,11 +17,13 @@ function ChipRender(
 	{ selected = false, tone = 'default', type = 'button', className = '', children, ...rest },
 	ref,
 ) {
+	const classes = `tu-chip tu-press ${className}`.trim();
+
 	return (
 		<button
 			ref={ref}
 			type={type}
-			className={`tu-chip tu-press ${className}`.trim()}
+			className={classes}
 			aria-pressed={selected}
 			data-tone={tone}
 			{...rest}

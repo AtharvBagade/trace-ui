@@ -18,10 +18,12 @@ function CardRender(
 ) {
 	const buttonProps = Tag === 'button' ? { type: 'button' } : {};
 
+	const classes = `tu-card ${className}`.trim();
+
 	return (
 		<Tag
 			ref={ref}
-			className={`tu-card ${className}`.trim()}
+			className={classes}
 			data-variant={variant}
 			data-interactive={interactive || undefined}
 			{...buttonProps}
@@ -42,8 +44,10 @@ export const Card = forwardRef(CardRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardHeaderRender({ className = '', children, ...rest }, ref) {
+	const classes = `tu-card__header ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-card__header ${className}`.trim()} {...rest}>
+		<div ref={ref} className={classes} {...rest}>
 			{children}
 		</div>
 	);
@@ -60,8 +64,10 @@ export const CardHeader = forwardRef(CardHeaderRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardTitleRender({ as: Tag = 'h3', className = '', children, ...rest }, ref) {
+	const classes = `tu-card__title ${className}`.trim();
+
 	return (
-		<Tag ref={ref} className={`tu-card__title ${className}`.trim()} {...rest}>
+		<Tag ref={ref} className={classes} {...rest}>
 			{children}
 		</Tag>
 	);
@@ -77,8 +83,10 @@ export const CardTitle = forwardRef(CardTitleRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardDescriptionRender({ className = '', children, ...rest }, ref) {
+	const classes = `tu-card__description ${className}`.trim();
+
 	return (
-		<p ref={ref} className={`tu-card__description ${className}`.trim()} {...rest}>
+		<p ref={ref} className={classes} {...rest}>
 			{children}
 		</p>
 	);
@@ -94,8 +102,10 @@ export const CardDescription = forwardRef(CardDescriptionRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardContentRender({ className = '', children, ...rest }, ref) {
+	const classes = `tu-card__content ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-card__content ${className}`.trim()} {...rest}>
+		<div ref={ref} className={classes} {...rest}>
 			{children}
 		</div>
 	);
@@ -111,8 +121,10 @@ export const CardContent = forwardRef(CardContentRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardFooterRender({ className = '', children, ...rest }, ref) {
+	const classes = `tu-card__footer ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-card__footer ${className}`.trim()} {...rest}>
+		<div ref={ref} className={classes} {...rest}>
 			{children}
 		</div>
 	);
@@ -128,8 +140,10 @@ export const CardFooter = forwardRef(CardFooterRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardMetaRender({ className = '', children, ...rest }, ref) {
+	const classes = `tu-card__meta ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-card__meta ${className}`.trim()} {...rest}>
+		<div ref={ref} className={classes} {...rest}>
 			{children}
 		</div>
 	);
@@ -145,8 +159,10 @@ export const CardMeta = forwardRef(CardMetaRender);
  * @param {React.ReactNode} [props.children]
  */
 function CardPreviewRender({ className = '', children, ...rest }, ref) {
+	const classes = `tu-card__preview tu-stripes ${className}`.trim();
+
 	return (
-		<div ref={ref} className={`tu-card__preview tu-stripes ${className}`.trim()} {...rest}>
+		<div ref={ref} className={classes} {...rest}>
 			{children}
 		</div>
 	);
