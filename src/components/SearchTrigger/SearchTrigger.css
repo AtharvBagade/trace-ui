@@ -1,0 +1,43 @@
+.tu-search-trigger {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-width: 0;
+	height: 38px;
+	padding: 0 12px;
+	border: var(--bw) solid var(--edge);
+	border-radius: var(--r);
+	background: var(--field);
+	color: var(--ink-3);
+	font-size: 13.5px;
+	line-height: 1.3;
+	font-weight: 600;
+	text-align: left;
+}
+
+.tu-search-trigger:not(:disabled):hover {
+	border-color: var(--edge-strong);
+}
+
+/* Inset wash so the pressed state darkens the field without replacing its background colour. */
+.tu-search-trigger:not(:disabled):active {
+	border-color: var(--edge-strong);
+	box-shadow: inset 0 0 0 38px var(--active);
+}
+
+.tu-search-trigger:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.tu-search-trigger__icon {
+	flex-shrink: 0;
+}
+
+.tu-search-trigger__placeholder {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
