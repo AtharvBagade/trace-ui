@@ -4,6 +4,8 @@ import './Chip.css';
 /**
  * Toggleable filter chip rendered as a `<button aria-pressed>`.
  *
+ * Also takes `aria-label`.
+ *
  * @param {object} props
  * @param {boolean} [props.selected=false] Pressed state; selected chips are espresso.
  * @param {'default'|'danger'} [props.tone='default'] `danger` uses the danger colour for border and text.
@@ -11,7 +13,6 @@ import './Chip.css';
  * @param {boolean} [props.disabled]
  * @param {string} [props.type='button']
  * @param {string} [props.id]
- * @param {string} [props['aria-label']]
  * @param {string} [props.className='']
  * @param {React.ReactNode} props.children
  */
@@ -29,7 +30,7 @@ function ChipRender(
 	},
 	ref,
 ) {
-	const classes = `tu-chip tu-press ${className}`.trim();
+	const classes = `tu-base tu-chip tu-press ${className}`.trim();
 
 	return (
 		<button

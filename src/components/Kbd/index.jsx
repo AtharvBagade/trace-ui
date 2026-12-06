@@ -9,7 +9,7 @@ import './Kbd.css';
  * @param {string} [props.className=''] Extra class merged after `tu-kbd-group`.
  */
 function KbdRender({ keys = [], className = '', id }, ref) {
-	const classes = `tu-kbd-group ${className}`.trim();
+	const classes = `tu-base tu-kbd-group ${className}`.trim();
 
 	return (
 		<span ref={ref} className={classes} id={id}>

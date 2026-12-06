@@ -23,7 +23,7 @@ function SectionHeaderRender(
 		Heading = 'h2';
 	}
 
-	const classes = `tu-section-header ${className}`.trim();
+	const classes = `tu-base tu-section-header ${className}`.trim();
 
 	return (
 		<div ref={ref} className={classes} id={id}>

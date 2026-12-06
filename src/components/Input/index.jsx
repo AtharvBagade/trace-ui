@@ -5,7 +5,7 @@ import './Input.css';
 // so the hint and error text stay out of the control's accessible name and are read once,
 // through aria-describedby.
 function Field({ id, label, hint, error, required, className, children }) {
-	const classes = `tu-field ${className}`.trim();
+	const classes = `tu-base tu-field ${className}`.trim();
 
 	return (
 		<div className={classes}>
@@ -36,6 +36,8 @@ function describedByFor(id, hint, error, describedBy) {
  * Controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
  * `className` goes on the `.tu-field` wrapper; `ref` and the control props go on the `<input>`.
  *
+ * Also takes `aria-describedby` (joined after the hint or error id).
+ *
  * @param {object} props
  * @param {React.ReactNode} [props.label] Visible label text.
  * @param {React.ReactNode} [props.hint] Helper text under the control; hidden while `error` is set.
@@ -54,7 +56,6 @@ function describedByFor(id, hint, error, describedBy) {
  * @param {number} [props.min] For `type="number"`.
  * @param {number} [props.max] For `type="number"`.
  * @param {string} [props.autoComplete]
- * @param {string} [props['aria-describedby']] Joined after the hint or error id.
  * @param {string} [props.className=''] Extra class for the wrapper.
  */
 function InputRender(
@@ -117,6 +118,8 @@ export const Input = forwardRef(InputRender);
  * Controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
  * `className` goes on the `.tu-field` wrapper; `ref` and the control props go on the `<textarea>`.
  *
+ * Also takes `aria-describedby` (joined after the hint or error id).
+ *
  * @param {object} props
  * @param {React.ReactNode} [props.label] Visible label text.
  * @param {React.ReactNode} [props.hint] Helper text under the control; hidden while `error` is set.
@@ -133,7 +136,6 @@ export const Input = forwardRef(InputRender);
  * @param {boolean} [props.disabled]
  * @param {boolean} [props.readOnly]
  * @param {string} [props.autoComplete]
- * @param {string} [props['aria-describedby']] Joined after the hint or error id.
  * @param {string} [props.className=''] Extra class for the wrapper.
  */
 function TextareaRender(

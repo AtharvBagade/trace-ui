@@ -127,11 +127,3 @@
 	line-height: 1.5;
 	color: var(--ink-2);
 }
-
-/* base.css only removes transitions inside .tu-root; this covers an accordion used outside it. */
-@media (prefers-reduced-motion: reduce) {
-	.tu-accordion__panel,
-	.tu-accordion__chevron {
-		transition: none;
-	}
-}

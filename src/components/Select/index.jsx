@@ -9,6 +9,8 @@ import './Select.css';
  * `className` goes on the wrapper; `ref` and the control props go on the `<select>`,
  * so `value` + `onChange` (controlled) and `defaultValue` (uncontrolled) work as on a native select.
  *
+ * Also takes `aria-label` (accessible name when there is no visible `label`) and `aria-describedby` (joined after the hint or error id).
+ *
  * @param {object} props
  * @param {import('react').ReactNode} [props.label] Visible label text.
  * @param {import('react').ReactNode} [props.hint] Help text under the control; hidden while `error` is set.
@@ -22,8 +24,6 @@ import './Select.css';
  * @param {string} [props.name]
  * @param {boolean} [props.disabled]
  * @param {string} [props.id] Id for the `<select>`; generated when omitted.
- * @param {string} [props['aria-label']] Accessible name when there is no visible `label`.
- * @param {string} [props['aria-describedby']] Joined after the hint or error id.
  * @param {string} [props.className='']
  */
 function SelectRender(
@@ -59,7 +59,7 @@ function SelectRender(
 	}
 	const describedBy = `${ownDescribedBy} ${callerDescribedBy || ''}`.trim() || undefined;
 
-	const classes = `tu-field tu-select ${className}`.trim();
+	const classes = `tu-base tu-field tu-select ${className}`.trim();
 
 	return (
 		<div className={classes}>

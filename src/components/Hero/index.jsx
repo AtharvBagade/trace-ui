@@ -6,6 +6,8 @@ import './Hero.css';
  * a display title, a lead and a row of badges. Set `--cat` on the hero or a
  * parent to change the tint.
  *
+ * Also takes `data-cat` (pastel name that sets `--cat` for the tint, e.g. "coral").
+ *
  * @param {object} props
  * @param {React.ReactNode} [props.index] Short index shown in the mono chip, e.g. "02".
  * @param {React.ReactNode} [props.eyebrow] Label text next to the index chip.
@@ -14,7 +16,6 @@ import './Hero.css';
  * @param {React.ReactNode} [props.icon] Outline icon drawn oversized in the corner; decorative.
  * @param {React.ReactNode} [props.children] Badges shown under the lead.
  * @param {string} [props.id]
- * @param {string} [props['data-cat']] Pastel name that sets `--cat` for the tint, e.g. "coral".
  * @param {string} [props.className='']
  */
 function HeroRender(
@@ -24,7 +25,7 @@ function HeroRender(
 	const titleId = useId();
 	const hasEyebrow = index != null || eyebrow != null;
 
-	const classes = `tu-hero ${className}`.trim();
+	const classes = `tu-base tu-hero ${className}`.trim();
 
 	return (
 		<section

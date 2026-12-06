@@ -17,7 +17,7 @@ function IconTileRender(
 	{ icon, color = 'cat', size = 32, label, className = '', style, id },
 	ref
 ) {
-	const classes = `tu-icon-tile ${className}`.trim();
+	const classes = `tu-base tu-icon-tile ${className}`.trim();
 
 	return (
 		<span
