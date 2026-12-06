@@ -110,7 +110,7 @@ function resolveGroups(groups, values) {
  * @param {string} [props.submitLabel='Submit']
  * @param {string} [props.className='']
  */
-export const ConfigForm = forwardRef(function ConfigForm(
+function ConfigFormRender(
 	{ fields, sections, initialValues = {}, onSubmit, submitLabel = 'Submit', className = '', ...rest },
 	ref
 ) {
@@ -329,4 +329,6 @@ export const ConfigForm = forwardRef(function ConfigForm(
 			</div>
 		</form>
 	);
-});
+}
+
+export const ConfigForm = forwardRef(ConfigFormRender);

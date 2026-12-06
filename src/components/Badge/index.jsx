@@ -12,7 +12,7 @@ import './Badge.css';
  * @param {object} [props.style]
  * @param {React.ReactNode} props.children
  */
-export const Badge = forwardRef(function Badge(
+function BadgeRender(
 	{ tone = 'neutral', status = 'success', color = 'mint', className = '', style, children, ...rest },
 	ref,
 ) {
@@ -31,4 +31,6 @@ export const Badge = forwardRef(function Badge(
 			{children}
 		</span>
 	);
-});
+}
+
+export const Badge = forwardRef(BadgeRender);

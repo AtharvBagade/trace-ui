@@ -8,7 +8,7 @@ import './Kbd.css';
  * @param {string[]} [props.keys=[]] Keys in press order, e.g. `['⌘', 'K']`.
  * @param {string} [props.className=''] Extra class merged after `tu-kbd-group`.
  */
-export const Kbd = forwardRef(function Kbd({ keys = [], className = '', ...rest }, ref) {
+function KbdRender({ keys = [], className = '', ...rest }, ref) {
 	return (
 		<span ref={ref} className={`tu-kbd-group ${className}`.trim()} {...rest}>
 			{keys.map((key, index) => (
@@ -16,4 +16,6 @@ export const Kbd = forwardRef(function Kbd({ keys = [], className = '', ...rest 
 			))}
 		</span>
 	);
-});
+}
+
+export const Kbd = forwardRef(KbdRender);

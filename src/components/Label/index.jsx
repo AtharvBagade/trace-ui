@@ -9,10 +9,12 @@ import './Label.css';
  * @param {string} [props.className=''] Extra class merged after `tu-label`.
  * @param {React.ReactNode} [props.children] Label text.
  */
-export const Label = forwardRef(function Label({ as: Component = 'span', className = '', children, ...rest }, ref) {
+function LabelRender({ as: Component = 'span', className = '', children, ...rest }, ref) {
 	return (
 		<Component ref={ref} className={`tu-label ${className}`.trim()} {...rest}>
 			{children}
 		</Component>
 	);
-});
+}
+
+export const Label = forwardRef(LabelRender);

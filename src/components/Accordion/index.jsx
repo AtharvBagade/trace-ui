@@ -13,7 +13,7 @@ import './Accordion.css';
  * @param {(openIds: string[]) => void} [props.onChange] Called with the ids open after a toggle.
  * @param {string} [props.className='']
  */
-export const Accordion = forwardRef(function Accordion(
+function AccordionRender(
 	{
 		items,
 		type = 'single',
@@ -88,4 +88,6 @@ export const Accordion = forwardRef(function Accordion(
 			})}
 		</div>
 	);
-});
+}
+
+export const Accordion = forwardRef(AccordionRender);

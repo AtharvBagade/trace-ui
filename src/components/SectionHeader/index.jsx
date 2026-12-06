@@ -10,7 +10,7 @@ import './SectionHeader.css';
  * @param {'h2'|'h3'} [props.as='h2'] Heading level.
  * @param {string} [props.className='']
  */
-export const SectionHeader = forwardRef(function SectionHeader(
+function SectionHeaderRender(
 	{ title, action, as = 'h2', className = '', ...rest },
 	ref,
 ) {
@@ -22,4 +22,6 @@ export const SectionHeader = forwardRef(function SectionHeader(
 			{action != null && <div className="tu-section-header__action">{action}</div>}
 		</div>
 	);
-});
+}
+
+export const SectionHeader = forwardRef(SectionHeaderRender);

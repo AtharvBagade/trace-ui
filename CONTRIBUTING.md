@@ -74,6 +74,8 @@ src/
 
 - Indent with tabs, shown at width 4, in every code file (`.editorconfig`). Markdown keeps spaces.
 - Named exports only. Function components with `forwardRef` for anything that renders a focusable or measurable root.
+  Declare the render function as `function ButtonRender(props, ref)` and export it on its own line below:
+  `export const Button = forwardRef(ButtonRender);`. Don't pass an inline function to `forwardRef`.
 - Spread `...rest` onto the root and merge `className` as `` className={`tu-button ${className}`.trim()} `` with
   `className = ''` as the default.
 - Controlled and uncontrolled support where it applies (`value` + `onChange`, or `defaultValue`).

@@ -14,7 +14,7 @@ import './Button.css';
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
-export const Button = forwardRef(function Button(
+function ButtonRender(
 	{
 		variant = 'secondary',
 		size = 'md',
@@ -43,4 +43,6 @@ export const Button = forwardRef(function Button(
 			{trailingIcon && <span className="tu-button__icon" aria-hidden="true">{trailingIcon}</span>}
 		</button>
 	);
-});
+}
+
+export const Button = forwardRef(ButtonRender);

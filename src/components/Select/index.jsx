@@ -22,7 +22,7 @@ import './Select.css';
  * @param {string} [props.id] Id for the `<select>`; generated when omitted.
  * @param {string} [props.className='']
  */
-export const Select = forwardRef(function Select(
+function SelectRender(
 	{ label, hint, error, required = false, options = [], id, className = '', 'aria-describedby': callerDescribedBy, ...rest },
 	ref
 ) {
@@ -69,4 +69,6 @@ export const Select = forwardRef(function Select(
 			{!error && hint && <p id={hintId} className="tu-field__hint">{hint}</p>}
 		</div>
 	);
-});
+}
+
+export const Select = forwardRef(SelectRender);
