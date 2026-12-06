@@ -97,7 +97,7 @@ Body 400–500, max weight 700 outside headings. Italic only in running text. Se
 ## Motion and interaction
 
 ```css
-.tu-root, .tu-root * {
+.tu-base, .tu-base * {
   transition-property: background-color, border-color, color, box-shadow, transform, opacity;
   transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-fast), var(--dur-fast), var(--dur);
   transition-timing-function: var(--ease);
@@ -106,7 +106,7 @@ Body 400–500, max weight 700 outside headings. Italic only in running text. Se
 .tu-press:active { transform: none; box-shadow: var(--sh-sm); }
 .tu-press--lg:hover { box-shadow: var(--sh-xl); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .tu-root, .tu-root * { transition: none !important } .tu-press:hover { transform: none } }
+@media (prefers-reduced-motion: reduce) { .tu-base, .tu-base * { transition: none !important } .tu-press:hover { transform: none } }
 .tu-stripes { background-image: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(127 100 80/.09) 8px 9px); }
 ```
 

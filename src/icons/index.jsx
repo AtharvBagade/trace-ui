@@ -4,12 +4,12 @@ import { forwardRef } from 'react';
  * Base for every icon: 24×24 viewBox, stroke = currentColor, decorative by default.
  * Pass `aria-hidden={false}` with an `aria-label` to make an icon meaningful.
  *
+ * Also takes `aria-hidden` (default true) and `aria-label`.
+ *
  * @param {object} props
  * @param {number} [props.size=16] Width and height in px.
  * @param {number} [props.strokeWidth=2]
  * @param {string} [props.className]
- * @param {boolean} [props['aria-hidden']=true]
- * @param {string} [props['aria-label']]
  */
 function IconRender(
 	{ size = 16, strokeWidth = 2, className, 'aria-hidden': ariaHidden = true, 'aria-label': ariaLabel, children },
@@ -39,6 +39,18 @@ function IconRender(
 
 const Icon = forwardRef(IconRender);
 
+/**
+ * @typedef {object} IconProps
+ * @property {number} [size=16] Width and height in px.
+ * @property {number} [strokeWidth=2]
+ * @property {string} [className]
+ */
+
+/**
+ * @param {string} name
+ * @param {React.ReactNode} paths
+ * @returns {React.ForwardRefExoticComponent<IconProps & React.RefAttributes<SVGSVGElement>>}
+ */
 function make(name, paths) {
 	const C = forwardRef(({ size, strokeWidth, className, 'aria-hidden': ariaHidden, 'aria-label': ariaLabel }, ref) => (
 		<Icon

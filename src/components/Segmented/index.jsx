@@ -13,22 +13,22 @@ function normalizeOption(option) {
  * Single-choice control built on the WAI-ARIA radio group pattern.
  * With `label`, `hint` or `error` the group sits in Input's `.tu-field` wrapper, with the label above it
  * and the hint or error below; without them it renders only the group. Without `label`, pass an `aria-label`.
+ * `ref` goes to the `div[role="radiogroup"]`; `className` to the outermost element (the wrapper when there is one).
+ * Also takes `aria-label` (names the group when there is no visible `label`) and `aria-describedby`
+ * (joined after the hint or error id).
  *
- * Props:
- * - `options: (string | {value, label, disabled?})[]` the choices, in order.
- * - `value: string` selected value when controlled.
- * - `defaultValue: string` initial value when uncontrolled.
- * - `onChange(value)` called when the user picks a different option.
- * - `label: ReactNode` visible label above the group; names it via `aria-labelledby`.
- * - `hint: ReactNode` help text under the group; hidden while `error` is set.
- * - `error: ReactNode` error message; sets `aria-invalid` and a danger border on the track.
- * - `required: boolean = false` shows a danger asterisk after the label and sets `aria-required`.
- * - `disabled: boolean = false` disables every option.
- * - `className: string = ''` merged onto the outermost element (the wrapper when there is one).
- * - `id: string` id for the radiogroup.
- * - `aria-label: string` names the group when there is no visible `label`.
- * - `aria-describedby: string` joined after the hint or error id.
- * - `ref` goes to the `div[role="radiogroup"]`.
+ * @param {object} props
+ * @param {(string | {value: string, label?: React.ReactNode, disabled?: boolean})[]} [props.options=[]] The choices, in order.
+ * @param {string} [props.value] Selected value when controlled.
+ * @param {string} [props.defaultValue] Initial value when uncontrolled.
+ * @param {(value: string) => void} [props.onChange] Called when the user picks a different option.
+ * @param {React.ReactNode} [props.label] Visible label above the group; names it via `aria-labelledby`.
+ * @param {React.ReactNode} [props.hint] Help text under the group; hidden while `error` is set.
+ * @param {React.ReactNode} [props.error] Error message; sets `aria-invalid` and a danger border on the track.
+ * @param {boolean} [props.required=false] Shows a danger asterisk after the label and sets `aria-required`.
+ * @param {boolean} [props.disabled=false] Disables every option.
+ * @param {string} [props.id] Id for the radiogroup.
+ * @param {string} [props.className='']
  */
 function SegmentedRender(
 	{
@@ -123,8 +123,8 @@ function SegmentedRender(
 	}
 
 	const hasField = Boolean(label || hint || error);
-	const controlClasses = `tu-segmented ${className}`.trim();
-	const fieldClasses = `tu-field tu-segmented-field ${className}`.trim();
+	const controlClasses = `tu-base tu-segmented ${className}`.trim();
+	const fieldClasses = `tu-base tu-field tu-segmented-field ${className}`.trim();
 
 	const group = (
 		<div

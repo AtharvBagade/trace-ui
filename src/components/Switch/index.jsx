@@ -11,6 +11,8 @@ import './Switch.css';
  * `className` goes on the outermost element (the wrapper when there is one); `ref`, `id` and the aria props
  * go on the button, and a passed `aria-describedby` is kept.
  *
+ * Also takes `aria-label` (accessible name when there is no visible `label`) and `aria-describedby` (joined after the hint or error id).
+ *
  * @param {object} props
  * @param {boolean} [props.checked] On state (controlled).
  * @param {boolean} [props.defaultChecked=false] Initial on state (uncontrolled).
@@ -22,8 +24,6 @@ import './Switch.css';
  * @param {boolean} [props.disabled=false]
  * @param {(event: import('react').MouseEvent<HTMLButtonElement>) => void} [props.onClick] Runs before `onChange`.
  * @param {string} [props.id]
- * @param {string} [props['aria-label']] Accessible name when there is no visible `label`.
- * @param {string} [props['aria-describedby']] Joined after the hint or error id.
  * @param {string} [props.className='']
  */
 function SwitchRender(
@@ -72,8 +72,8 @@ function SwitchRender(
 	}
 
 	const hasField = Boolean(hint || error);
-	const controlClasses = `tu-switch ${className}`.trim();
-	const fieldClasses = `tu-field tu-switch-field ${className}`.trim();
+	const controlClasses = `tu-base tu-switch ${className}`.trim();
+	const fieldClasses = `tu-base tu-field tu-switch-field ${className}`.trim();
 
 	const control = (
 		<button

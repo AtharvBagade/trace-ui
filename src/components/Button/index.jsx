@@ -4,6 +4,8 @@ import './Button.css';
 /**
  * Button with a lift on hover and a settle on press. Ghost buttons use a hover wash instead.
  *
+ * Also takes `aria-label` (accessible name for icon-only buttons).
+ *
  * @param {object} props
  * @param {'primary'|'secondary'|'ghost'|'cat'} [props.variant='secondary']
  * @param {'sm'|'md'|'lg'} [props.size='md']
@@ -13,7 +15,6 @@ import './Button.css';
  * @param {React.ReactNode} [props.leadingIcon] Icon shown before the label; decorative.
  * @param {React.ReactNode} [props.trailingIcon] Icon shown after the label; decorative.
  * @param {string} [props.id]
- * @param {string} [props['aria-label']] Accessible name for icon-only buttons.
  * @param {string} [props.className='']
  * @param {React.ReactNode} [props.children]
  */
@@ -33,7 +34,7 @@ function ButtonRender(
 	},
 	ref,
 ) {
-	const classes = `tu-button tu-press ${className}`.trim();
+	const classes = `tu-base tu-button tu-press ${className}`.trim();
 
 	return (
 		<button

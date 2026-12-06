@@ -39,4 +39,14 @@ function maxValue(value, field) {
 	return field.messages?.max ?? `Use ${field.max} or less`;
 }
 
+/**
+ * @typedef {object} ValidatedField
+ * @property {number} [min]
+ * @property {number} [max]
+ * @property {{ required?: string, email?: string, min?: string, max?: string }} [messages]
+ */
+
+/** @typedef {(value: any, field: ValidatedField, values?: object) => string | undefined} Validator */
+
+/** @type {{ email: Validator, minLength: Validator, maxLength: Validator, minValue: Validator, maxValue: Validator }} */
 export const validators = { email, minLength, maxLength, minValue, maxValue };

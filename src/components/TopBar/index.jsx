@@ -32,7 +32,7 @@ function TopBarRender(
 	},
 	ref,
 ) {
-	const classes = `tu-topbar ${className}`.trim();
+	const classes = `tu-base tu-topbar ${className}`.trim();
 
 	return (
 		<header ref={ref} className={classes} id={id}>

@@ -21,7 +21,7 @@ function LabelRender({ as = 'span', htmlFor, id, className = '', children }, ref
 		Tag = 'span';
 	}
 
-	const classes = `tu-label ${className}`.trim();
+	const classes = `tu-base tu-label ${className}`.trim();
 
 	return (
 		<Tag ref={ref} id={id} htmlFor={Tag === 'label' ? htmlFor : undefined} className={classes}>

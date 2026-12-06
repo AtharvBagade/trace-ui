@@ -65,7 +65,7 @@ function SidebarRender(
 		}
 	}
 
-	const classes = `tu-sidebar ${className}`.trim();
+	const classes = `tu-base tu-sidebar ${className}`.trim();
 
 	return (
 		<>
@@ -122,7 +122,7 @@ function SidebarGroupRender(
 ) {
 	const labelId = useId();
 
-	const classes = `tu-sidebar-group ${className}`.trim();
+	const classes = `tu-base tu-sidebar-group ${className}`.trim();
 
 	return (
 		<div
@@ -174,7 +174,7 @@ function SidebarItemRender(
 	},
 	ref,
 ) {
-	const classes = `tu-sidebar-item ${className}`.trim();
+	const classes = `tu-base tu-sidebar-item ${className}`.trim();
 
 	return (
 		<li className="tu-sidebar-group__entry">

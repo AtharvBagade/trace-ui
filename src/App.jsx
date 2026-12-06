@@ -52,7 +52,7 @@ function App() {
 	}
 
 	return (
-		<div className="tu-root playground">
+		<div className="playground">
 			<a className="tu-skip-link" href="#content">Skip to content</a>
 
 			<Sidebar

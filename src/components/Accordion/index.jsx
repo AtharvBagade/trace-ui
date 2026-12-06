@@ -43,7 +43,7 @@ function AccordionRender(
 		}
 	};
 
-	const classes = `tu-accordion ${className}`.trim();
+	const classes = `tu-base tu-accordion ${className}`.trim();
 
 	return (
 		<div ref={ref} className={classes} data-variant={variant} id={id}>

@@ -193,7 +193,7 @@ function ConfigFormRender(
 		</div>
 	);
 
-	const classes = `tu-config-form ${className}`.trim();
+	const classes = `tu-base tu-config-form ${className}`.trim();
 
 	return (
 		<form ref={ref} noValidate className={classes} onSubmit={handleSubmit} id={id}>

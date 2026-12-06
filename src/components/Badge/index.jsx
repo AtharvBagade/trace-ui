@@ -18,7 +18,7 @@ function BadgeRender(
 ) {
 	const badgeStyle = tone === 'pastel' ? { '--badge-color': `var(--${color})`, ...style } : style;
 
-	const classes = `tu-badge ${className}`.trim();
+	const classes = `tu-base tu-badge ${className}`.trim();
 
 	return (
 		<span
