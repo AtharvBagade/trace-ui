@@ -1,4 +1,4 @@
-/* Optional page-wide reset, shipped as umber/reset.css. Components don't need it; import it when umber
+/* Optional page-wide reset, shipped as umber-react/reset.css. Components don't need it; import it when umber
    should own the whole page: body font, paper background, theme fade and no default margins anywhere. */
 
 *,
