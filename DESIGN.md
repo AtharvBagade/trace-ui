@@ -150,13 +150,15 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **Select** native `<select>` styled as Input, token-coloured chevron · same field props · `options: (string | {value,label})[]` · `value`/`onChange`
 
 **Switch** `<button role="switch" aria-checked>` · 40×24, `--r-full`, 1px edge; track surface-2 → espresso; knob 18 surface `--sh-sm`, `translateX(16px)`; needs visible label or `aria-label`
-- `checked = false` · `onChange(checked)` · `label` · `disabled`
+- hint or error under the switch in the Input `.tu-field` wrapper (error replaces hint, `aria-describedby`); error = danger track border + `aria-invalid`; required = danger asterisk after the label + `aria-required`
+- `checked = false` · `onChange(checked)` · `label` · `hint` · `error` · `required` · `disabled`
 
 **SearchTrigger** field-styled `<button>` · full width of its container, h38, `--r`, field bg, 1px edge, search icon ink-3, placeholder 13.5/600 ink-3; calls `onOpen` on click. No keyboard shortcut (global key listeners clash between instances and with the host app). What it opens is up to the app.
 - `placeholder = 'Search everything'` · `onOpen` · `disabled`
 
 **Segmented** `role="radiogroup"` of `role="radio"` buttons · track surface-2, `--r`, p2, 1px edge; option h30, px12, 12.5/600; selected surface + sh-sm + ink, others ink-3; arrow keys, roving tabIndex
-- `options: (string | {value,label})[]` · `value` · `onChange(value)` · `label` (group aria-label)
+- field props as Input, in the `.tu-field` wrapper: visible label above the group (`aria-labelledby`; without it pass `aria-label`), hint or error below (error replaces hint, `aria-describedby`); error = danger track border + `aria-invalid`; required = danger asterisk + `aria-required`
+- `options: (string | {value,label})[]` · `value` · `onChange(value)` · `label` · `hint` · `error` · `required` · `disabled`
 
 **Accordion** triggers `<button aria-expanded aria-controls>`, panels `role="region"`; height `grid-template-rows 0fr→1fr` + opacity at `--dur-slow`
 - `contained`: rows in one card, line-soft dividers, trigger min-h 52 px16, title 15/600, optional meta label, chevron rotates 180°, open row hover wash
