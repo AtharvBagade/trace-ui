@@ -6,7 +6,7 @@
 	"author": "Atharv Bagade",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/AtharvBagade/trace-ui.git"
+		"url": "git+https://github.com/AtharvBagade/umber.git"
 	},
 	"keywords": [
 		"react",
