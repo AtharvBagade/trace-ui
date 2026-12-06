@@ -152,8 +152,8 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **Switch** `<button role="switch" aria-checked>` · 40×24, `--r-full`, 1px edge; track surface-2 → espresso; knob 18 surface `--sh-sm`, `translateX(16px)`; needs visible label or `aria-label`
 - `checked = false` · `onChange(checked)` · `label` · `disabled`
 
-**SearchTrigger** field-styled button · h38, `--r`, field bg, 1px edge, search icon ink-3, placeholder 13.5/600 ink-3, Kbd right; opens on click and ⌘K/Ctrl+K while mounted
-- `placeholder = 'Search everything'` · `shortcut = ['⌘','K']` · `onOpen`
+**SearchTrigger** field-styled `<button>` · full width of its container, h38, `--r`, field bg, 1px edge, search icon ink-3, placeholder 13.5/600 ink-3; calls `onOpen` on click. No keyboard shortcut (global key listeners clash between instances and with the host app). What it opens is up to the app.
+- `placeholder = 'Search everything'` · `onOpen` · `disabled`
 
 **Segmented** `role="radiogroup"` of `role="radio"` buttons · track surface-2, `--r`, p2, 1px edge; option h30, px12, 12.5/600; selected surface + sh-sm + ink, others ink-3; arrow keys, roving tabIndex
 - `options: (string | {value,label})[]` · `value` · `onChange(value)` · `label` (group aria-label)
@@ -166,9 +166,13 @@ All components forward `className`, `ref` and `...rest` to the root. Props are `
 **ConfigForm** renders a form from config using trace-ui parts
 - types: `text|email|number|password` → Input · `textarea` → Textarea · `select` → Select · `segmented` → Segmented · `switch` → Switch
 - 2-col grid, gap 14/12; `width: 'half'|'full' = 'full'`. Actions row (top line-soft): primary submit, ghost Reset, status dot + text
-- validation: `required`, `min`/`max`, email format, `validate(value, values) → string|undefined`; errors show after first submit, then live
-- `fields: FieldConfig[]` · `initialValues = {}` · `onSubmit(values)` (valid only) · `submitLabel = 'Submit'`
-- FieldConfig: `name`, `type`, `label`, `hint`, `width`, `required`, `min`, `max`, `options`, `validate`
+- sections: each a `<fieldset>` with a `<legend>` title (h3 size) and optional description, its own 2-col grid, line-soft divider between sections; always open, never collapsible
+- rules: `required`, `disabled` and `hidden` take `boolean | (values) => boolean`, re-evaluated on every change; a section's `disabled`/`hidden` applies to all its fields. `optional: true` adds a muted "Optional" after the label
+- disabled or hidden fields keep their value in state (re-enabling restores it), are skipped by validation and left out of `onSubmit` values
+- validation: `required`, `min`/`max`, email format, `validate(value, values) → string|undefined`; errors show after first submit, then live. On an invalid submit, focus the first invalid field across all sections and set the status to "N fields need attention"
+- `fields: FieldConfig[]` or `sections: SectionConfig[]` (one or the other) · `initialValues = {}` · `onSubmit(values)` (valid only) · `submitLabel = 'Submit'`
+- FieldConfig: `name`, `type`, `label`, `hint`, `width`, `required`, `optional`, `disabled`, `hidden`, `min`, `max`, `options`, `validate`
+- SectionConfig: `id`, `title`, `description`, `disabled`, `hidden`, `fields: FieldConfig[]`
 
 **Sidebar / SidebarGroup / SidebarItem / TopBar**
 - Sidebar: 248 wide, paper-2, p16; group label = Label (px8, mt12 mb4); footer pinned bottom. Drawer below 768px.
