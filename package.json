@@ -1,6 +1,6 @@
 {
 	"name": "umber-react",
-	"version": "0.2.0",
+	"version": "0.1.1",
 	"description": "A warm, minimal React component library: plain CSS, light and dark themes, no runtime dependencies beyond React.",
 	"license": "MIT",
 	"author": "Atharv Bagade",
